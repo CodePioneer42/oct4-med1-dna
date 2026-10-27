@@ -2,7 +2,7 @@
 """Run one balanced-design MED1/OCT4/DNA OpenMM task.
 
 In addition to refreshing MED1 exclusions after native-pair/local-geometry
-filtering, this runner supports physical Split-2 and Split-4 controls.  A
+filtering, this runner supports the physical Split-2 control. A
 split removes every bond, angle, dihedral, native pair, and corresponding
 nonbonded exclusion that crosses a designated fragment boundary.
 """
@@ -36,7 +36,7 @@ import openmm.unit as unit
 EXPECTED_MED1_EXCLUSIONS_BEFORE = 6387
 EXPECTED_MED1_EXCLUSIONS_AFTER = 3651
 EXPECTED_STALE_MED1_EXCLUSIONS = 2736
-EXPECTED_MED1_EXCLUSIONS_BY_FRAGMENTS = {1: 3651, 2: 3650, 4: 3404}
+EXPECTED_MED1_EXCLUSIONS_BY_FRAGMENTS = {1: 3651, 2: 3650}
 MED1_RETAINED_REGIONS = (
     np.arange(76, 232),
     np.arange(251, 274),
@@ -48,7 +48,6 @@ PARTICLE_LENGTHS = {"MED1": 1581, "OCT4": 360, "DNA": 400}
 MED1_SPLIT_CUTS_AFTER_RESIDUE = {
     1: (),
     2: (807,),
-    4: (354, 807, 1171),
 }
 
 STOP_REQUESTED = False
@@ -194,7 +193,7 @@ def build_med1_parser(
 ) -> tuple[MOFFParser, dict[str, Any]]:
     if med1_fragments not in MED1_SPLIT_CUTS_AFTER_RESIDUE:
         raise ValueError(
-            f"Unsupported med1_fragments={med1_fragments}; expected 1, 2, or 4"
+            f"Unsupported med1_fragments={med1_fragments}; expected 1 or 2"
         )
     parser = MOFFParser.from_atomistic_pdb(
         str(PACKAGE_ROOT / "inputs" / "MED1-alphafold.pdb"),

@@ -17,7 +17,5 @@ dna_addition	M50O0_DNA_addition	D0	M50O0	core
 dna_addition	M50O0_DNA_addition	+D1	M50O0D1	core
 med1_chain_length	M10O90_D0_chain_length	Full	M10O90	core
 med1_chain_length	M10O90_D0_chain_length	Split-2	M10O90-S2	core
-med1_chain_length	M10O90_D0_chain_length	Split-4	M10O90-S4	core
 med1_chain_length	M10O90_D1_chain_length	Full	M10O90D1	core
 med1_chain_length	M10O90_D1_chain_length	Split-2	M10O90D1-S2	core
-med1_chain_length	M10O90_D1_chain_length	Split-4	M10O90D1-S4	core

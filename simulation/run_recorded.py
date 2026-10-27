@@ -5,13 +5,39 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
-
-import openmm as mm
-from openmm import app, unit
+import tempfile
 
 ROOT = Path(__file__).resolve().parent
+
+
+def load_openmm(platform: str, validate_only: bool = False):
+    """Load the requested backend without probing unrelated accelerator drivers."""
+    original = os.environ.get("OPENMM_PLUGIN_DIR")
+    with tempfile.TemporaryDirectory(prefix="openmm_import_") as empty_plugins:
+        os.environ["OPENMM_PLUGIN_DIR"] = empty_plugins
+        try:
+            import openmm as mm
+            from openmm import app, unit
+        finally:
+            if original is None:
+                os.environ.pop("OPENMM_PLUGIN_DIR", None)
+            else:
+                os.environ["OPENMM_PLUGIN_DIR"] = original
+    if not validate_only and platform != "Reference":
+        directory = (Path(original) if original is not None else
+                     Path(mm.version.openmm_library_path) / "plugins")
+        for backend in ([platform, "PME"] if platform == "CPU" else [platform]):
+            candidates = [path for path in directory.glob(f"*OpenMM{backend}.*")
+                          if path.suffix in {".so", ".dll", ".dylib"}]
+            if not candidates:
+                if backend == "PME":
+                    continue
+                raise RuntimeError(f"OpenMM {backend} plugin is missing from {directory}")
+            mm.Platform.loadPluginLibrary(str(sorted(candidates)[0]))
+    return mm, app, unit
 
 
 def main():
@@ -26,6 +52,7 @@ def main():
     task = Path(args.task_id)
     if task.is_absolute() or len(task.parts) != 2 or ".." in task.parts:
         parser.error("Use a relative REPLICATE/SYSTEM task identifier")
+    mm, app, unit = load_openmm(args.platform, args.validate_only)
     dna_only = task.name == "D1"
     source = ROOT / ("dna_only" if dna_only else "tasks") / task
     pdb = app.PDBFile(str(source / "start.pdb"))

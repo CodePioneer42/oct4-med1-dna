@@ -48,6 +48,5 @@ map those IDs to the stored sparse DCD indices.
 - S7C counts physical MED1 fragments separately. Its Full/Split-2 denominators
   are 10 and 20; the Split-2 mean is 0.23813333333333334. The alternative
   parental-MED1 statistic is a different quantity and is not substituted here.
-- Split-4 systems remain in the task and source tables because the complete
-  analysis workflow includes them. The final comparison panels select the
-  Full/Split-2 systems as in `FIG-10-10`.
+- The task manifests, source tables and analysis configuration contain the
+  Full/Split-2 conditions selected by the final comparison panels.

@@ -8,12 +8,12 @@ Their original bytes are preserved in [`reference_figures/`](reference_figures/)
 | Material | Location |
 | --- | --- |
 | OCT4, MED1, and 200-bp DNA input structures | `simulation/inputs/` |
-| Actual initial coordinates and serialized OpenMM systems for 51 protein tasks and 3 DNA-only controls | `simulation/input_manifest.json` and `simulation/input_objects/` |
+| Uncompressed initial coordinates and serialized OpenMM systems for 45 protein tasks and 3 DNA-only controls | Each run directory under `simulation/tasks/` and `simulation/dna_only/` |
 | System construction, simulation code, force-field parameters | `simulation/common/`, `simulation/scripts/`, `simulation/OpenABC/` |
 | Per-task molecular topology maps, recorded runtime metadata and seeds | `simulation/tasks/`, `simulation/production_runtime.tsv` |
 | Trajectory analysis and plotting code | `analysis/` |
 | Figure source tables, including individual-trajectory and framewise values | `analysis/outputs/tables/` |
-| The 22 original coordinate frames used in the figures | Compressed input objects; frame/panel map in `data/figure_snapshot_selection.csv` |
+| The 22 original coordinate frames used in the figures | Selected run directories' `output.dcd`; frame/panel map in `data/figure_snapshot_selection.csv` |
 | Data-to-figure map and metric definitions | [`docs/FIGURE_MAP.md`](docs/FIGURE_MAP.md) |
 | Provenance, hashes and validation | `docs/source_provenance.json`, `SHA256SUMS`, [`docs/VALIDATION.md`](docs/VALIDATION.md) |
 
@@ -24,7 +24,6 @@ Create the environment, then run from the repository root:
 ```bash
 conda env create -f environment.yml
 conda activate oct4-med1-reproduce
-python scripts/prepare_inputs.py
 python analysis/reproduce_figures.py --set all
 ```
 
@@ -37,10 +36,11 @@ The version pins in `requirements-analysis.txt` describe the validated
 analysis environment. Simulation production versions are recorded separately
 in each task's metadata and in `simulation/env/`.
 
-`prepare_inputs.py` restores the compressed inputs with SHA-256 verification.
-Identical inputs are stored once; restoration uses about 1.62 GB of disk space.
-Existing files with different contents are rejected. It is safe to rerun after
-an interruption. Figure outputs and render caches are written to `generated/`.
+All inputs are checked into Git directly; no decompression or preparation
+step is needed. `simulation/input_manifest.json` records their paths, sizes
+and SHA-256 hashes. The optional `python scripts/prepare_inputs.py` command
+now verifies those files in place. Figure outputs and render caches are
+written to `generated/`.
 For the five table-only supplementary figures, use `--set tables`.
 Figure 1B uses the included original PyMOL renders; add `--rerender-structures`
 to regenerate those two assets from their PDB files.
@@ -65,11 +65,41 @@ S7C follows the final `FIG-10-10` plot: MED1 contacts are normalized by the
 number of **physical chains/fragments** (10 for Full, 20 for Split-2).
 This is distinct from counting each parental MED1 molecule once.
 
-## Inspect or rerun a simulation
+## Run directly from a simulation directory
+
+Each protein task directory contains these readable inputs:
+
+```text
+simulation/tasks/work/M10O90D1/
+    start.pdb          initial molecular coordinates
+    system.xml         OpenMM topology, parameters and exclusions
+    molecule_map.tsv   molecular and fragment identities
+    run_metadata.json  recorded production settings
+    run.sh             simulation entry point
+```
+
+After activating the environment, run from that directory:
+
+```bash
+cd simulation/tasks/work/M10O90D1
+bash run.sh --validate-only
+bash run.sh --steps 1000 --platform CUDA
+```
+
+The wrapper loads the local `start.pdb` and `system.xml`, uses the recorded
+production seed, and writes new results to `results/`. Use `--platform CPU`
+if CUDA is unavailable, or `--output-dir /path/to/empty-directory` for another
+output location. Omit `--steps` for the complete 5-µs production run. DNA-only
+directories also contain `run.sh`; a new DNA-only run requires `--seed`.
+Input validation does not initialize GPU drivers; simulations load only the
+requested computing backend.
+Only the Full and Split-2 simulation conditions are included.
+
+## Inspect or rerun from the repository root
 
 The archived `system.xml` contains the actual production topology, parameters
 and exclusions. The construction code and the used OpenABC source/parameter
-snapshot are also included. Check a restored system without running dynamics:
+snapshot are also included. Check a system without running dynamics:
 
 ```bash
 python simulation/run_recorded.py --task-id work/M10O90D1 --validate-only
@@ -84,7 +114,8 @@ python simulation/run_recorded.py --task-id work/M10O90D1 \
 
 Omit `--steps` only when a full 5-µs production run is intended. The runner uses
 the actual recorded production seed, including the two replacement-seed runs.
-The historical construction runner remains in `simulation/common/run_sim.py`.
+The system-construction runner remains in `simulation/common/run_sim.py`;
+the task wrappers use the archived systems through `run_recorded.py`.
 DNA-only initial random seeds were not recorded; a new DNA-only run requires
 an explicit `--seed`. New stochastic simulations need not reproduce the exact
 original trajectory coordinates.

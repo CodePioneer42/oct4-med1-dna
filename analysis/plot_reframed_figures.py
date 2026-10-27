@@ -50,9 +50,9 @@ DNA_CONFORMATION_COLORS = [base.COLORS["DNA"], *ALL_DNA_COLORS]
 FIG2_DNA_LABELS = ["OCT4-\nonly", "10%\nMED1", "20%\nMED1", "MED1-\nonly"]
 # DNA conditions use unfilled/forest-green bars, separate from protein colors.
 FIG2_CONDITION_COLORS = CONDITIONS
-SPLIT_D0 = ["M10O90", "M10O90-S2", "M10O90-S4"]
-SPLIT_D1 = ["M10O90D1", "M10O90D1-S2", "M10O90D1-S4"]
-SPLIT_LABELS = ["Full", "Split-2", "Split-4"]
+SPLIT_D0 = ["M10O90", "M10O90-S2"]
+SPLIT_D1 = ["M10O90D1", "M10O90D1-S2"]
+SPLIT_LABELS = ["Full", "Split-2"]
 LEGEND_FONT = FontProperties(family=FONT, size=LEGEND_SIZE, weight="normal")
 D90_CONTOUR_COLOR = D90_CONTOUR
 OCT4_REGION_COLORS = OCT4_REGIONS

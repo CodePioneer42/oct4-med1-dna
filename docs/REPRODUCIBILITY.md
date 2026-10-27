@@ -1,8 +1,8 @@
 # Reproducing figures and trajectory analyses
 
 The quick-start command in the README reproduces Figures 1–4, S1–S8 and the
-TOC from the data included in this repository. It restores actual initial
-structures and OpenMM systems, reads the released numerical source tables,
+TOC from the data included in this repository. It reads the actual initial
+structures, OpenMM systems and released numerical source tables,
 reconstructs contacts and cameras for the selected snapshots, and renders
 the molecular views with PyMOL. It does not copy the reference PDFs to its
 output directory.
@@ -12,19 +12,26 @@ renderer/library versions may change binary output hashes even when the
 rendered content is the same. The release validation records the comparison
 method and its actual results in `docs/validation_results.json`.
 
-## Input archive
+## Direct simulation inputs
 
-`simulation/input_manifest.json` maps each original `start.pdb` and
-`system.xml` to a SHA-256-named gzip object. All 51 protein tasks and three
-DNA-only controls have their actual starting structures and serialized
-systems. Identical objects are deduplicated; decompression recovers the
-original bytes, not regenerated approximations. Molecular identity and
+All 45 protein tasks and three DNA-only controls contain their actual
+uncompressed `start.pdb` and `system.xml` directly in their run directories.
+`simulation/input_manifest.json` records each file's SHA-256 hash and size;
+these input bytes match the original production files. Molecular identity and
 fragment-to-parent relationships are in each task's `molecule_map.tsv`.
 
-The input archive additionally contains 22 original frames used for the
+The selected run directories additionally contain 22 original frames used for the
 figures. Snapshot DCDs have explicit frame-ID sidecars and are not complete
 analysis trajectories. `run_publication_analysis.py` rejects this snapshot-only
 dataset as an input to the 1,000-frame analysis.
+
+Every run directory has `run.sh`. It calls `scripts/run_one.sh`, which loads
+the local archived system using `run_recorded.py` and writes new outputs to
+an initially empty `results/` directory. No decompression is required. The
+included snapshot `output.dcd` is kept separate from new simulation results.
+Full and Split-2 conditions are included in manifests, source tables and
+analysis configuration. The four fixed graph blocks within a MED1 parent
+are an analysis resolution and remain unchanged.
 
 ## Recompute numerical results from trajectories
 
@@ -56,7 +63,7 @@ of every contact metric.
 
 ## Simulation provenance
 
-The original construction and force-field code is in `simulation/common/`,
+The construction and force-field code is in `simulation/common/`,
 `simulation/scripts/`, and the vendored OpenABC 1.0.7 snapshot. Source molecular
 templates are in `simulation/inputs/`. The actual serialized systems provide
 the production bonded/nonbonded parameters and exclusions.
@@ -66,8 +73,9 @@ the seed actually used for production. The work-1/M15O85 and work-2/M50O50
 production runs use replacement seeds 2026090401 and 2026090402. Both use
 10 fs, 500,000,000 steps, and 100,000-step trajectory output intervals.
 `simulation/run_recorded.py` reads those actual metadata values and the
-archived XML. The historical `common/run_sim.py` uses the design-manifest
-seed; retain this distinction when using the historical runner directly.
+archived XML. The task wrappers use this runner. `common/run_sim.py` rebuilds
+systems and uses the design-manifest seed; retain this distinction when
+using the construction runner directly.
 
 The DNA-only runners originally selected initial placements and velocities
 without recording explicit random seeds. Their real initial coordinates and

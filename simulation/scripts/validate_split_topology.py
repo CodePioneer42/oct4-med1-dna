@@ -12,13 +12,16 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from run_recorded import load_openmm
+
+load_openmm("Reference", validate_only=True)
 from common.run_sim import build_med1_parser
 
 
 parsers = {}
 audits = {}
-expected_exclusions = {1: 3651, 2: 3650, 4: 3404}
-for fragments in (1, 2, 4):
+expected_exclusions = {1: 3651, 2: 3650}
+for fragments in (1, 2):
     with tempfile.TemporaryDirectory(prefix=f"split{fragments}_") as scratch:
         parser, audit = build_med1_parser(Path(scratch), fragments)
     parsers[fragments] = parser
@@ -30,7 +33,7 @@ for fragments in (1, 2, 4):
         )
 
 full_atoms = parsers[1].atoms
-for fragments in (2, 4):
+for fragments in (2,):
     split_atoms = parsers[fragments].atoms
     cuts = tuple(audits[fragments]["cuts_after_residue"])
     for column in ("name", "resname", "mass", "charge"):
@@ -48,10 +51,10 @@ for fragments in (2, 4):
             f"Split-{fragments} removed {removed['protein_bonds']} boundary bonds; "
             f"expected {fragments - 1}"
         )
-    if fragments == 4 and removed["native_pairs"] != 244:
+    if removed["native_pairs"] != 0:
         raise SystemExit(
-            f"Split-4 removed {removed['native_pairs']} cross-fragment native "
-            "pairs; expected 244"
+            f"Split-2 removed {removed['native_pairs']} cross-fragment native "
+            "pairs; expected 0"
         )
     actual_bonds = {
         (int(row.a1), int(row.a2))

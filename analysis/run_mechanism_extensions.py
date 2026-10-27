@@ -2,8 +2,8 @@
 """Fixed-resolution network and DNA-reach analyses for the reframed paper.
 
 This extension deliberately leaves the validated balanced-analysis cache
-unchanged.  It revisits only the systems needed to compare Full, Split-2, and
-Split-4 at a common graph resolution and to define DNA-associated material in
+unchanged. It revisits the systems needed to compare Full and Split-2
+at a common graph resolution and to define DNA-associated material in
 the same way across formulations.
 """
 
@@ -22,7 +22,7 @@ from scipy.spatial import cKDTree
 import run_balanced_analysis as base
 
 
-EXTENSION_VERSION = "fixed-parent-block-dna-component-v6-unified-1000frames"
+EXTENSION_VERSION = "fixed-parent-block-dna-component-v7-split2-1000frames"
 MED1_BLOCK_CUTS_ZERO_BASED = np.asarray([354, 807, 1171], dtype=np.int32)
 DISTANCE_TYPES = ["all", "OCT4", "MED1"]
 DISTANCE_SCOPES = [
@@ -34,12 +34,10 @@ DISTANCE_SCOPES = [
 CHAIN_CONTROL_SYSTEMS = [
     "M10O90",
     "M10O90-S2",
-    "M10O90-S4",
     "M10O90D1",
     "M10O90D1-S2",
-    "M10O90D1-S4",
 ]
-RADIAL_SYSTEMS = base.DNA_SYSTEMS + ["M10O90D1-S2", "M10O90D1-S4"]
+RADIAL_SYSTEMS = base.DNA_SYSTEMS + ["M10O90D1-S2"]
 EXTENSION_SYSTEMS = list(dict.fromkeys(CHAIN_CONTROL_SYSTEMS + RADIAL_SYSTEMS))
 
 
@@ -724,6 +722,18 @@ def summarize_extension(
         ["frame_mean_count", "frame_mean_probability", "cumulative_probability"],
     )
 
+    return {
+        "framewise": framewise,
+        "repeat": repeat,
+        "group": group,
+        "radial_histogram_repeat": histogram_repeat,
+        "radial_histogram_group": histogram_group,
+        **summarize_chain_comparisons(repeat),
+    }
+
+
+def summarize_chain_comparisons(repeat: pd.DataFrame) -> dict[str, pd.DataFrame]:
+    """Summarize Full/Split-2 contrasts from individual-trajectory means."""
     effect_rows: list[dict[str, object]] = []
     effect_metrics = [
         "continuity_block_residue_LCC_fraction",
@@ -738,8 +748,8 @@ def summarize_extension(
         "n_sibling_MED1_residue_pairs_excluded",
     ]
     for dna_label, systems in [
-        ("−DNA", ["M10O90", "M10O90-S2", "M10O90-S4"]),
-        ("+DNA", ["M10O90D1", "M10O90D1-S2", "M10O90D1-S4"]),
+        ("−DNA", ["M10O90", "M10O90-S2"]),
+        ("+DNA", ["M10O90D1", "M10O90D1-S2"]),
     ]:
         indexed = repeat[repeat["system"].isin(systems)].set_index(
             ["system", "replicate"]
@@ -748,7 +758,6 @@ def summarize_extension(
             for metric in effect_metrics:
                 full = float(indexed.loc[(systems[0], replicate), metric])
                 split2 = float(indexed.loc[(systems[1], replicate), metric])
-                split4 = float(indexed.loc[(systems[2], replicate), metric])
                 effect_rows.append(
                     {
                         "DNA_condition": dna_label,
@@ -756,16 +765,14 @@ def summarize_extension(
                         "metric": metric,
                         "Full": full,
                         "Split_2": split2,
-                        "Split_4": split4,
                         "Full_minus_Split_2": full - split2,
-                        "Full_minus_Split_4": full - split4,
                     }
                 )
     effects = pd.DataFrame(effect_rows)
     effect_group = base.mean_sd(
         effects,
         ["DNA_condition", "metric"],
-        ["Full", "Split_2", "Split_4", "Full_minus_Split_2", "Full_minus_Split_4"],
+        ["Full", "Split_2", "Full_minus_Split_2"],
     )
     did_rows: list[dict[str, object]] = []
     for metric in effect_metrics:
@@ -773,14 +780,14 @@ def summarize_extension(
             ["DNA_condition", "replicate"]
         )
         for replicate in base.REPEATS:
-            without = float(sub.loc[("−DNA", replicate), "Full_minus_Split_4"])
-            with_dna = float(sub.loc[("+DNA", replicate), "Full_minus_Split_4"])
+            without = float(sub.loc[("−DNA", replicate), "Full_minus_Split_2"])
+            with_dna = float(sub.loc[("+DNA", replicate), "Full_minus_Split_2"])
             did_rows.append(
                 {
                     "replicate": replicate,
                     "metric": metric,
-                    "Full_minus_Split_4_without_DNA": without,
-                    "Full_minus_Split_4_with_DNA": with_dna,
+                    "Full_minus_Split_2_without_DNA": without,
+                    "Full_minus_Split_2_with_DNA": with_dna,
                     "difference_in_differences": with_dna - without,
                 }
             )
@@ -789,8 +796,8 @@ def summarize_extension(
         did,
         ["metric"],
         [
-            "Full_minus_Split_4_without_DNA",
-            "Full_minus_Split_4_with_DNA",
+            "Full_minus_Split_2_without_DNA",
+            "Full_minus_Split_2_with_DNA",
             "difference_in_differences",
         ],
     )
@@ -800,7 +807,7 @@ def summarize_extension(
         for scope in DISTANCE_SCOPES
         for protein_type in DISTANCE_TYPES
     ]
-    radial_systems = ["M10O90D1", "M10O90D1-S2", "M10O90D1-S4"]
+    radial_systems = ["M10O90D1", "M10O90D1-S2"]
     radial_index = repeat[repeat["system"].isin(radial_systems)].set_index(
         ["system", "replicate"]
     )
@@ -808,30 +815,22 @@ def summarize_extension(
         for metric in radial_metrics:
             full = float(radial_index.loc[(radial_systems[0], replicate), metric])
             split2 = float(radial_index.loc[(radial_systems[1], replicate), metric])
-            split4 = float(radial_index.loc[(radial_systems[2], replicate), metric])
             radial_pair_rows.append(
                 {
                     "replicate": replicate,
                     "metric": metric,
                     "Full": full,
                     "Split_2": split2,
-                    "Split_4": split4,
                     "Split_2_minus_Full": split2 - full,
-                    "Split_4_minus_Full": split4 - full,
                 }
             )
     radial_paired = pd.DataFrame(radial_pair_rows)
     radial_paired_group = base.mean_sd(
         radial_paired,
         ["metric"],
-        ["Full", "Split_2", "Split_4", "Split_2_minus_Full", "Split_4_minus_Full"],
+        ["Full", "Split_2", "Split_2_minus_Full"],
     )
     return {
-        "framewise": framewise,
-        "repeat": repeat,
-        "group": group,
-        "radial_histogram_repeat": histogram_repeat,
-        "radial_histogram_group": histogram_group,
         "split_effects_repeat": effects,
         "split_effects_group": effect_group,
         "split_did_repeat": did,
@@ -939,8 +938,6 @@ def validate_extension(
         "M10O90D1": 30,
         "M10O90-S2": 20,
         "M10O90D1-S2": 20,
-        "M10O90-S4": 0,
-        "M10O90D1-S4": 0,
     }
     covalent_observed = (
         chain.groupby("system", observed=True)[

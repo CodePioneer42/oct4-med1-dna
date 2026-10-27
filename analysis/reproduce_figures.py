@@ -6,8 +6,8 @@ Example: python analysis/reproduce_figures.py --set all --package-root /path/to/
 
 The default 'tables' set renders S2, S3, S5, S6, S7 without trajectories.
 The 'main' set renders Figures 1-4 and TOC; 'supporting' renders S1-S8.
-Run scripts/prepare_inputs.py first. Molecular snapshots use the included
-selected coordinate frames and require a PyMOL executable.
+All inputs are available directly in the checkout. Molecular snapshots use
+the included selected coordinate frames and require a PyMOL executable.
 """
 
 from __future__ import annotations

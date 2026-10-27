@@ -96,9 +96,7 @@ PUBLICATION_DNA_SYSTEMS = [pair[1] for pair in PUBLICATION_DNA_PAIRS]
 FULL_SYSTEMS = COMPOSITION_SYSTEMS + ["M50O0"] + DNA_SYSTEMS
 SPLIT_SYSTEMS = [
     "M10O90-S2",
-    "M10O90-S4",
     "M10O90D1-S2",
-    "M10O90D1-S4",
 ]
 ANALYSIS_SYSTEMS = FULL_SYSTEMS + SPLIT_SYSTEMS
 EXPLICITLY_INCLUDED_TASKS = {
@@ -1902,7 +1900,7 @@ def forcefield_audit(manifest: pd.DataFrame) -> pd.DataFrame:
         raise RuntimeError("A corrected trajectory has inconsistent CustomNonbondedForce exclusions")
     if table.loc[table["med1_sequence_equivalents"] > 0, "stale_MED1_exclusions_removed"].ne(2736).any():
         raise RuntimeError("A MED1-containing corrected trajectory lacks the expected stale-exclusion removal audit")
-    expected_after_split = table["med1_fragments"].map({0: np.nan, 1: 3651, 2: 3650, 4: 3404})
+    expected_after_split = table["med1_fragments"].map({0: np.nan, 1: 3651, 2: 3650})
     med1_mask = table["med1_sequence_equivalents"] > 0
     if not table.loc[med1_mask, "med1_exclusions_after_split"].eq(expected_after_split[med1_mask]).all():
         raise RuntimeError("Unexpected final MED1 exclusion count after chain splitting")

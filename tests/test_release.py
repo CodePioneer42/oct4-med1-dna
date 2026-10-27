@@ -1,6 +1,5 @@
-"""Guard against corrupted archives and accidental replacement of scientific inputs."""
+"""Detect missing or changed scientific inputs without modifying them."""
 from pathlib import Path
-import gzip
 import hashlib
 import json
 import sys
@@ -8,37 +7,39 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from prepare_inputs import restore
+from prepare_inputs import verify_inputs
 
 
 class ReleaseTests(unittest.TestCase):
-    def fixture(self, directory, expected=b"recorded input\n"):
+    def fixture(self, directory):
         root = Path(directory)
-        (root / "simulation").mkdir()
-        obj = root / "simulation/input.gz"
-        obj.write_bytes(gzip.compress(b"recorded input\n"))
-        manifest = {"schema": "oct4-med1-gzip-inputs-v1", "files": [
-            {"path": "simulation/tasks/example/start.pdb", "object": "simulation/input.gz",
-             "bytes": len(expected), "sha256": hashlib.sha256(expected).hexdigest()}]}
+        expected = b"recorded input\n"
+        output = root / "simulation/tasks/example/start.pdb"
+        output.parent.mkdir(parents=True)
+        output.write_bytes(expected)
+        manifest = {"schema": "oct4-med1-direct-inputs-v2", "files": [
+            {"path": str(output.relative_to(root)), "bytes": len(expected),
+             "sha256": hashlib.sha256(expected).hexdigest()}]}
         (root / "simulation/input_manifest.json").write_text(json.dumps(manifest))
         return root, root / manifest["files"][0]["path"]
 
-    def test_restore_is_idempotent_and_preserves_different_existing_inputs(self):
+    def test_verification_is_idempotent_and_preserves_different_inputs(self):
         with tempfile.TemporaryDirectory() as directory:
             root, output = self.fixture(directory)
-            self.assertEqual(restore(root), {"restored": 1, "already_verified": 0})
+            self.assertEqual(verify_inputs(root), {"verified": 1})
             self.assertEqual(output.read_bytes(), b"recorded input\n")
-            self.assertEqual(restore(root), {"restored": 0, "already_verified": 1})
+            self.assertEqual(verify_inputs(root), {"verified": 1})
             output.write_bytes(b"another simulation input")
             with self.assertRaises(RuntimeError):
-                restore(root)
+                verify_inputs(root)
             self.assertEqual(output.read_bytes(), b"another simulation input")
 
-    def test_wrong_archive_digest_cannot_create_an_input(self):
+    def test_missing_input_is_reported_without_creating_files(self):
         with tempfile.TemporaryDirectory() as directory:
-            root, output = self.fixture(directory, expected=b"wrong expected input")
-            with self.assertRaises(RuntimeError):
-                restore(root)
+            root, output = self.fixture(directory)
+            output.unlink()
+            with self.assertRaisesRegex(RuntimeError, "Missing input file"):
+                verify_inputs(root)
             self.assertFalse(output.exists())
             self.assertEqual(list(output.parent.iterdir()), [])
 

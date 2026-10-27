@@ -2,7 +2,7 @@
 """Audit membership definitions and covalent graph masks.
 
 Test whether Full/Split radial trends survive fixed membership definitions
-and apply all three covalent block masks to every coordinate ensemble.
+and apply the Full and Split-2 covalent block masks to each ensemble.
 """
 
 from __future__ import annotations
@@ -21,33 +21,27 @@ import run_balanced_analysis as base
 import run_mechanism_extensions as mechanism
 
 
-AUDIT_VERSION = "membership-mask-exclusion-audit-v2-unified-1000frames"
+AUDIT_VERSION = "membership-mask-exclusion-audit-v3-split2-1000frames"
 CHAIN_SYSTEMS = [
     "M10O90",
     "M10O90-S2",
-    "M10O90-S4",
     "M10O90D1",
     "M10O90D1-S2",
-    "M10O90D1-S4",
 ]
-DNA_CHAIN_SYSTEMS = ["M10O90D1", "M10O90D1-S2", "M10O90D1-S4"]
+DNA_CHAIN_SYSTEMS = ["M10O90D1", "M10O90D1-S2"]
 COORDINATE_LABEL = {
     "M10O90": "Full",
     "M10O90-S2": "Split-2",
-    "M10O90-S4": "Split-4",
     "M10O90D1": "Full",
     "M10O90D1-S2": "Split-2",
-    "M10O90D1-S4": "Split-4",
 }
 DNA_LABEL = {
     "M10O90": "−DNA",
     "M10O90-S2": "−DNA",
-    "M10O90-S4": "−DNA",
     "M10O90D1": "+DNA",
     "M10O90D1-S2": "+DNA",
-    "M10O90D1-S4": "+DNA",
 }
-MASK_LABELS = ["Full", "Split-2", "Split-4"]
+MASK_LABELS = ["Full", "Split-2"]
 RADIAL_METRICS = [
     "physical_linked_bead_q90_nm",
     "physical_linked_block_com_q90_nm",
@@ -106,7 +100,6 @@ def covalent_edges_for_mask(task: base.Task, mask_label: str) -> np.ndarray:
     retained_boundaries = {
         "Full": (0, 1, 2),
         "Split-2": (0, 2),
-        "Split-4": (),
     }[mask_label]
     edges = [
         (4 * parent + boundary, 4 * parent + boundary + 1)
@@ -438,7 +431,7 @@ def summarize(framewise: pd.DataFrame) -> dict[str, pd.DataFrame]:
     decomposition_rows: list[dict[str, object]] = []
     for dna_condition in ["−DNA", "+DNA"]:
         for replicate in base.REPEATS:
-            for split_label in ["Split-2", "Split-4"]:
+            for split_label in ["Split-2"]:
                 full_full = float(
                     mask_index.loc[(dna_condition, replicate, "Full", "Full")]
                 )
@@ -492,9 +485,7 @@ def summarize(framewise: pd.DataFrame) -> dict[str, pd.DataFrame]:
                     "metric": metric,
                     "Full": values[0],
                     "Split_2": values[1],
-                    "Split_4": values[2],
                     "Full_minus_Split_2": values[0] - values[1],
-                    "Full_minus_Split_4": values[0] - values[2],
                 }
             )
     radial_repeat = pd.DataFrame(radial_rows)
@@ -504,9 +495,7 @@ def summarize(framewise: pd.DataFrame) -> dict[str, pd.DataFrame]:
         [
             "Full",
             "Split_2",
-            "Split_4",
             "Full_minus_Split_2",
-            "Full_minus_Split_4",
         ],
     )
 
@@ -525,7 +514,6 @@ def summarize(framewise: pd.DataFrame) -> dict[str, pd.DataFrame]:
                     "metric": metric,
                     "Full": values[0],
                     "Split_2": values[1],
-                    "Split_4": values[2],
                     "range_across_definitions": max(values) - min(values),
                 }
             )

@@ -3,8 +3,8 @@
     "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/common/run_sim.py",
     "path": "simulation/common/run_sim.py",
     "source_sha256": "8338d005ac00cea3b7dbb3e6a630f7919aca7bf50ffc80062c2a362c93ac10f3",
-    "sha256": "8338d005ac00cea3b7dbb3e6a630f7919aca7bf50ffc80062c2a362c93ac10f3",
-    "transformation": "byte-identical copy"
+    "sha256": "819379bb6985996ebd85a38b9978444e67f9d17307d0d96bc78b46d88a93bbbf",
+    "transformation": "Adapt the released simulation package to Full/Split-2 conditions and directly available inputs."
   },
   {
     "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/common/task_run.sh",
@@ -31,29 +31,29 @@
     "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/scripts/generate_design.py",
     "path": "simulation/scripts/generate_design.py",
     "source_sha256": "36b429e8bc009a3486fee82df4c70a722704ca1c5225e10e1a746f6612518525",
-    "sha256": "36b429e8bc009a3486fee82df4c70a722704ca1c5225e10e1a746f6612518525",
-    "transformation": "byte-identical copy"
+    "sha256": "fb7281fd3a1b2b0dc57a4f7e5ef2aea415c7c91f85d7d369c729b2eb414d9745",
+    "transformation": "Adapt the released simulation package to Full/Split-2 conditions and directly available inputs."
   },
   {
     "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/scripts/run_one.sh",
     "path": "simulation/scripts/run_one.sh",
     "source_sha256": "0d7d3424e93d0166dd796b364d43d16bab8c1a4f8b7eec0a38027084a08ce70d",
-    "sha256": "0d7d3424e93d0166dd796b364d43d16bab8c1a4f8b7eec0a38027084a08ce70d",
-    "transformation": "byte-identical copy"
+    "sha256": "c190fb45a18ea4abc13d4fd4ceefe83551435d7092c79ea30e6c5a6859983faf",
+    "transformation": "Run the local archived PDB/XML with recorded production settings, writing new results to results/."
   },
   {
     "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/scripts/update_checksums.sh",
     "path": "simulation/scripts/update_checksums.sh",
     "source_sha256": "a1bc45bbcf1da8cfed9976539305d02fc52e75cffed2b8b92746a5e38a497e0e",
-    "sha256": "a1bc45bbcf1da8cfed9976539305d02fc52e75cffed2b8b92746a5e38a497e0e",
-    "transformation": "byte-identical copy"
+    "sha256": "f4ddd4033fc251aa2ed510a0bf3df367ecceb6282334c05b89e688c9e70d804c",
+    "transformation": "Adapt the released simulation package to Full/Split-2 conditions and directly available inputs."
   },
   {
     "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/scripts/validate_package.py",
     "path": "simulation/scripts/validate_package.py",
     "source_sha256": "2d29446772bea530a059ea09edc44b8bd2eebefbbc17ee6495717e08805dfb48",
-    "sha256": "2d29446772bea530a059ea09edc44b8bd2eebefbbc17ee6495717e08805dfb48",
-    "transformation": "byte-identical copy"
+    "sha256": "3e41953c47246d9a5e2df43c6f5c7896f918144fce87163997935d26ebfb5ba6",
+    "transformation": "Adapt the released simulation package to Full/Split-2 conditions and directly available inputs."
   },
   {
     "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/scripts/validate_package.sh",
@@ -66,8 +66,8 @@
     "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/scripts/validate_split_topology.py",
     "path": "simulation/scripts/validate_split_topology.py",
     "source_sha256": "1c2e9d05004fb0ad3a46b24ae5d5f0c37fa50f9c7670894dc8d8434e01b40d8a",
-    "sha256": "1c2e9d05004fb0ad3a46b24ae5d5f0c37fa50f9c7670894dc8d8434e01b40d8a",
-    "transformation": "byte-identical copy"
+    "sha256": "affc043832c24ba82234fba1bc11b9a1697f43111c00120096b2714d978726df",
+    "transformation": "Adapt the released Full/Split-2 package to direct inputs and load only the requested OpenMM backend for checks or simulations."
   },
   {
     "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/OpenABC/LICENSE",
@@ -542,15 +542,15 @@
     "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/task_manifest.tsv",
     "path": "simulation/task_manifest.tsv",
     "source_sha256": "adb3b189730cb0ae44dda9e18792b93b0f71c546ff9fb0f0bfeed537a8b1ba8e",
-    "sha256": "adb3b189730cb0ae44dda9e18792b93b0f71c546ff9fb0f0bfeed537a8b1ba8e",
-    "transformation": "byte-identical copy"
+    "sha256": "d580b078c53d057bcbe7126a0f39ed119bd2e29b744c0eeaeebc424c24f514d8",
+    "transformation": "Adapt the released simulation package to Full/Split-2 conditions and directly available inputs."
   },
   {
     "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/design_matrix.tsv",
     "path": "simulation/design_matrix.tsv",
     "source_sha256": "b34d9ecc164150e05793913881e721a3d115577e8cba27173fb6ed1996599326",
-    "sha256": "b34d9ecc164150e05793913881e721a3d115577e8cba27173fb6ed1996599326",
-    "transformation": "byte-identical copy"
+    "sha256": "04f29bf089e2d21b33aaf6ccddcb3e133ea5ad08e30efed8074898048bd02659",
+    "transformation": "Adapt the released simulation package to Full/Split-2 conditions and directly available inputs."
   },
   {
     "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M0O100/run_metadata.json",
@@ -609,20 +609,6 @@
     "transformation": "byte-identical copy"
   },
   {
-    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M10O90-S4/run_metadata.json",
-    "path": "simulation/tasks/work/M10O90-S4/run_metadata.json",
-    "source_sha256": "90e1b56c2cd6b01ac55ed834668b73efb9e09a95544853e4a27bf1d17cca89e7",
-    "sha256": "90e1b56c2cd6b01ac55ed834668b73efb9e09a95544853e4a27bf1d17cca89e7",
-    "transformation": "byte-identical copy"
-  },
-  {
-    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M10O90-S4/molecule_map.tsv",
-    "path": "simulation/tasks/work/M10O90-S4/molecule_map.tsv",
-    "source_sha256": "ad03a367497f0273d0bc057fe9ff7307693df608f02fe091ef5ecd78316f0f06",
-    "sha256": "ad03a367497f0273d0bc057fe9ff7307693df608f02fe091ef5ecd78316f0f06",
-    "transformation": "byte-identical copy"
-  },
-  {
     "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M10O90D1/run_metadata.json",
     "path": "simulation/tasks/work/M10O90D1/run_metadata.json",
     "source_sha256": "bb716b21eb873c7e1b73aa8cd611dd6e01d032410728a1da7ce5b3d289c2d1f5",
@@ -648,20 +634,6 @@
     "path": "simulation/tasks/work/M10O90D1-S2/molecule_map.tsv",
     "source_sha256": "7f808e24aae5087cfc5c61ba36a239fcfdc9cc8a8960e29af91117eb5f0c79f9",
     "sha256": "7f808e24aae5087cfc5c61ba36a239fcfdc9cc8a8960e29af91117eb5f0c79f9",
-    "transformation": "byte-identical copy"
-  },
-  {
-    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M10O90D1-S4/run_metadata.json",
-    "path": "simulation/tasks/work/M10O90D1-S4/run_metadata.json",
-    "source_sha256": "bbf56e15f87c20d315bf09da16ad40bdcf0c5965b6ac911cc04c85a0c2a38929",
-    "sha256": "bbf56e15f87c20d315bf09da16ad40bdcf0c5965b6ac911cc04c85a0c2a38929",
-    "transformation": "byte-identical copy"
-  },
-  {
-    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M10O90D1-S4/molecule_map.tsv",
-    "path": "simulation/tasks/work/M10O90D1-S4/molecule_map.tsv",
-    "source_sha256": "b501d7db1a269ea2873dff0821768aad21e8e363a79534aa7cf7b2e7588e4e36",
-    "sha256": "b501d7db1a269ea2873dff0821768aad21e8e363a79534aa7cf7b2e7588e4e36",
     "transformation": "byte-identical copy"
   },
   {
@@ -847,20 +819,6 @@
     "transformation": "byte-identical copy"
   },
   {
-    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M10O90-S4/run_metadata.json",
-    "path": "simulation/tasks/work-1/M10O90-S4/run_metadata.json",
-    "source_sha256": "730e24bd97669321fc887de2f4e15f36f98fbdd4ed29e4adff2cc66110ff1fd2",
-    "sha256": "730e24bd97669321fc887de2f4e15f36f98fbdd4ed29e4adff2cc66110ff1fd2",
-    "transformation": "byte-identical copy"
-  },
-  {
-    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M10O90-S4/molecule_map.tsv",
-    "path": "simulation/tasks/work-1/M10O90-S4/molecule_map.tsv",
-    "source_sha256": "ad03a367497f0273d0bc057fe9ff7307693df608f02fe091ef5ecd78316f0f06",
-    "sha256": "ad03a367497f0273d0bc057fe9ff7307693df608f02fe091ef5ecd78316f0f06",
-    "transformation": "byte-identical copy"
-  },
-  {
     "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M10O90D1/run_metadata.json",
     "path": "simulation/tasks/work-1/M10O90D1/run_metadata.json",
     "source_sha256": "91c9494900904beb58be6f6b39198044b09a0efc2fdca480798bec912cd304f0",
@@ -886,20 +844,6 @@
     "path": "simulation/tasks/work-1/M10O90D1-S2/molecule_map.tsv",
     "source_sha256": "7f808e24aae5087cfc5c61ba36a239fcfdc9cc8a8960e29af91117eb5f0c79f9",
     "sha256": "7f808e24aae5087cfc5c61ba36a239fcfdc9cc8a8960e29af91117eb5f0c79f9",
-    "transformation": "byte-identical copy"
-  },
-  {
-    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M10O90D1-S4/run_metadata.json",
-    "path": "simulation/tasks/work-1/M10O90D1-S4/run_metadata.json",
-    "source_sha256": "73e7893ff089cbab70785d02c6f12662f215a580dfee53f308bca99d5ab4f73e",
-    "sha256": "73e7893ff089cbab70785d02c6f12662f215a580dfee53f308bca99d5ab4f73e",
-    "transformation": "byte-identical copy"
-  },
-  {
-    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M10O90D1-S4/molecule_map.tsv",
-    "path": "simulation/tasks/work-1/M10O90D1-S4/molecule_map.tsv",
-    "source_sha256": "b501d7db1a269ea2873dff0821768aad21e8e363a79534aa7cf7b2e7588e4e36",
-    "sha256": "b501d7db1a269ea2873dff0821768aad21e8e363a79534aa7cf7b2e7588e4e36",
     "transformation": "byte-identical copy"
   },
   {
@@ -1085,20 +1029,6 @@
     "transformation": "byte-identical copy"
   },
   {
-    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M10O90-S4/run_metadata.json",
-    "path": "simulation/tasks/work-2/M10O90-S4/run_metadata.json",
-    "source_sha256": "d467ef87eeee01a953b74b5949f701e6fc5cacc48e9172d68882b38cdc048c76",
-    "sha256": "d467ef87eeee01a953b74b5949f701e6fc5cacc48e9172d68882b38cdc048c76",
-    "transformation": "byte-identical copy"
-  },
-  {
-    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M10O90-S4/molecule_map.tsv",
-    "path": "simulation/tasks/work-2/M10O90-S4/molecule_map.tsv",
-    "source_sha256": "ad03a367497f0273d0bc057fe9ff7307693df608f02fe091ef5ecd78316f0f06",
-    "sha256": "ad03a367497f0273d0bc057fe9ff7307693df608f02fe091ef5ecd78316f0f06",
-    "transformation": "byte-identical copy"
-  },
-  {
     "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M10O90D1/run_metadata.json",
     "path": "simulation/tasks/work-2/M10O90D1/run_metadata.json",
     "source_sha256": "3710a1b1ca9069ea5dffc8383ec7648fc8e779963f622c60beb7b109e943cbfc",
@@ -1124,20 +1054,6 @@
     "path": "simulation/tasks/work-2/M10O90D1-S2/molecule_map.tsv",
     "source_sha256": "7f808e24aae5087cfc5c61ba36a239fcfdc9cc8a8960e29af91117eb5f0c79f9",
     "sha256": "7f808e24aae5087cfc5c61ba36a239fcfdc9cc8a8960e29af91117eb5f0c79f9",
-    "transformation": "byte-identical copy"
-  },
-  {
-    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M10O90D1-S4/run_metadata.json",
-    "path": "simulation/tasks/work-2/M10O90D1-S4/run_metadata.json",
-    "source_sha256": "716cbbcaf133cb1bffff494ccd3b5c1a68293f8f591f00d3c9c6a28365ba6f59",
-    "sha256": "716cbbcaf133cb1bffff494ccd3b5c1a68293f8f591f00d3c9c6a28365ba6f59",
-    "transformation": "byte-identical copy"
-  },
-  {
-    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M10O90D1-S4/molecule_map.tsv",
-    "path": "simulation/tasks/work-2/M10O90D1-S4/molecule_map.tsv",
-    "source_sha256": "b501d7db1a269ea2873dff0821768aad21e8e363a79534aa7cf7b2e7588e4e36",
-    "sha256": "b501d7db1a269ea2873dff0821768aad21e8e363a79534aa7cf7b2e7588e4e36",
     "transformation": "byte-identical copy"
   },
   {
@@ -1298,78 +1214,78 @@
     "source": "paper_analysis/outputs/tables/DNA_conformation_framewise.csv",
     "path": "analysis/outputs/tables/DNA_conformation_framewise.csv",
     "source_sha256": "b8bdcfe9673c58d6639c14723c704a6d157c08f91a3d091ddd7271b078d9ba19",
-    "sha256": "b8bdcfe9673c58d6639c14723c704a6d157c08f91a3d091ddd7271b078d9ba19",
-    "transformation": "portable paths only"
+    "sha256": "77d580f7222ec684b4b463f98f39b266a8a1f3ea89b970ff1de9911ad1a049af",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/DNA_conformation_with_D1_by_replicate.csv",
     "path": "analysis/outputs/tables/DNA_conformation_with_D1_by_replicate.csv",
     "source_sha256": "a1d917d4d9bdcb9342fea642c8e55d787658617c457056225aa61e4ba1e053d4",
-    "sha256": "a1d917d4d9bdcb9342fea642c8e55d787658617c457056225aa61e4ba1e053d4",
-    "transformation": "portable paths only"
+    "sha256": "113b58a2bcae5fef3bac8cd982abf1464bb45c34aa747829b41ffab5618dc3d4",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/balanced_analysis_validation.csv",
     "path": "analysis/outputs/tables/balanced_analysis_validation.csv",
     "source_sha256": "8296064910b24da6d69f6acacafcfdbd6e9f9ceca1d14d69178beb0ed0eaa7d9",
-    "sha256": "8296064910b24da6d69f6acacafcfdbd6e9f9ceca1d14d69178beb0ed0eaa7d9",
-    "transformation": "portable paths only"
+    "sha256": "8aec8f0b458eabcb89ebab72ffd52c23dd7ef220420d13375cc0a0134db85ced",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/balanced_binned_contact_maps_group_summary.csv",
     "path": "analysis/outputs/tables/balanced_binned_contact_maps_group_summary.csv",
     "source_sha256": "8563beb0f09ee278644d59361d6b2a285b915ce88c3910b084f4f7841c19e072",
-    "sha256": "8563beb0f09ee278644d59361d6b2a285b915ce88c3910b084f4f7841c19e072",
-    "transformation": "portable paths only"
+    "sha256": "73ca52a96837c20478a4442428daf29f799fc2f379f0fd65d4859d3dfae38b97",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/balanced_cluster_group.csv",
     "path": "analysis/outputs/tables/balanced_cluster_group.csv",
     "source_sha256": "8a186522616571caa8cd0ad0d45af4c47bbb5b9c25b0c2c204b41168a4f561f6",
-    "sha256": "8a186522616571caa8cd0ad0d45af4c47bbb5b9c25b0c2c204b41168a4f561f6",
-    "transformation": "portable paths only"
+    "sha256": "0b3008da84d36c72215cac0f2784185082496a229f85aa50f822e430c00d83ca",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/balanced_cluster_repeat.csv",
     "path": "analysis/outputs/tables/balanced_cluster_repeat.csv",
     "source_sha256": "f1b4e559ff772a57596042fdd4ec8de70330ff95a6b1609ed8844073c15d6909",
-    "sha256": "f1b4e559ff772a57596042fdd4ec8de70330ff95a6b1609ed8844073c15d6909",
-    "transformation": "portable paths only"
+    "sha256": "e922e6f191206c2a641a87e3aab83f7409bbfd966531c8ce576b3f26f97b5b19",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/balanced_degree_group.csv",
     "path": "analysis/outputs/tables/balanced_degree_group.csv",
     "source_sha256": "8f1a8f37901539789617aec0cc2ab9d9653791da4ceb553997545f166454234d",
-    "sha256": "8f1a8f37901539789617aec0cc2ab9d9653791da4ceb553997545f166454234d",
-    "transformation": "portable paths only"
+    "sha256": "c25261a5c9119a86bab9995196d72206a6585317cb9db65cbf88ba63b8792f13",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/balanced_frame_group.csv",
     "path": "analysis/outputs/tables/balanced_frame_group.csv",
     "source_sha256": "b49c25db494e6c2969a085a0940dcc6a9f032c80db1d0feeab450b60d88dfc65",
-    "sha256": "b49c25db494e6c2969a085a0940dcc6a9f032c80db1d0feeab450b60d88dfc65",
-    "transformation": "portable paths only"
+    "sha256": "6469aeb740851bb559c252fb6d5251738e572cbdb34a28aa5fa700b45caf8875",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/balanced_frame_repeat.csv",
     "path": "analysis/outputs/tables/balanced_frame_repeat.csv",
     "source_sha256": "eda27a213bd3a06ff035625b02ba98e9c61b3f2d5b644d4313371f6e6c1ac593",
-    "sha256": "eda27a213bd3a06ff035625b02ba98e9c61b3f2d5b644d4313371f6e6c1ac593",
-    "transformation": "portable paths only"
+    "sha256": "1ccdc9f15c8c7c658a421eab0dbe1a9a9c75199c36368ad46054bb8ba006645d",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/balanced_framewise_clusters.csv",
     "path": "analysis/outputs/tables/balanced_framewise_clusters.csv",
     "source_sha256": "22c0d7dbaa5e1408b7eacdd9997a662a5374d91721eaeec459e0bbc76d04f4a0",
-    "sha256": "22c0d7dbaa5e1408b7eacdd9997a662a5374d91721eaeec459e0bbc76d04f4a0",
-    "transformation": "portable paths only"
+    "sha256": "09196017d3e5087e175c34f05ac5332f26afd5951b93afb2174107a1d90ecb97",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/balanced_framewise_network_contacts_DNA.csv",
     "path": "analysis/outputs/tables/balanced_framewise_network_contacts_DNA.csv",
     "source_sha256": "4e9efc6af8b7d4e5394686fc001c12aac7614c46f68e6a7468183d38ca7a2cb9",
-    "sha256": "4e9efc6af8b7d4e5394686fc001c12aac7614c46f68e6a7468183d38ca7a2cb9",
-    "transformation": "portable paths only"
+    "sha256": "1933ae3fc8955e4e6287d01c6813200cfb6e87e29d5ddcecc3485bec91fab4a8",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/balanced_paired.csv",
@@ -1382,8 +1298,8 @@
     "source": "paper_analysis/outputs/tables/balanced_site_profiles_group_summary.csv",
     "path": "analysis/outputs/tables/balanced_site_profiles_group_summary.csv",
     "source_sha256": "54900e9d649f35abffaf7ee29be10f6ab93d1d2fa8de7a191a17fc3fa90cf69d",
-    "sha256": "54900e9d649f35abffaf7ee29be10f6ab93d1d2fa8de7a191a17fc3fa90cf69d",
-    "transformation": "portable paths only"
+    "sha256": "82cb2af464cadd7fe0f24af0bbb567f1dfb0c70540904df0d4c25e6f2f415d96",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/balanced_snapshot_selection.csv",
@@ -1396,120 +1312,120 @@
     "source": "paper_analysis/outputs/tables/definition_audit_framewise.csv",
     "path": "analysis/outputs/tables/definition_audit_framewise.csv",
     "source_sha256": "7c05d8a0de0933ad53743a9e62ba53cd18d2aa39319d3a20612cd3354564bfbe",
-    "sha256": "7c05d8a0de0933ad53743a9e62ba53cd18d2aa39319d3a20612cd3354564bfbe",
-    "transformation": "portable paths only"
+    "sha256": "3f9f221de124ca0c19cda42750db93f7bc8e94da5376caa6ca07d4c3c5804428",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/definition_audit_initial_radial_comparison.csv",
     "path": "analysis/outputs/tables/definition_audit_initial_radial_comparison.csv",
     "source_sha256": "ac0a31af59e495d70d6a07a50ce60540f8f74438bc6dcf0a37b3fa60e683f5e0",
-    "sha256": "ac0a31af59e495d70d6a07a50ce60540f8f74438bc6dcf0a37b3fa60e683f5e0",
-    "transformation": "portable paths only"
+    "sha256": "b201f767f945abeb4fb68d4c23cfdb17d480bfa0a46b0b16d2a2c8a50524c448",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/definition_audit_mask_decomposition_repeat.csv",
     "path": "analysis/outputs/tables/definition_audit_mask_decomposition_repeat.csv",
     "source_sha256": "06cee47a7d7dc5f14b1df486050172825fd729111b7e92f73e493aa6759d810f",
-    "sha256": "06cee47a7d7dc5f14b1df486050172825fd729111b7e92f73e493aa6759d810f",
-    "transformation": "portable paths only"
+    "sha256": "e3128394229d43866e34e30b5bb32ce6bcd75d27b4a26dec75dc9e3333b3abd5",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/definition_audit_mask_transfer_group.csv",
     "path": "analysis/outputs/tables/definition_audit_mask_transfer_group.csv",
     "source_sha256": "87e7bada37f4d9deafbc19fd6e5474cce124672897d42ad1668d38e4abe31463",
-    "sha256": "87e7bada37f4d9deafbc19fd6e5474cce124672897d42ad1668d38e4abe31463",
-    "transformation": "portable paths only"
+    "sha256": "3f8b0ab699ca5647ebe96fd318876df7e40fe4d59a40b4e296e34034df0e3250",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/definition_audit_mask_transfer_repeat.csv",
     "path": "analysis/outputs/tables/definition_audit_mask_transfer_repeat.csv",
     "source_sha256": "d7073ad1526d9dc345e860cc6299062798058b66236cc48f8fbce5fc60d9b8af",
-    "sha256": "d7073ad1526d9dc345e860cc6299062798058b66236cc48f8fbce5fc60d9b8af",
-    "transformation": "portable paths only"
+    "sha256": "a03b8fa927905098fe8eaad092d987d2a6d62c39eb2f2adb5851f1b87ec22500",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/definition_audit_radial_paired_repeat.csv",
     "path": "analysis/outputs/tables/definition_audit_radial_paired_repeat.csv",
     "source_sha256": "ba9f7efe8d9255c7dbb9a258d0356798676f42353d53f193cb0c9f60891b819e",
-    "sha256": "ba9f7efe8d9255c7dbb9a258d0356798676f42353d53f193cb0c9f60891b819e",
-    "transformation": "portable paths only"
+    "sha256": "877377ab4fae526c98992a6d3a38ef45a8ed69e7790412b8af90aefaf4cc0c09",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/definition_audit_repeat.csv",
     "path": "analysis/outputs/tables/definition_audit_repeat.csv",
     "source_sha256": "f62777d7cbbc99777a6ac31ffd62b1cd0809b7fb6e1d482b2b3635a3879a1061",
-    "sha256": "f62777d7cbbc99777a6ac31ffd62b1cd0809b7fb6e1d482b2b3635a3879a1061",
-    "transformation": "portable paths only"
+    "sha256": "851c0385c0ae10f5daa2a084a6319b8d0392626270a5d6afab751e2ccc286ad6",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/definition_audit_validation.csv",
     "path": "analysis/outputs/tables/definition_audit_validation.csv",
     "source_sha256": "0ff53e09e5d1c29d2fbdf43a7411243d4c7ec5901e50993e227ac05df7af2fd9",
-    "sha256": "0ff53e09e5d1c29d2fbdf43a7411243d4c7ec5901e50993e227ac05df7af2fd9",
-    "transformation": "portable paths only"
+    "sha256": "05d08ef04c5f627bb206bc515fd4d93ef187897be58eba8ae725c96bdf953e57",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/mechanism_framewise.csv",
     "path": "analysis/outputs/tables/mechanism_framewise.csv",
     "source_sha256": "b97a982d312c43194fe5c351ca8441be5fb32825dffc1817c95cd1b8ff6a9054",
-    "sha256": "b97a982d312c43194fe5c351ca8441be5fb32825dffc1817c95cd1b8ff6a9054",
-    "transformation": "portable paths only"
+    "sha256": "7d7117f2b9a45f624219107121d8dd9b777bd8dd79a157766c26947fa3e470aa",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/mechanism_group.csv",
     "path": "analysis/outputs/tables/mechanism_group.csv",
     "source_sha256": "f4c20c6693a12683faf0578f7d1ef297e198ec266c3dde6e9fe6313d433a067f",
-    "sha256": "f4c20c6693a12683faf0578f7d1ef297e198ec266c3dde6e9fe6313d433a067f",
-    "transformation": "portable paths only"
+    "sha256": "898de67c2fa9e9926f1afbe534b72d082696e50b4676d7ac44c6e7d4b0be1d02",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/mechanism_radial_histogram_group.csv",
     "path": "analysis/outputs/tables/mechanism_radial_histogram_group.csv",
     "source_sha256": "e40565d8cbf9cab16ca2df0aa0c79f4360426dea3cb2749a3a5662e90ab2a10d",
-    "sha256": "e40565d8cbf9cab16ca2df0aa0c79f4360426dea3cb2749a3a5662e90ab2a10d",
-    "transformation": "portable paths only"
+    "sha256": "d008bed6ab1dad0b6ccff26363df4cee77cfbb315ca4440f2a15d217dd17470c",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/mechanism_radial_histogram_repeat.csv",
     "path": "analysis/outputs/tables/mechanism_radial_histogram_repeat.csv",
     "source_sha256": "7afd2696d39a1b1554265cfaffb231f56e30b6082e6f974f4c36db680accdbd8",
-    "sha256": "7afd2696d39a1b1554265cfaffb231f56e30b6082e6f974f4c36db680accdbd8",
-    "transformation": "portable paths only"
+    "sha256": "d107d2bf6e988f72ad0fe34cf7422854137e1608fb5b293ba4599d5be9abed1f",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/mechanism_repeat.csv",
     "path": "analysis/outputs/tables/mechanism_repeat.csv",
     "source_sha256": "06022e2cef8076c3e30f3c4dc5538e7f84f244fccde113084248a985294668aa",
-    "sha256": "06022e2cef8076c3e30f3c4dc5538e7f84f244fccde113084248a985294668aa",
-    "transformation": "portable paths only"
+    "sha256": "4fc6c754df04c2a2eb5683b4576eef7115f0198a95893637b072484c9c06fbbe",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/mechanism_split_did_group.csv",
     "path": "analysis/outputs/tables/mechanism_split_did_group.csv",
     "source_sha256": "d7ca0305e6cc0a4f85a977af795d7c89dcb5fe06d96732ccfc44ca151fd55d63",
-    "sha256": "d7ca0305e6cc0a4f85a977af795d7c89dcb5fe06d96732ccfc44ca151fd55d63",
-    "transformation": "portable paths only"
+    "sha256": "871d39182ca1d0872d0c91e70e199b5180110856909de444c7498f0f6e1c3860",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/mechanism_split_did_repeat.csv",
     "path": "analysis/outputs/tables/mechanism_split_did_repeat.csv",
     "source_sha256": "7ce2238d7ac019a5250da99f14572e632791f4ec7af7b13e7446ce8332af5dd8",
-    "sha256": "7ce2238d7ac019a5250da99f14572e632791f4ec7af7b13e7446ce8332af5dd8",
-    "transformation": "portable paths only"
+    "sha256": "25b39ca4bc214e10da87acb86e9ca1c451f889d8796b038932c80bec52560a2e",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/mechanism_split_effects_repeat.csv",
     "path": "analysis/outputs/tables/mechanism_split_effects_repeat.csv",
     "source_sha256": "ca2372146ed9301c70580d8145e3e4be0e17475eab006b5d5092548b0e9a9745",
-    "sha256": "ca2372146ed9301c70580d8145e3e4be0e17475eab006b5d5092548b0e9a9745",
-    "transformation": "portable paths only"
+    "sha256": "bf0581f63d5e125622354c21c084f167465792955531484d6ba4e5bf98ad68cf",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/mechanism_validation.csv",
     "path": "analysis/outputs/tables/mechanism_validation.csv",
     "source_sha256": "6ffe4233307862e01ef9aebc011143c3be952fcc371fd619027113b27462826d",
-    "sha256": "6ffe4233307862e01ef9aebc011143c3be952fcc371fd619027113b27462826d",
-    "transformation": "portable paths only"
+    "sha256": "e17cf31df05bad33f5865adc0e69d45b262e18ae7dc81f126615d081c4d28ab4",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/publication_1000frame_numerical_summary.csv",
@@ -1529,15 +1445,15 @@
     "source": "paper_analysis/outputs/tables/system_design.csv",
     "path": "analysis/outputs/tables/system_design.csv",
     "source_sha256": "cb043774e80c762c1b7452cc80ee036b5ad4b9da3a56a35df941c8da33478401",
-    "sha256": "cb043774e80c762c1b7452cc80ee036b5ad4b9da3a56a35df941c8da33478401",
-    "transformation": "portable paths only"
+    "sha256": "a97220a36fa54e2cf742192e2ec85718faa0e65ad4f5c50d31ca0db47f08e193",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/outputs/tables/trajectory_manifest.csv",
     "path": "analysis/outputs/tables/trajectory_manifest.csv",
     "source_sha256": "b9beb08653640f3a87c1f29b0ccc237d683d16795086750076f1ace941e3b7b8",
-    "sha256": "4cf149fc88489fd5c53f56ba2162dcd497d1a431a6a1d45055eec8567c7635ec",
-    "transformation": "portable paths only"
+    "sha256": "2dc8e39805a38084e428196100433587c72d226711f1ca5d94cb2727808ec839",
+    "transformation": "Retain Full/Split-2 source data; remove four-fragment rows and columns; refresh derived contrast and audit summaries where needed."
   },
   {
     "source": "paper_analysis/FIG-10-10/TOC/TOC.pdf",
@@ -1680,13 +1596,6 @@
     "transformation": "byte-identical copy"
   },
   {
-    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M10O90-S4/run.sh",
-    "path": "simulation/tasks/work/M10O90-S4/run.sh",
-    "source_sha256": "fdd6d176ce368f0087133f90ab8836c877865a769e17649195a613cb71472386",
-    "sha256": "fdd6d176ce368f0087133f90ab8836c877865a769e17649195a613cb71472386",
-    "transformation": "byte-identical copy"
-  },
-  {
     "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M10O90D1/run.sh",
     "path": "simulation/tasks/work/M10O90D1/run.sh",
     "source_sha256": "fdd6d176ce368f0087133f90ab8836c877865a769e17649195a613cb71472386",
@@ -1696,13 +1605,6 @@
   {
     "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M10O90D1-S2/run.sh",
     "path": "simulation/tasks/work/M10O90D1-S2/run.sh",
-    "source_sha256": "fdd6d176ce368f0087133f90ab8836c877865a769e17649195a613cb71472386",
-    "sha256": "fdd6d176ce368f0087133f90ab8836c877865a769e17649195a613cb71472386",
-    "transformation": "byte-identical copy"
-  },
-  {
-    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M10O90D1-S4/run.sh",
-    "path": "simulation/tasks/work/M10O90D1-S4/run.sh",
     "source_sha256": "fdd6d176ce368f0087133f90ab8836c877865a769e17649195a613cb71472386",
     "sha256": "fdd6d176ce368f0087133f90ab8836c877865a769e17649195a613cb71472386",
     "transformation": "byte-identical copy"
@@ -1799,13 +1701,6 @@
     "transformation": "byte-identical copy"
   },
   {
-    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M10O90-S4/run.sh",
-    "path": "simulation/tasks/work-1/M10O90-S4/run.sh",
-    "source_sha256": "fdd6d176ce368f0087133f90ab8836c877865a769e17649195a613cb71472386",
-    "sha256": "fdd6d176ce368f0087133f90ab8836c877865a769e17649195a613cb71472386",
-    "transformation": "byte-identical copy"
-  },
-  {
     "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M10O90D1/run.sh",
     "path": "simulation/tasks/work-1/M10O90D1/run.sh",
     "source_sha256": "fdd6d176ce368f0087133f90ab8836c877865a769e17649195a613cb71472386",
@@ -1815,13 +1710,6 @@
   {
     "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M10O90D1-S2/run.sh",
     "path": "simulation/tasks/work-1/M10O90D1-S2/run.sh",
-    "source_sha256": "fdd6d176ce368f0087133f90ab8836c877865a769e17649195a613cb71472386",
-    "sha256": "fdd6d176ce368f0087133f90ab8836c877865a769e17649195a613cb71472386",
-    "transformation": "byte-identical copy"
-  },
-  {
-    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M10O90D1-S4/run.sh",
-    "path": "simulation/tasks/work-1/M10O90D1-S4/run.sh",
     "source_sha256": "fdd6d176ce368f0087133f90ab8836c877865a769e17649195a613cb71472386",
     "sha256": "fdd6d176ce368f0087133f90ab8836c877865a769e17649195a613cb71472386",
     "transformation": "byte-identical copy"
@@ -1918,13 +1806,6 @@
     "transformation": "byte-identical copy"
   },
   {
-    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M10O90-S4/run.sh",
-    "path": "simulation/tasks/work-2/M10O90-S4/run.sh",
-    "source_sha256": "fdd6d176ce368f0087133f90ab8836c877865a769e17649195a613cb71472386",
-    "sha256": "fdd6d176ce368f0087133f90ab8836c877865a769e17649195a613cb71472386",
-    "transformation": "byte-identical copy"
-  },
-  {
     "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M10O90D1/run.sh",
     "path": "simulation/tasks/work-2/M10O90D1/run.sh",
     "source_sha256": "fdd6d176ce368f0087133f90ab8836c877865a769e17649195a613cb71472386",
@@ -1934,13 +1815,6 @@
   {
     "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M10O90D1-S2/run.sh",
     "path": "simulation/tasks/work-2/M10O90D1-S2/run.sh",
-    "source_sha256": "fdd6d176ce368f0087133f90ab8836c877865a769e17649195a613cb71472386",
-    "sha256": "fdd6d176ce368f0087133f90ab8836c877865a769e17649195a613cb71472386",
-    "transformation": "byte-identical copy"
-  },
-  {
-    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M10O90D1-S4/run.sh",
-    "path": "simulation/tasks/work-2/M10O90D1-S4/run.sh",
     "source_sha256": "fdd6d176ce368f0087133f90ab8836c877865a769e17649195a613cb71472386",
     "sha256": "fdd6d176ce368f0087133f90ab8836c877865a769e17649195a613cb71472386",
     "transformation": "byte-identical copy"
@@ -2019,15 +1893,15 @@
     "source": "paper_analysis/plot_reframed_figures.py",
     "path": "analysis/plot_reframed_figures.py",
     "source_sha256": "302584c727db4c062e779bdc66367874aad2d3ef82715c962baf21045e750946",
-    "sha256": "ba8e50856f29e3b80d9aa6054636b3261479674507fb4ad818a19d2d5ce557dd",
-    "transformation": "Publication numerical algorithms retained; portable paths, original-frame selection, and final per-figure export settings adapted where needed"
+    "sha256": "e802f17ef8cead0e559afc2760d478ecc1c80081ac45678ae67d160b1242365c",
+    "transformation": "Adapt the publication workflow to direct inputs and Full/Split-2 conditions; preserve final FIG-10-10 plotting definitions."
   },
   {
     "source": "paper_analysis/plot_reframed_supplementary.py",
     "path": "analysis/plot_reframed_supplementary.py",
     "source_sha256": "51e3f2e184fc354aafa2ae447e4645218ddb9fd1a0366899907b33a08c75f559",
-    "sha256": "16fcbaa68ddd9d2e10bae577a26d7063cb7397e3f68b674f89063a10379fcacc",
-    "transformation": "Publication numerical algorithms retained; portable paths, original-frame selection, and final per-figure export settings adapted where needed"
+    "sha256": "525612dfddb1d5c6d23e1986b4dbbe3611e8b7f20f60687188d4b8b8c1f047c9",
+    "transformation": "Adapt the publication workflow to direct inputs and Full/Split-2 conditions; preserve final FIG-10-10 plotting definitions."
   },
   {
     "source": "paper_analysis/publication_snapshots.py",
@@ -2061,22 +1935,22 @@
     "source": "paper_analysis/run_balanced_analysis.py",
     "path": "analysis/run_balanced_analysis.py",
     "source_sha256": "72e546abfc4ccb66a543b36b5dbd762974034017f1a5c533ae6ed99510b67ea9",
-    "sha256": "96c05aba4735d1149310551c756a9597a563aba5e6a38ab49b4722018eb58e9d",
-    "transformation": "Publication numerical algorithms retained; portable paths, original-frame selection, and final per-figure export settings adapted where needed"
+    "sha256": "590f0703a3e90fd6b160262f8139b56f39b0a65b5c17ee00baac615c664c94d5",
+    "transformation": "Adapt the publication workflow to direct inputs and Full/Split-2 conditions; preserve final FIG-10-10 plotting definitions."
   },
   {
     "source": "paper_analysis/run_definition_audits.py",
     "path": "analysis/run_definition_audits.py",
     "source_sha256": "4b20ae5671e60ed07e4efdf8b55f6aa1d6752d0bdc3ab85ccc675ea581667155",
-    "sha256": "e211f205d79be9b839b723f41f9d6ae5255b60be4a4c3035faa4fafcecad48a7",
-    "transformation": "Publication numerical algorithms retained; portable paths, original-frame selection, and final per-figure export settings adapted where needed"
+    "sha256": "ebd3e3b508baf4db82f9fb1cec717a943559bc168061d51b3103cff2615355a1",
+    "transformation": "Adapt the publication workflow to direct inputs and Full/Split-2 conditions; preserve final FIG-10-10 plotting definitions."
   },
   {
     "source": "paper_analysis/run_mechanism_extensions.py",
     "path": "analysis/run_mechanism_extensions.py",
     "source_sha256": "75cc47226d697b461abc82abd09a86df7ced3f8ef1a159e0e4aa0b827a93881f",
-    "sha256": "466411d2683b24bab75eafd557ddec7c5bbc139f686228aa395a377ab2bccf10",
-    "transformation": "Publication numerical algorithms retained; portable paths, original-frame selection, and final per-figure export settings adapted where needed"
+    "sha256": "78e6c5d4a38935f92f865ff42dccf9147993678848cf229b3cfdb1ab46f9cfda",
+    "transformation": "Adapt the publication workflow to direct inputs and Full/Split-2 conditions; preserve final FIG-10-10 plotting definitions."
   },
   {
     "source": "paper_analysis/run_publication_analysis.py",
@@ -2091,5 +1965,891 @@
     "source_sha256": "6b42816da9490e1bb49c449ac17165f00e97bc349b5e097e00c79e54158868f3",
     "sha256": "8ca29826b2d9add59f5b179fcb7baf0bf2987ed605afbdac7f98bcb2bc0e80d2",
     "transformation": "Publication numerical algorithms retained; portable paths, original-frame selection, and final per-figure export settings adapted where needed"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M0O100/start.pdb",
+    "path": "simulation/tasks/work/M0O100/start.pdb",
+    "sha256": "63eb58eed9e312f3946dce3c7b32c9d51027a7a1393ae374ed92c5a1375c6e0d",
+    "source_sha256": "63eb58eed9e312f3946dce3c7b32c9d51027a7a1393ae374ed92c5a1375c6e0d",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M0O100/system.xml",
+    "path": "simulation/tasks/work/M0O100/system.xml",
+    "sha256": "eb3461c076353da06e51d3ac92345eb0b53e0817006f0dde82459c80b210f0e5",
+    "source_sha256": "eb3461c076353da06e51d3ac92345eb0b53e0817006f0dde82459c80b210f0e5",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M0O100D1/start.pdb",
+    "path": "simulation/tasks/work/M0O100D1/start.pdb",
+    "sha256": "287df1d1d6cf13cbe701abc0945d7c26964a0b7888338bdd4ec39e19bbbb971a",
+    "source_sha256": "287df1d1d6cf13cbe701abc0945d7c26964a0b7888338bdd4ec39e19bbbb971a",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M0O100D1/system.xml",
+    "path": "simulation/tasks/work/M0O100D1/system.xml",
+    "sha256": "7d1ea0221b7f4318e903c164d44e0d552669109bb5f9a400722eeb92af7b60b1",
+    "source_sha256": "7d1ea0221b7f4318e903c164d44e0d552669109bb5f9a400722eeb92af7b60b1",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M10O90/start.pdb",
+    "path": "simulation/tasks/work/M10O90/start.pdb",
+    "sha256": "bfe0f087e34a594f8a69d7652bb2654a5797669c2d375a11a02a5d0422652bd1",
+    "source_sha256": "bfe0f087e34a594f8a69d7652bb2654a5797669c2d375a11a02a5d0422652bd1",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M10O90/system.xml",
+    "path": "simulation/tasks/work/M10O90/system.xml",
+    "sha256": "5820c713c45de47e81714b9eb87175183b5d5aa859e223ecbb1f66b3c3a344e6",
+    "source_sha256": "5820c713c45de47e81714b9eb87175183b5d5aa859e223ecbb1f66b3c3a344e6",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M10O90-S2/start.pdb",
+    "path": "simulation/tasks/work/M10O90-S2/start.pdb",
+    "sha256": "bfe0f087e34a594f8a69d7652bb2654a5797669c2d375a11a02a5d0422652bd1",
+    "source_sha256": "bfe0f087e34a594f8a69d7652bb2654a5797669c2d375a11a02a5d0422652bd1",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M10O90-S2/system.xml",
+    "path": "simulation/tasks/work/M10O90-S2/system.xml",
+    "sha256": "83765da5f1adb6b73f2375d34a3a8dc98e73958f4de6a00116057e167782fcb3",
+    "source_sha256": "83765da5f1adb6b73f2375d34a3a8dc98e73958f4de6a00116057e167782fcb3",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M10O90D1/start.pdb",
+    "path": "simulation/tasks/work/M10O90D1/start.pdb",
+    "sha256": "75084bf6c0ebd96e1adc7e633a79f66b757854bafb6535409a4704c733c0f54a",
+    "source_sha256": "75084bf6c0ebd96e1adc7e633a79f66b757854bafb6535409a4704c733c0f54a",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M10O90D1/system.xml",
+    "path": "simulation/tasks/work/M10O90D1/system.xml",
+    "sha256": "7edfb5b4d904271693c90da3146f94685e5af717fdbd30c422e720a5265d8ffc",
+    "source_sha256": "7edfb5b4d904271693c90da3146f94685e5af717fdbd30c422e720a5265d8ffc",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M10O90D1-S2/start.pdb",
+    "path": "simulation/tasks/work/M10O90D1-S2/start.pdb",
+    "sha256": "75084bf6c0ebd96e1adc7e633a79f66b757854bafb6535409a4704c733c0f54a",
+    "source_sha256": "75084bf6c0ebd96e1adc7e633a79f66b757854bafb6535409a4704c733c0f54a",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M10O90D1-S2/system.xml",
+    "path": "simulation/tasks/work/M10O90D1-S2/system.xml",
+    "sha256": "31060e7e5f51dae11cfb9f46a99c93d34871d2e34eea578238a90c35818a16be",
+    "source_sha256": "31060e7e5f51dae11cfb9f46a99c93d34871d2e34eea578238a90c35818a16be",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M15O85/start.pdb",
+    "path": "simulation/tasks/work/M15O85/start.pdb",
+    "sha256": "14d364a29afe016db0f487e1d62beaa7612aaa41e6587462f8df8372c192671d",
+    "source_sha256": "14d364a29afe016db0f487e1d62beaa7612aaa41e6587462f8df8372c192671d",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M15O85/system.xml",
+    "path": "simulation/tasks/work/M15O85/system.xml",
+    "sha256": "812cf097df0f493bd89084019ed9f56ff60abcff449bc5d9a97b33b061f8f525",
+    "source_sha256": "812cf097df0f493bd89084019ed9f56ff60abcff449bc5d9a97b33b061f8f525",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M20O80/start.pdb",
+    "path": "simulation/tasks/work/M20O80/start.pdb",
+    "sha256": "807be4b37d6a0fdf29bea6cd437d90afb426aa61f1dc4641436f8feb522919b7",
+    "source_sha256": "807be4b37d6a0fdf29bea6cd437d90afb426aa61f1dc4641436f8feb522919b7",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M20O80/system.xml",
+    "path": "simulation/tasks/work/M20O80/system.xml",
+    "sha256": "b96d709d3417d6a6c79fef9284ee470b0ba629e26aea02b2f9c6d99ae067cc75",
+    "source_sha256": "b96d709d3417d6a6c79fef9284ee470b0ba629e26aea02b2f9c6d99ae067cc75",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M20O80D1/start.pdb",
+    "path": "simulation/tasks/work/M20O80D1/start.pdb",
+    "sha256": "9bff7f7674744f11d8075b4fb2f5041c0f9f321efed781ab87e08af147943584",
+    "source_sha256": "9bff7f7674744f11d8075b4fb2f5041c0f9f321efed781ab87e08af147943584",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M20O80D1/system.xml",
+    "path": "simulation/tasks/work/M20O80D1/system.xml",
+    "sha256": "1d91e0db0453b3d712cc08a74f0d8ef32a1f6e58b3bea2c69740f7256aa43d35",
+    "source_sha256": "1d91e0db0453b3d712cc08a74f0d8ef32a1f6e58b3bea2c69740f7256aa43d35",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M25O75/start.pdb",
+    "path": "simulation/tasks/work/M25O75/start.pdb",
+    "sha256": "4dee4804c2f5949bfaf4f3bb108fd5f60d315cbe46177fe9411a797a6de939c7",
+    "source_sha256": "4dee4804c2f5949bfaf4f3bb108fd5f60d315cbe46177fe9411a797a6de939c7",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M25O75/system.xml",
+    "path": "simulation/tasks/work/M25O75/system.xml",
+    "sha256": "c7fb94a9975878775df92882c826d8126913e9dd2480b33e219e4c0f0ab1e183",
+    "source_sha256": "c7fb94a9975878775df92882c826d8126913e9dd2480b33e219e4c0f0ab1e183",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M30O70/start.pdb",
+    "path": "simulation/tasks/work/M30O70/start.pdb",
+    "sha256": "bff643dfbb987182ec29ec26a655fda314976d1ce75472c62c00ce3ca628edec",
+    "source_sha256": "bff643dfbb987182ec29ec26a655fda314976d1ce75472c62c00ce3ca628edec",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M30O70/system.xml",
+    "path": "simulation/tasks/work/M30O70/system.xml",
+    "sha256": "a5ae902bddc16abb7e03991c87355888664e12c7042734f14189c3c89058f978",
+    "source_sha256": "a5ae902bddc16abb7e03991c87355888664e12c7042734f14189c3c89058f978",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M50O0/start.pdb",
+    "path": "simulation/tasks/work/M50O0/start.pdb",
+    "sha256": "e900a024ad9bbf977452eab9da56c3f2289379812f538ed6d5fe66fe8b20231c",
+    "source_sha256": "e900a024ad9bbf977452eab9da56c3f2289379812f538ed6d5fe66fe8b20231c",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M50O0/system.xml",
+    "path": "simulation/tasks/work/M50O0/system.xml",
+    "sha256": "bb34f0e6b9a8894ad2873326923947d10d1fcf12e748356f4eed68d6d2151025",
+    "source_sha256": "bb34f0e6b9a8894ad2873326923947d10d1fcf12e748356f4eed68d6d2151025",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M50O0D1/start.pdb",
+    "path": "simulation/tasks/work/M50O0D1/start.pdb",
+    "sha256": "202ef6b418f2b979d38e1365321b9843880eb669a094b4dfd9d46b5b02a1831c",
+    "source_sha256": "202ef6b418f2b979d38e1365321b9843880eb669a094b4dfd9d46b5b02a1831c",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M50O0D1/system.xml",
+    "path": "simulation/tasks/work/M50O0D1/system.xml",
+    "sha256": "5e4f2f189d442318ae320bb7e4771bced9bebeb914d9dfbc40797900576ca15b",
+    "source_sha256": "5e4f2f189d442318ae320bb7e4771bced9bebeb914d9dfbc40797900576ca15b",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M50O50/start.pdb",
+    "path": "simulation/tasks/work/M50O50/start.pdb",
+    "sha256": "deb08f6717342111ae209fde42700c1a1c2387a9e4ff42aeabafb3f1c2aa42f4",
+    "source_sha256": "deb08f6717342111ae209fde42700c1a1c2387a9e4ff42aeabafb3f1c2aa42f4",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M50O50/system.xml",
+    "path": "simulation/tasks/work/M50O50/system.xml",
+    "sha256": "d12f146f0e48a9a18717dcfe6481e6c13c8d60255cd32f83313f89a138a7aa21",
+    "source_sha256": "d12f146f0e48a9a18717dcfe6481e6c13c8d60255cd32f83313f89a138a7aa21",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M5O95/start.pdb",
+    "path": "simulation/tasks/work/M5O95/start.pdb",
+    "sha256": "82fc206ff21a2ae2219ef36940e3077e1475628bd302cccf28dc37ec46a58247",
+    "source_sha256": "82fc206ff21a2ae2219ef36940e3077e1475628bd302cccf28dc37ec46a58247",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M5O95/system.xml",
+    "path": "simulation/tasks/work/M5O95/system.xml",
+    "sha256": "55eacea5322f95188f08a8e3f10c15fa21eaf0f373e9257745b830666c6cd9fe",
+    "source_sha256": "55eacea5322f95188f08a8e3f10c15fa21eaf0f373e9257745b830666c6cd9fe",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M0O100/start.pdb",
+    "path": "simulation/tasks/work-1/M0O100/start.pdb",
+    "sha256": "5c2f0de028ac8977cdfb09e5b4cfb08f404bc2af67d9a644dfe70a6ad7ed229a",
+    "source_sha256": "5c2f0de028ac8977cdfb09e5b4cfb08f404bc2af67d9a644dfe70a6ad7ed229a",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M0O100/system.xml",
+    "path": "simulation/tasks/work-1/M0O100/system.xml",
+    "sha256": "eb3461c076353da06e51d3ac92345eb0b53e0817006f0dde82459c80b210f0e5",
+    "source_sha256": "eb3461c076353da06e51d3ac92345eb0b53e0817006f0dde82459c80b210f0e5",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M0O100D1/start.pdb",
+    "path": "simulation/tasks/work-1/M0O100D1/start.pdb",
+    "sha256": "8057627e6280ac43ef705503d71ae02110ebb82921e520149cc8ac73e400ef1a",
+    "source_sha256": "8057627e6280ac43ef705503d71ae02110ebb82921e520149cc8ac73e400ef1a",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M0O100D1/system.xml",
+    "path": "simulation/tasks/work-1/M0O100D1/system.xml",
+    "sha256": "7d1ea0221b7f4318e903c164d44e0d552669109bb5f9a400722eeb92af7b60b1",
+    "source_sha256": "7d1ea0221b7f4318e903c164d44e0d552669109bb5f9a400722eeb92af7b60b1",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M10O90/start.pdb",
+    "path": "simulation/tasks/work-1/M10O90/start.pdb",
+    "sha256": "a114cc4d073caa2dc7a0364f3dbe0a70f4589799173a15f0f0557be1ce9a200b",
+    "source_sha256": "a114cc4d073caa2dc7a0364f3dbe0a70f4589799173a15f0f0557be1ce9a200b",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M10O90/system.xml",
+    "path": "simulation/tasks/work-1/M10O90/system.xml",
+    "sha256": "5820c713c45de47e81714b9eb87175183b5d5aa859e223ecbb1f66b3c3a344e6",
+    "source_sha256": "5820c713c45de47e81714b9eb87175183b5d5aa859e223ecbb1f66b3c3a344e6",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M10O90-S2/start.pdb",
+    "path": "simulation/tasks/work-1/M10O90-S2/start.pdb",
+    "sha256": "a114cc4d073caa2dc7a0364f3dbe0a70f4589799173a15f0f0557be1ce9a200b",
+    "source_sha256": "a114cc4d073caa2dc7a0364f3dbe0a70f4589799173a15f0f0557be1ce9a200b",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M10O90-S2/system.xml",
+    "path": "simulation/tasks/work-1/M10O90-S2/system.xml",
+    "sha256": "83765da5f1adb6b73f2375d34a3a8dc98e73958f4de6a00116057e167782fcb3",
+    "source_sha256": "83765da5f1adb6b73f2375d34a3a8dc98e73958f4de6a00116057e167782fcb3",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M10O90D1/start.pdb",
+    "path": "simulation/tasks/work-1/M10O90D1/start.pdb",
+    "sha256": "3748d3b2ac8c3f81b9d803e721342f18c80e29e4ecc39ffeb583203410b448d2",
+    "source_sha256": "3748d3b2ac8c3f81b9d803e721342f18c80e29e4ecc39ffeb583203410b448d2",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M10O90D1/system.xml",
+    "path": "simulation/tasks/work-1/M10O90D1/system.xml",
+    "sha256": "7edfb5b4d904271693c90da3146f94685e5af717fdbd30c422e720a5265d8ffc",
+    "source_sha256": "7edfb5b4d904271693c90da3146f94685e5af717fdbd30c422e720a5265d8ffc",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M10O90D1-S2/start.pdb",
+    "path": "simulation/tasks/work-1/M10O90D1-S2/start.pdb",
+    "sha256": "3748d3b2ac8c3f81b9d803e721342f18c80e29e4ecc39ffeb583203410b448d2",
+    "source_sha256": "3748d3b2ac8c3f81b9d803e721342f18c80e29e4ecc39ffeb583203410b448d2",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M10O90D1-S2/system.xml",
+    "path": "simulation/tasks/work-1/M10O90D1-S2/system.xml",
+    "sha256": "31060e7e5f51dae11cfb9f46a99c93d34871d2e34eea578238a90c35818a16be",
+    "source_sha256": "31060e7e5f51dae11cfb9f46a99c93d34871d2e34eea578238a90c35818a16be",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M15O85/start.pdb",
+    "path": "simulation/tasks/work-1/M15O85/start.pdb",
+    "sha256": "239d5fcfd84ee3cd0a5f21eee74cae9289032d73d61a0ae40c054f790487dfbe",
+    "source_sha256": "239d5fcfd84ee3cd0a5f21eee74cae9289032d73d61a0ae40c054f790487dfbe",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M15O85/system.xml",
+    "path": "simulation/tasks/work-1/M15O85/system.xml",
+    "sha256": "812cf097df0f493bd89084019ed9f56ff60abcff449bc5d9a97b33b061f8f525",
+    "source_sha256": "812cf097df0f493bd89084019ed9f56ff60abcff449bc5d9a97b33b061f8f525",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M20O80/start.pdb",
+    "path": "simulation/tasks/work-1/M20O80/start.pdb",
+    "sha256": "53df01905ab421e8cc6a06140beaf8cbfe881c02b0e54b1b5f1a5af9e4d19317",
+    "source_sha256": "53df01905ab421e8cc6a06140beaf8cbfe881c02b0e54b1b5f1a5af9e4d19317",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M20O80/system.xml",
+    "path": "simulation/tasks/work-1/M20O80/system.xml",
+    "sha256": "b96d709d3417d6a6c79fef9284ee470b0ba629e26aea02b2f9c6d99ae067cc75",
+    "source_sha256": "b96d709d3417d6a6c79fef9284ee470b0ba629e26aea02b2f9c6d99ae067cc75",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M20O80D1/start.pdb",
+    "path": "simulation/tasks/work-1/M20O80D1/start.pdb",
+    "sha256": "2f3adea6fe5d631a2e1ae3ca178e1c3f53b5538de02052481c6bff079b6153d1",
+    "source_sha256": "2f3adea6fe5d631a2e1ae3ca178e1c3f53b5538de02052481c6bff079b6153d1",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M20O80D1/system.xml",
+    "path": "simulation/tasks/work-1/M20O80D1/system.xml",
+    "sha256": "1d91e0db0453b3d712cc08a74f0d8ef32a1f6e58b3bea2c69740f7256aa43d35",
+    "source_sha256": "1d91e0db0453b3d712cc08a74f0d8ef32a1f6e58b3bea2c69740f7256aa43d35",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M25O75/start.pdb",
+    "path": "simulation/tasks/work-1/M25O75/start.pdb",
+    "sha256": "0de345b53a3abab40669875daf54a1fb557ee7d9a12198064483ec66823043fd",
+    "source_sha256": "0de345b53a3abab40669875daf54a1fb557ee7d9a12198064483ec66823043fd",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M25O75/system.xml",
+    "path": "simulation/tasks/work-1/M25O75/system.xml",
+    "sha256": "c7fb94a9975878775df92882c826d8126913e9dd2480b33e219e4c0f0ab1e183",
+    "source_sha256": "c7fb94a9975878775df92882c826d8126913e9dd2480b33e219e4c0f0ab1e183",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M30O70/start.pdb",
+    "path": "simulation/tasks/work-1/M30O70/start.pdb",
+    "sha256": "9baa63aa8a46b9755e5e75b09a1de5a05cf829f79f3a00d39b9ad55bd9a63e39",
+    "source_sha256": "9baa63aa8a46b9755e5e75b09a1de5a05cf829f79f3a00d39b9ad55bd9a63e39",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M30O70/system.xml",
+    "path": "simulation/tasks/work-1/M30O70/system.xml",
+    "sha256": "a5ae902bddc16abb7e03991c87355888664e12c7042734f14189c3c89058f978",
+    "source_sha256": "a5ae902bddc16abb7e03991c87355888664e12c7042734f14189c3c89058f978",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M50O0/start.pdb",
+    "path": "simulation/tasks/work-1/M50O0/start.pdb",
+    "sha256": "30d9374733ff37d53c0c09cedd3e5198fea9b145ea10361e7e5e03381c8e9279",
+    "source_sha256": "30d9374733ff37d53c0c09cedd3e5198fea9b145ea10361e7e5e03381c8e9279",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M50O0/system.xml",
+    "path": "simulation/tasks/work-1/M50O0/system.xml",
+    "sha256": "bb34f0e6b9a8894ad2873326923947d10d1fcf12e748356f4eed68d6d2151025",
+    "source_sha256": "bb34f0e6b9a8894ad2873326923947d10d1fcf12e748356f4eed68d6d2151025",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M50O0D1/start.pdb",
+    "path": "simulation/tasks/work-1/M50O0D1/start.pdb",
+    "sha256": "9e7bc0abc77127a0f55cf20e6ca7de10549dce859f752115deea2377e020725c",
+    "source_sha256": "9e7bc0abc77127a0f55cf20e6ca7de10549dce859f752115deea2377e020725c",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M50O0D1/system.xml",
+    "path": "simulation/tasks/work-1/M50O0D1/system.xml",
+    "sha256": "5e4f2f189d442318ae320bb7e4771bced9bebeb914d9dfbc40797900576ca15b",
+    "source_sha256": "5e4f2f189d442318ae320bb7e4771bced9bebeb914d9dfbc40797900576ca15b",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M50O50/start.pdb",
+    "path": "simulation/tasks/work-1/M50O50/start.pdb",
+    "sha256": "874dc793b768b304242a08a01a635abd1d0012cb134f487433f1e0612b50fd59",
+    "source_sha256": "874dc793b768b304242a08a01a635abd1d0012cb134f487433f1e0612b50fd59",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M50O50/system.xml",
+    "path": "simulation/tasks/work-1/M50O50/system.xml",
+    "sha256": "d12f146f0e48a9a18717dcfe6481e6c13c8d60255cd32f83313f89a138a7aa21",
+    "source_sha256": "d12f146f0e48a9a18717dcfe6481e6c13c8d60255cd32f83313f89a138a7aa21",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M5O95/start.pdb",
+    "path": "simulation/tasks/work-1/M5O95/start.pdb",
+    "sha256": "e7ac5ee8d0ef2847ec5147c542f28ff36d1f216dee7d5aee01a0931f005a2e4f",
+    "source_sha256": "e7ac5ee8d0ef2847ec5147c542f28ff36d1f216dee7d5aee01a0931f005a2e4f",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M5O95/system.xml",
+    "path": "simulation/tasks/work-1/M5O95/system.xml",
+    "sha256": "55eacea5322f95188f08a8e3f10c15fa21eaf0f373e9257745b830666c6cd9fe",
+    "source_sha256": "55eacea5322f95188f08a8e3f10c15fa21eaf0f373e9257745b830666c6cd9fe",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M0O100/start.pdb",
+    "path": "simulation/tasks/work-2/M0O100/start.pdb",
+    "sha256": "94f920e22eb393012a30197b22d2ed4901ea51eb52eea158fbedf0817fd86224",
+    "source_sha256": "94f920e22eb393012a30197b22d2ed4901ea51eb52eea158fbedf0817fd86224",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M0O100/system.xml",
+    "path": "simulation/tasks/work-2/M0O100/system.xml",
+    "sha256": "eb3461c076353da06e51d3ac92345eb0b53e0817006f0dde82459c80b210f0e5",
+    "source_sha256": "eb3461c076353da06e51d3ac92345eb0b53e0817006f0dde82459c80b210f0e5",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M0O100D1/start.pdb",
+    "path": "simulation/tasks/work-2/M0O100D1/start.pdb",
+    "sha256": "fa9f85f946b18ace633b3709430e0ee6d727c51ea00e816a8672849ba3f6ffdb",
+    "source_sha256": "fa9f85f946b18ace633b3709430e0ee6d727c51ea00e816a8672849ba3f6ffdb",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M0O100D1/system.xml",
+    "path": "simulation/tasks/work-2/M0O100D1/system.xml",
+    "sha256": "7d1ea0221b7f4318e903c164d44e0d552669109bb5f9a400722eeb92af7b60b1",
+    "source_sha256": "7d1ea0221b7f4318e903c164d44e0d552669109bb5f9a400722eeb92af7b60b1",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M10O90/start.pdb",
+    "path": "simulation/tasks/work-2/M10O90/start.pdb",
+    "sha256": "87a0115ee5bb91ad134ab14cec86d2421e7276057a71d473eef3438578f43bed",
+    "source_sha256": "87a0115ee5bb91ad134ab14cec86d2421e7276057a71d473eef3438578f43bed",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M10O90/system.xml",
+    "path": "simulation/tasks/work-2/M10O90/system.xml",
+    "sha256": "5820c713c45de47e81714b9eb87175183b5d5aa859e223ecbb1f66b3c3a344e6",
+    "source_sha256": "5820c713c45de47e81714b9eb87175183b5d5aa859e223ecbb1f66b3c3a344e6",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M10O90-S2/start.pdb",
+    "path": "simulation/tasks/work-2/M10O90-S2/start.pdb",
+    "sha256": "87a0115ee5bb91ad134ab14cec86d2421e7276057a71d473eef3438578f43bed",
+    "source_sha256": "87a0115ee5bb91ad134ab14cec86d2421e7276057a71d473eef3438578f43bed",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M10O90-S2/system.xml",
+    "path": "simulation/tasks/work-2/M10O90-S2/system.xml",
+    "sha256": "83765da5f1adb6b73f2375d34a3a8dc98e73958f4de6a00116057e167782fcb3",
+    "source_sha256": "83765da5f1adb6b73f2375d34a3a8dc98e73958f4de6a00116057e167782fcb3",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M10O90D1/start.pdb",
+    "path": "simulation/tasks/work-2/M10O90D1/start.pdb",
+    "sha256": "25b6d06d57c03811e8fe308dffc80f5578ba39ff49064d2fc6fd3ec351191c0f",
+    "source_sha256": "25b6d06d57c03811e8fe308dffc80f5578ba39ff49064d2fc6fd3ec351191c0f",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M10O90D1/system.xml",
+    "path": "simulation/tasks/work-2/M10O90D1/system.xml",
+    "sha256": "7edfb5b4d904271693c90da3146f94685e5af717fdbd30c422e720a5265d8ffc",
+    "source_sha256": "7edfb5b4d904271693c90da3146f94685e5af717fdbd30c422e720a5265d8ffc",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M10O90D1-S2/start.pdb",
+    "path": "simulation/tasks/work-2/M10O90D1-S2/start.pdb",
+    "sha256": "25b6d06d57c03811e8fe308dffc80f5578ba39ff49064d2fc6fd3ec351191c0f",
+    "source_sha256": "25b6d06d57c03811e8fe308dffc80f5578ba39ff49064d2fc6fd3ec351191c0f",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M10O90D1-S2/system.xml",
+    "path": "simulation/tasks/work-2/M10O90D1-S2/system.xml",
+    "sha256": "31060e7e5f51dae11cfb9f46a99c93d34871d2e34eea578238a90c35818a16be",
+    "source_sha256": "31060e7e5f51dae11cfb9f46a99c93d34871d2e34eea578238a90c35818a16be",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M15O85/start.pdb",
+    "path": "simulation/tasks/work-2/M15O85/start.pdb",
+    "sha256": "d837061848764e37dcdfef7695a15276a808397d21ab3d0a3df9d1be03271d1a",
+    "source_sha256": "d837061848764e37dcdfef7695a15276a808397d21ab3d0a3df9d1be03271d1a",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M15O85/system.xml",
+    "path": "simulation/tasks/work-2/M15O85/system.xml",
+    "sha256": "812cf097df0f493bd89084019ed9f56ff60abcff449bc5d9a97b33b061f8f525",
+    "source_sha256": "812cf097df0f493bd89084019ed9f56ff60abcff449bc5d9a97b33b061f8f525",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M20O80/start.pdb",
+    "path": "simulation/tasks/work-2/M20O80/start.pdb",
+    "sha256": "a386211eb3acc590fdbd1ecba4328ca38903c7c96107d2e248f58dd68626fba5",
+    "source_sha256": "a386211eb3acc590fdbd1ecba4328ca38903c7c96107d2e248f58dd68626fba5",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M20O80/system.xml",
+    "path": "simulation/tasks/work-2/M20O80/system.xml",
+    "sha256": "b96d709d3417d6a6c79fef9284ee470b0ba629e26aea02b2f9c6d99ae067cc75",
+    "source_sha256": "b96d709d3417d6a6c79fef9284ee470b0ba629e26aea02b2f9c6d99ae067cc75",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M20O80D1/start.pdb",
+    "path": "simulation/tasks/work-2/M20O80D1/start.pdb",
+    "sha256": "6dae9e9e1c88f3134ef0c1f63e133b279109e73c03105bf1ca2208540d455cb6",
+    "source_sha256": "6dae9e9e1c88f3134ef0c1f63e133b279109e73c03105bf1ca2208540d455cb6",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M20O80D1/system.xml",
+    "path": "simulation/tasks/work-2/M20O80D1/system.xml",
+    "sha256": "1d91e0db0453b3d712cc08a74f0d8ef32a1f6e58b3bea2c69740f7256aa43d35",
+    "source_sha256": "1d91e0db0453b3d712cc08a74f0d8ef32a1f6e58b3bea2c69740f7256aa43d35",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M25O75/start.pdb",
+    "path": "simulation/tasks/work-2/M25O75/start.pdb",
+    "sha256": "dc8c77957645e91d67f6b1a77a90a6c08a377cd114cefa089637a92ebcec0ea1",
+    "source_sha256": "dc8c77957645e91d67f6b1a77a90a6c08a377cd114cefa089637a92ebcec0ea1",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M25O75/system.xml",
+    "path": "simulation/tasks/work-2/M25O75/system.xml",
+    "sha256": "c7fb94a9975878775df92882c826d8126913e9dd2480b33e219e4c0f0ab1e183",
+    "source_sha256": "c7fb94a9975878775df92882c826d8126913e9dd2480b33e219e4c0f0ab1e183",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M30O70/start.pdb",
+    "path": "simulation/tasks/work-2/M30O70/start.pdb",
+    "sha256": "63413fca6343e85bc5fa861c40856da3ecfcfa44606bbb19bbc4823796ea8924",
+    "source_sha256": "63413fca6343e85bc5fa861c40856da3ecfcfa44606bbb19bbc4823796ea8924",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M30O70/system.xml",
+    "path": "simulation/tasks/work-2/M30O70/system.xml",
+    "sha256": "a5ae902bddc16abb7e03991c87355888664e12c7042734f14189c3c89058f978",
+    "source_sha256": "a5ae902bddc16abb7e03991c87355888664e12c7042734f14189c3c89058f978",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M50O0/start.pdb",
+    "path": "simulation/tasks/work-2/M50O0/start.pdb",
+    "sha256": "020605473d35323e8f7698829ce5784b9fa7f0c05d31f4fc4e976a47b591153d",
+    "source_sha256": "020605473d35323e8f7698829ce5784b9fa7f0c05d31f4fc4e976a47b591153d",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M50O0/system.xml",
+    "path": "simulation/tasks/work-2/M50O0/system.xml",
+    "sha256": "bb34f0e6b9a8894ad2873326923947d10d1fcf12e748356f4eed68d6d2151025",
+    "source_sha256": "bb34f0e6b9a8894ad2873326923947d10d1fcf12e748356f4eed68d6d2151025",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M50O0D1/start.pdb",
+    "path": "simulation/tasks/work-2/M50O0D1/start.pdb",
+    "sha256": "d6cad39b86c5b78ad0b9b0260660388a3b42829e3f69253b528601dbf549c6b3",
+    "source_sha256": "d6cad39b86c5b78ad0b9b0260660388a3b42829e3f69253b528601dbf549c6b3",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M50O0D1/system.xml",
+    "path": "simulation/tasks/work-2/M50O0D1/system.xml",
+    "sha256": "5e4f2f189d442318ae320bb7e4771bced9bebeb914d9dfbc40797900576ca15b",
+    "source_sha256": "5e4f2f189d442318ae320bb7e4771bced9bebeb914d9dfbc40797900576ca15b",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M50O50/start.pdb",
+    "path": "simulation/tasks/work-2/M50O50/start.pdb",
+    "sha256": "f3c196cdaed1ac220043d638c2055d5a28a69ea823cea60adf7bcac4aad80a43",
+    "source_sha256": "f3c196cdaed1ac220043d638c2055d5a28a69ea823cea60adf7bcac4aad80a43",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M50O50/system.xml",
+    "path": "simulation/tasks/work-2/M50O50/system.xml",
+    "sha256": "d12f146f0e48a9a18717dcfe6481e6c13c8d60255cd32f83313f89a138a7aa21",
+    "source_sha256": "d12f146f0e48a9a18717dcfe6481e6c13c8d60255cd32f83313f89a138a7aa21",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M5O95/start.pdb",
+    "path": "simulation/tasks/work-2/M5O95/start.pdb",
+    "sha256": "85a684f6fbcc6e1405f1f52237c6fa05898e1c7b3b63ac76dbdc255d4e059ae4",
+    "source_sha256": "85a684f6fbcc6e1405f1f52237c6fa05898e1c7b3b63ac76dbdc255d4e059ae4",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M5O95/system.xml",
+    "path": "simulation/tasks/work-2/M5O95/system.xml",
+    "sha256": "55eacea5322f95188f08a8e3f10c15fa21eaf0f373e9257745b830666c6cd9fe",
+    "source_sha256": "55eacea5322f95188f08a8e3f10c15fa21eaf0f373e9257745b830666c6cd9fe",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "work/D1/start.pdb",
+    "path": "simulation/dna_only/work/D1/start.pdb",
+    "sha256": "7b7c09965550dc5a662643e3cc6d9c387cf8cddc18548b68319486078898a43c",
+    "source_sha256": "7b7c09965550dc5a662643e3cc6d9c387cf8cddc18548b68319486078898a43c",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "work/D1/system.xml",
+    "path": "simulation/dna_only/work/D1/system.xml",
+    "sha256": "8fcd284d672d3f12519cf5da92e038c4472284cbb767f70244c62ddc24beaca6",
+    "source_sha256": "8fcd284d672d3f12519cf5da92e038c4472284cbb767f70244c62ddc24beaca6",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "work-1/D1/start.pdb",
+    "path": "simulation/dna_only/work-1/D1/start.pdb",
+    "sha256": "30dae079bf730aa05166f7dc8eca6e0625907d8355a1b82455768eb6a44c9ba4",
+    "source_sha256": "30dae079bf730aa05166f7dc8eca6e0625907d8355a1b82455768eb6a44c9ba4",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "work-1/D1/system.xml",
+    "path": "simulation/dna_only/work-1/D1/system.xml",
+    "sha256": "8fcd284d672d3f12519cf5da92e038c4472284cbb767f70244c62ddc24beaca6",
+    "source_sha256": "8fcd284d672d3f12519cf5da92e038c4472284cbb767f70244c62ddc24beaca6",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "work-2/D1/start.pdb",
+    "path": "simulation/dna_only/work-2/D1/start.pdb",
+    "sha256": "401ab3889936f3e1c9fab57dabaf827200e20b46cd4cacb2dfd733e5de87dfd7",
+    "source_sha256": "401ab3889936f3e1c9fab57dabaf827200e20b46cd4cacb2dfd733e5de87dfd7",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "work-2/D1/system.xml",
+    "path": "simulation/dna_only/work-2/D1/system.xml",
+    "sha256": "8fcd284d672d3f12519cf5da92e038c4472284cbb767f70244c62ddc24beaca6",
+    "source_sha256": "8fcd284d672d3f12519cf5da92e038c4472284cbb767f70244c62ddc24beaca6",
+    "transformation": "byte-identical uncompressed production input"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M0O100D1/output.dcd",
+    "path": "simulation/tasks/work/M0O100D1/output.dcd",
+    "sha256": "cf9c7d9c19a658b59e00196b1e7ea2b9cd3e8ced2fd472ca60a2c70bd4ad73b6",
+    "source_frames_one_based": [
+      2841,
+      3717
+    ],
+    "source_coordinate_records_sha256": "98e65ff868a23d888d1c45108c9f0c7e0ef35dc8ed68ce0d1e8708f84d5c4228",
+    "transformation": "Losslessly select original figure frames; rewrite the DCD storage header while preserving coordinate records byte-for-byte."
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M10O90/output.dcd",
+    "path": "simulation/tasks/work/M10O90/output.dcd",
+    "sha256": "63904d2beaed9fdebaf322596f56c0012d608f86d8542d242e4e3228f90c5787",
+    "source_frames_one_based": [
+      3461
+    ],
+    "source_coordinate_records_sha256": "a9f229012255b1423926249df4ab2b4740e610d673fa2b45c6a7a998fa091234",
+    "transformation": "Losslessly select original figure frames; rewrite the DCD storage header while preserving coordinate records byte-for-byte."
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M10O90-S2/output.dcd",
+    "path": "simulation/tasks/work/M10O90-S2/output.dcd",
+    "sha256": "38ec54e36870411d2cce576b92fd1e6d57f8f14dc981ae9b1bb0d3f9d6ba6880",
+    "source_frames_one_based": [
+      3025
+    ],
+    "source_coordinate_records_sha256": "0bbd3245e1cdf6b6e73e1d4f7bd2570329ac797a4d5716056dd5cdbe17198013",
+    "transformation": "Losslessly select original figure frames; rewrite the DCD storage header while preserving coordinate records byte-for-byte."
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M10O90D1/output.dcd",
+    "path": "simulation/tasks/work/M10O90D1/output.dcd",
+    "sha256": "af5c1c2c614a48199ace94072795f72e332ed4902b273acb190d61e98cd77040",
+    "source_frames_one_based": [
+      2921,
+      3021
+    ],
+    "source_coordinate_records_sha256": "ce27694a4d7011faa1cc5809c58db866d8110a703e20b0e8944dffeea8a91853",
+    "transformation": "Losslessly select original figure frames; rewrite the DCD storage header while preserving coordinate records byte-for-byte."
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M15O85/output.dcd",
+    "path": "simulation/tasks/work/M15O85/output.dcd",
+    "sha256": "602cca1fa49b6d71d539dc74775a983afede53c9e809b8341109b8e7e5a36d11",
+    "source_frames_one_based": [
+      3093
+    ],
+    "source_coordinate_records_sha256": "06d2fcb3a867dabe8cae449c0e619665ece358e556e41112b8febe2f66c2b5d9",
+    "transformation": "Losslessly select original figure frames; rewrite the DCD storage header while preserving coordinate records byte-for-byte."
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work/M20O80/output.dcd",
+    "path": "simulation/tasks/work/M20O80/output.dcd",
+    "sha256": "643fed31d7240e0ab23e02765e27721393ee4b0f98aae23784812e3d339ee0ee",
+    "source_frames_one_based": [
+      2809
+    ],
+    "source_coordinate_records_sha256": "a8542b3aed83b4dfe0f3de406126f9cae79690644b3a606729297b2ae655f6b5",
+    "transformation": "Losslessly select original figure frames; rewrite the DCD storage header while preserving coordinate records byte-for-byte."
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M10O90D1/output.dcd",
+    "path": "simulation/tasks/work-1/M10O90D1/output.dcd",
+    "sha256": "6a66cb18ff4dad803f5c4552c41559a4ab0cfa7d82690530bbe50062908ad13d",
+    "source_frames_one_based": [
+      2389
+    ],
+    "source_coordinate_records_sha256": "a84545ff4dcebbe7b07ae6cd4e557147365f676037edb02ebe21dddeb16a6de6",
+    "transformation": "Losslessly select original figure frames; rewrite the DCD storage header while preserving coordinate records byte-for-byte."
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M10O90D1-S2/output.dcd",
+    "path": "simulation/tasks/work-1/M10O90D1-S2/output.dcd",
+    "sha256": "e316a3a2366e0ed696e3bee83a61b4e303fa60dbfb93c92f8fd6eeef8a8a09db",
+    "source_frames_one_based": [
+      2389
+    ],
+    "source_coordinate_records_sha256": "fdd15d7018039b758b3cc822e3469dc1fc46bf6148ea6ae6330e834d75f33eea",
+    "transformation": "Losslessly select original figure frames; rewrite the DCD storage header while preserving coordinate records byte-for-byte."
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M20O80D1/output.dcd",
+    "path": "simulation/tasks/work-1/M20O80D1/output.dcd",
+    "sha256": "39b2cd92142d6dbd73676ea93247941cb081f6d3a864b7b15cb0dba418fd5104",
+    "source_frames_one_based": [
+      2869,
+      2945
+    ],
+    "source_coordinate_records_sha256": "ffefdc8eff3feca8a3ac6b4124df167505d3cb2c1f03825d342e2d0f30ec4b89",
+    "transformation": "Losslessly select original figure frames; rewrite the DCD storage header while preserving coordinate records byte-for-byte."
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M50O0D1/output.dcd",
+    "path": "simulation/tasks/work-1/M50O0D1/output.dcd",
+    "sha256": "c9bd0fe5875df1683c6fb3b60883ffa2f8fd2209dd3bcb076fb14003791ffbfa",
+    "source_frames_one_based": [
+      3025
+    ],
+    "source_coordinate_records_sha256": "3f1f0e732352920f9579d261c7f0e3db353cf55e49838232054b565f39ff13ef",
+    "transformation": "Losslessly select original figure frames; rewrite the DCD storage header while preserving coordinate records byte-for-byte."
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-1/M50O50/output.dcd",
+    "path": "simulation/tasks/work-1/M50O50/output.dcd",
+    "sha256": "9513e8ec792da62d1bc3f6749c30e5a9f23d3e0fe90e50255167b90339032fa1",
+    "source_frames_one_based": [
+      2033
+    ],
+    "source_coordinate_records_sha256": "6bec04a920d6b2168a1e45af36824d070781c73f289382c56772b8329d230639",
+    "transformation": "Losslessly select original figure frames; rewrite the DCD storage header while preserving coordinate records byte-for-byte."
+  },
+  {
+    "source": "work-2/D1/output.dcd",
+    "path": "simulation/dna_only/work-2/D1/output.dcd",
+    "sha256": "28dc6f1285b36aefa204811ce26f20d781607f1edca777165157eca80e61ff9b",
+    "source_frames_one_based": [
+      3065
+    ],
+    "source_coordinate_records_sha256": "9f31008ea85c13e914be44bb8ca719b350e9b3a18b24f1b98db34175e44f9dba",
+    "transformation": "Losslessly select original figure frames; rewrite the DCD storage header while preserving coordinate records byte-for-byte."
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M0O100/output.dcd",
+    "path": "simulation/tasks/work-2/M0O100/output.dcd",
+    "sha256": "185310b2278403c5a4e42be6a0374b89992081e73af0e8dc36990267ed17f50c",
+    "source_frames_one_based": [
+      2997
+    ],
+    "source_coordinate_records_sha256": "e63290f63e7a76feb51fd2d8a7fae01ee595ccb9859e98be3061f2ca9de57561",
+    "transformation": "Losslessly select original figure frames; rewrite the DCD storage header while preserving coordinate records byte-for-byte."
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M10O90D1-S2/output.dcd",
+    "path": "simulation/tasks/work-2/M10O90D1-S2/output.dcd",
+    "sha256": "41a35b46f29e844ea32cfba28a9f807c016d43f9e925effaa656897b1167c911",
+    "source_frames_one_based": [
+      3053
+    ],
+    "source_coordinate_records_sha256": "e2c5be8b6e3dee7687e1953332dcec0878db156f74d6e75b6596440cf9585adc",
+    "transformation": "Losslessly select original figure frames; rewrite the DCD storage header while preserving coordinate records byte-for-byte."
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M25O75/output.dcd",
+    "path": "simulation/tasks/work-2/M25O75/output.dcd",
+    "sha256": "84f12e29bd7ae9528742c396c7ddb2772764d615ceb36b8b4f3f95eed41eb923",
+    "source_frames_one_based": [
+      2861
+    ],
+    "source_coordinate_records_sha256": "cea887afba75f1323da89fc21aff1a9460d4e5682bf4243e86be9d775d99ae1e",
+    "transformation": "Losslessly select original figure frames; rewrite the DCD storage header while preserving coordinate records byte-for-byte."
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M30O70/output.dcd",
+    "path": "simulation/tasks/work-2/M30O70/output.dcd",
+    "sha256": "220d39cda4d437115e52425f1289267f1b8e3df009f142faee99e1468bf99c49",
+    "source_frames_one_based": [
+      2405
+    ],
+    "source_coordinate_records_sha256": "187110fb29411385734370364451e8f96489313f6b4b01a13cd8d125269fa3e4",
+    "transformation": "Losslessly select original figure frames; rewrite the DCD storage header while preserving coordinate records byte-for-byte."
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M50O0/output.dcd",
+    "path": "simulation/tasks/work-2/M50O0/output.dcd",
+    "sha256": "4103c8349f1544805fac4eb1d458e8126a8115bd4dde02d175194d0504cf516d",
+    "source_frames_one_based": [
+      3001
+    ],
+    "source_coordinate_records_sha256": "fd3302773d7cb80ea83ee3f63d9d3f5df7a1fcd15f8b6eb0c0d84a4ac6aae0f7",
+    "transformation": "Losslessly select original figure frames; rewrite the DCD storage header while preserving coordinate records byte-for-byte."
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M50O0D1/output.dcd",
+    "path": "simulation/tasks/work-2/M50O0D1/output.dcd",
+    "sha256": "6866d5f8298b59dc16d1c84f00680203ac60df9e0ea12ae8f529ea449cdb6882",
+    "source_frames_one_based": [
+      2917
+    ],
+    "source_coordinate_records_sha256": "623308628afe3f9398b4fab8007a700bc5b635bddf1c3e105fcdb1aa917326f5",
+    "transformation": "Losslessly select original figure frames; rewrite the DCD storage header while preserving coordinate records byte-for-byte."
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M5O95/output.dcd",
+    "path": "simulation/tasks/work-2/M5O95/output.dcd",
+    "sha256": "0a706fc5ac4ab7f88844c0d20f25f178b9a80f979261c22c2a154d5f67a71640",
+    "source_frames_one_based": [
+      3141
+    ],
+    "source_coordinate_records_sha256": "31c0bd733a9098785f15c073a6b973a12f77b4545e72658073cc68cf6afe89cb",
+    "transformation": "Losslessly select original figure frames; rewrite the DCD storage header while preserving coordinate records byte-for-byte."
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/common/task_run.sh",
+    "path": "simulation/dna_only/work-2/D1/run.sh",
+    "sha256": "fdd6d176ce368f0087133f90ab8836c877865a769e17649195a613cb71472386",
+    "source_sha256": "fdd6d176ce368f0087133f90ab8836c877865a769e17649195a613cb71472386",
+    "transformation": "byte-identical task wrapper copy for the DNA-only directory"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/common/task_run.sh",
+    "path": "simulation/dna_only/work-1/D1/run.sh",
+    "sha256": "fdd6d176ce368f0087133f90ab8836c877865a769e17649195a613cb71472386",
+    "source_sha256": "fdd6d176ce368f0087133f90ab8836c877865a769e17649195a613cb71472386",
+    "transformation": "byte-identical task wrapper copy for the DNA-only directory"
+  },
+  {
+    "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/common/task_run.sh",
+    "path": "simulation/dna_only/work/D1/run.sh",
+    "sha256": "fdd6d176ce368f0087133f90ab8836c877865a769e17649195a613cb71472386",
+    "source_sha256": "fdd6d176ce368f0087133f90ab8836c877865a769e17649195a613cb71472386",
+    "transformation": "byte-identical task wrapper copy for the DNA-only directory"
   }
 ]

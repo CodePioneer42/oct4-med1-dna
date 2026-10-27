@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LENGTHS = {"MED1": 1581, "OCT4": 360, "DNA": 400}
 BASE_BOX_NM = 75.0
-EXPECTED_CORE_TASKS = 45
+EXPECTED_CORE_TASKS = 39
 EXPECTED_OPTIONAL_TASKS = 6
 
 
@@ -49,13 +49,13 @@ if len(rows) != expected_total:
 if len({row["task_id"] for row in rows}) != len(rows):
     fail("Duplicate task_id in task_manifest.tsv")
 if sum(row["tier"] == "core" for row in rows) != EXPECTED_CORE_TASKS:
-    fail("Core task count is not 45")
+    fail("Core task count is not 39")
 if sum(row["tier"] == "optional" for row in rows) != EXPECTED_OPTIONAL_TASKS:
     fail("Optional task count is not 6")
 if any(row["tier"] != "core" for row in rows[:EXPECTED_CORE_TASKS]):
-    fail("Core tasks must occupy array indices 0-44")
+    fail("Core tasks must occupy array indices 0-38")
 if any(row["tier"] != "optional" for row in rows[EXPECTED_CORE_TASKS:]):
-    fail("Optional tasks must occupy array indices 45-50")
+    fail("Optional tasks must occupy array indices 39-44")
 
 by_task = {row["task_id"]: row for row in rows}
 starts: dict[str, Path] = {}
@@ -79,7 +79,7 @@ for row in rows:
             f"expected={expected_particles}"
         )
     fragments = int(row["med1_fragments"])
-    if fragments not in (1, 2, 4):
+    if fragments not in (1, 2):
         fail(f"{task_id}: invalid med1_fragments={fragments}")
     if int(row["n_med1"]) == 0 and fragments != 1:
         fail(f"{task_id}: MED1-free system cannot have split fragments")
@@ -150,8 +150,8 @@ for row in rows:
 
 with (ROOT / "design_matrix.tsv").open(newline="", encoding="utf-8") as handle:
     matrix = list(csv.DictReader(handle, delimiter="\t"))
-if len(matrix) != 22:
-    fail(f"Expected 22 design-matrix rows, found {len(matrix)}")
+if len(matrix) != 20:
+    fail(f"Expected 20 design-matrix rows, found {len(matrix)}")
 manifest_systems = {row["system"] for row in rows}
 missing_systems = sorted({row["system"] for row in matrix} - manifest_systems)
 if missing_systems:
@@ -170,6 +170,6 @@ for line in checksum_file.read_text(encoding="utf-8").splitlines():
         fail(f"Checksum mismatch: {relative}")
 
 print(
-    "Static validation passed: 45 core tasks, 6 optional tasks, "
+    "Static validation passed: 39 core tasks, 6 optional tasks, "
     "matched DNA-addition coordinates, and matched Full/Split coordinates."
 )

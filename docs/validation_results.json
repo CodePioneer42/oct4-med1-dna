@@ -1,30 +1,40 @@
 {
-  "validated_at": "2026-10-18T03:21:45.305507+00:00",
+  "validated_at": "2026-10-27T04:56:26.472786+00:00",
   "figure_authority": "paper_analysis/FIG-10-10",
-  "base_commit": "893d6d4b310987e0aa49b9aef918a359977a5f53",
+  "base_commit": "3dcdf0f557858d4d9536e4569c6aaf2d96a80d16",
   "source_materials": {
-    "protein_tasks": 51,
+    "protein_tasks": 45,
     "dna_only_controls": 3,
+    "included_chain_conditions": [
+      "Full",
+      "Split-2"
+    ],
     "figure_source_tables": 36,
     "direct_plot_input_tables": 29,
-    "compressed_objects": 79,
-    "compressed_input_bytes": 107463924,
-    "restored_input_files": 127,
-    "restored_bytes": 1616514891,
+    "uncompressed_input_files": 115,
+    "uncompressed_input_bytes": 1456639995,
+    "production_structure_and_system_files": 96,
+    "snapshot_dcd_files": 19,
     "reference_pdfs_byte_identical_to_authoritative_directory": 13
   },
   "validation": {
     "unit_tests_passed": 7,
     "sampling_checks_passed": 21,
     "production_package_static_validation": "passed",
-    "production_package_file_checksums": 232,
+    "production_package_file_checksums": 357,
     "split_topology_validation": "passed",
     "dna_cpu_smoke_test_steps": 20,
     "dna_cpu_smoke_test": "passed",
-    "clean_checkout_input_restoration": "passed",
+    "per_task_wrapper_validation": "passed",
+    "default_results_directory_verified": true,
+    "source_inputs_unchanged_after_smoke_run": true,
+    "direct_input_bytes_verified_against_previous_release": 115,
+    "clean_checkout_direct_inputs": "passed",
     "clean_checkout_sampling": "passed",
     "clean_checkout_table_figure_text_layout_matches": 5,
-    "full_analysis_rejects_snapshot_only_dataset": true
+    "no_decompression_or_preparation_required": true,
+    "full_analysis_rejects_snapshot_only_dataset": true,
+    "full_split2_contrasts_and_audit_summaries": "verified against retained source data; derived contrast tables refreshed"
   },
   "figure_reproduction": {
     "generated_pdfs": 13,
@@ -295,6 +305,7 @@
       }
     ]
   },
+  "snapshot_source_validation_at": "2026-10-18T03:21:45.305507+00:00",
   "snapshot_coordinate_checks": [
     {
       "system": "D1",
@@ -473,6 +484,7 @@
       "coordinate_record_bytes_identical": true
     }
   ],
+  "snapshot_input_preservation": "All 19 sparse DCDs reverified against the previous release manifest, with unchanged original coordinate records and frame maps.",
   "serialized_system_checks": [
     {
       "task_id": "work/M10O90D1-S2",
@@ -527,6 +539,7 @@
       "platform": "CUDA"
     }
   ],
+  "plugin_loading": "Only the selected backend is loaded; validation uses the built-in Reference backend.",
   "environment": {
     "python": "3.11.15",
     "numpy": "2.4.6",

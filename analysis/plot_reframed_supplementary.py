@@ -33,10 +33,10 @@ from run_mechanism_extensions import EXTENSION_VERSION
 HERE = Path(__file__).resolve().parent
 DEFAULT_OUTPUT = base.DEFAULT_OUTPUT
 
-SPLIT_D0 = ["M10O90", "M10O90-S2", "M10O90-S4"]
-SPLIT_D1 = ["M10O90D1", "M10O90D1-S2", "M10O90D1-S4"]
-SPLIT_LABELS = ["Full", "Split-2", "Split-4"]
-SPLIT_COLORS = ["#1B4965", "#C05A24", "#505050"]
+SPLIT_D0 = ["M10O90", "M10O90-S2"]
+SPLIT_D1 = ["M10O90D1", "M10O90D1-S2"]
+SPLIT_LABELS = ["Full", "Split-2"]
+SPLIT_COLORS = ["#1B4965", "#C05A24"]
 
 TABLE_S1_SNAPSHOTS = [
     ("D1", "1 DNA"),
@@ -123,10 +123,8 @@ def validate_extension_cache(output: Path) -> None:
         "M0O100D1",
         "M10O90",
         "M10O90-S2",
-        "M10O90-S4",
         "M10O90D1",
         "M10O90D1-S2",
-        "M10O90D1-S4",
         "M20O80D1",
         "M50O0D1",
     ]

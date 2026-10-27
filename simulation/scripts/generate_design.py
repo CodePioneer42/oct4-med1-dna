@@ -37,7 +37,7 @@ REPLICATES = ("work", "work-1", "work-2")
 TOTAL_STEPS = 500_000_000
 OUTPUT_INTERVAL = 100_000
 MAX_INSERTION_ATTEMPTS = 250_000
-MED1_CUTS_AFTER_RESIDUE = {1: (), 2: (807,), 4: (354, 807, 1171)}
+MED1_CUTS_AFTER_RESIDUE = {1: (), 2: (807,)}
 
 
 def fixed_residue_box_nm(n_med1: int) -> float:
@@ -82,8 +82,6 @@ CORE_ORDER = (
     "M50O0D1",
     "M10O90-S2",
     "M10O90D1-S2",
-    "M10O90-S4",
-    "M10O90D1-S4",
 )
 OPTIONAL_ORDER = ("M25O75", "M50O50")
 
@@ -420,7 +418,7 @@ def build_design_rows_and_structures(
                 base_starts[d1_name] = d1_start
                 base_rows[d1_name] = row
 
-        for fragments in (2, 4):
+        for fragments in (2,):
             for parent_name in ("M10O90", "M10O90D1"):
                 split_name = f"{parent_name}-S{fragments}"
                 parent_row = base_rows[parent_name]
@@ -465,7 +463,7 @@ def design_matrix_rows() -> list[dict[str, str]]:
         rows.append({"series": "dna_addition", "comparison": comparison, "condition": "D0", "system": base_name, "tier": "core"})
         rows.append({"series": "dna_addition", "comparison": comparison, "condition": "+D1", "system": f"{base_name}D1", "tier": "core"})
     for dna_suffix, comparison in (("", "M10O90_D0_chain_length"), ("D1", "M10O90_D1_chain_length")):
-        for condition, split_suffix in (("Full", ""), ("Split-2", "-S2"), ("Split-4", "-S4")):
+        for condition, split_suffix in (("Full", ""), ("Split-2", "-S2")):
             rows.append({"series": "med1_chain_length", "comparison": comparison, "condition": condition, "system": f"M10O90{dna_suffix}{split_suffix}", "tier": "core"})
     return rows
 
@@ -498,9 +496,9 @@ def main() -> int:
             )
         if args.manifest_only:
             existing = list((ROOT / "tasks").glob("*/*/start.pdb"))
-            if len(existing) != 51:
+            if len(existing) != 45:
                 raise RuntimeError(
-                    f"--manifest-only requires all 51 start structures; "
+                    f"--manifest-only requires all 45 start structures; "
                     f"found {len(existing)}"
                 )
         rows = build_design_rows_and_structures(med1_atoms, oct4_atoms, dna_atoms)
