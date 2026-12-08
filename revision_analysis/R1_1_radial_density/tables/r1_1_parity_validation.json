@@ -1,0 +1,44 @@
+{
+  "M10O90D1__ALL_linked_d90_nm_mean": {
+    "got": 28.85121434793364,
+    "ref": 28.85258632952464,
+    "abs_diff": 0.0013719815909993827,
+    "tolerance": 0.005,
+    "pass": true
+  },
+  "M10O90D1__ALL_all_d90_nm_mean": {
+    "got": 39.11217050602406,
+    "ref": 39.11206012298,
+    "abs_diff": 0.00011038304405985855,
+    "tolerance": 0.005,
+    "pass": true
+  },
+  "M10O90D1__ALL_linked_res_frac_mean": {
+    "got": 0.5329648828043974,
+    "ref": 0.5329648828043975,
+    "abs_diff": 1.1102230246251565e-16,
+    "tolerance": 0.0001,
+    "pass": true
+  },
+  "M10O90D1-S2__ALL_linked_d90_nm_mean": {
+    "got": 20.99806879429987,
+    "ref": 20.99937133953401,
+    "abs_diff": 0.001302545234143082,
+    "tolerance": 0.005,
+    "pass": true
+  },
+  "M10O90D1-S2__ALL_all_d90_nm_mean": {
+    "got": 39.66001472769011,
+    "ref": 39.65991499419365,
+    "abs_diff": 9.973349646230645e-05,
+    "tolerance": 0.005,
+    "pass": true
+  },
+  "M10O90D1-S2__ALL_linked_res_frac_mean": {
+    "got": 0.4171085459448247,
+    "ref": 0.4171085459448247,
+    "abs_diff": 0.0,
+    "tolerance": 0.0001,
+    "pass": true
+  }
+}

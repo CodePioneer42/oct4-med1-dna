@@ -1,140 +1,91 @@
-# OCT4–MED1–DNA: FIG-10-10 reproducibility materials
+# OCT4–MED1–DNA: Reproducibility Materials
 
 Materials for **Polymer Connectivity of MED1 Shapes the Spatial Organization of
-DNA-Associated Protein Assemblies**. The reference figures are the 13 PDFs from
-the authors' final `FIG-10-10` export: Figures 1–4, Figures S1–S8, and the TOC.
-Their original bytes are preserved in [`reference_figures/`](reference_figures/).
+DNA-Associated Protein Assemblies** (revised JCIM manuscript). The reference
+figures are the 19 final manuscript PDFs: **Figures 1–4**, **Figures S1–S14**,
+and the **TOC graphic**, preserved byte-for-byte in
+[`reference_figures/`](reference_figures/).
 
 | Material | Location |
 | --- | --- |
 | OCT4, MED1, and 200-bp DNA input structures | `simulation/inputs/` |
-| Uncompressed initial coordinates and serialized OpenMM systems for 45 protein tasks and 3 DNA-only controls | Each run directory under `simulation/tasks/` and `simulation/dna_only/` |
-| System construction, simulation code, force-field parameters | `simulation/common/`, `simulation/scripts/`, `simulation/OpenABC/` |
-| Per-task molecular topology maps, recorded runtime metadata and seeds | `simulation/tasks/`, `simulation/production_runtime.tsv` |
-| Trajectory analysis and plotting code | `analysis/` |
-| Figure source tables, including individual-trajectory and framewise values | `analysis/outputs/tables/` |
-| The 22 original coordinate frames used in the figures | Selected run directories' `output.dcd`; frame/panel map in `data/figure_snapshot_selection.csv` |
+| Uncompressed initial coordinates and serialized OpenMM systems for the baseline composition series (45 protein tasks + 3 DNA-only controls) | `simulation/tasks/` and `simulation/dna_only/` |
+| Uncompressed initial coordinates, serialized OpenMM systems, and scripts for the 13 revised-manuscript control groups (29 tasks: 141.70 mM pure MED1 ±DNA, MED1 direct-coexistence slab, 150 mM salt controls, 2× volume control, S2(518) and S2(1171) cleavage variants, and EV-null homopolymer controls) | `simulation/revision/` |
+| System construction, simulation code, and OpenABC/MOFF force-field parameters | `simulation/common/`, `simulation/scripts/`, `simulation/OpenABC/`, `simulation/revision/common/`, `simulation/revision/scripts/` |
+| Trajectory analysis and plotting code for main figures (Figs. 1–4), SI figures (Figs. S1–S14), and TOC | `analysis/` |
+| Revision control analysis scripts and derived CSV/JSON tables (accessible-volume radial density, system size, convergence/exchange/cutoffs, cross-cluster OCT4 bridging, 150 mM salt, EV homopolymer null models, and MED1 slab/concentration controls) | `revision_analysis/` |
+| Derived figure source tables, snapshot selections, and $R_g$ distributions | `analysis/outputs/tables/`, `data/` |
+| Sparse coordinate frames used for rendered simulation snapshots (baseline + revision) | Selected `output.dcd` + `trajectory_frames.json` under `simulation/tasks/`, `simulation/revision/tasks/`, and `simulation/dna_only/`; slab start/final PDBs under `simulation/revision/tasks/work/M50O0_slab/` |
 | Data-to-figure map and metric definitions | [`docs/FIGURE_MAP.md`](docs/FIGURE_MAP.md) |
-| Provenance, hashes and validation | `docs/source_provenance.json`, `SHA256SUMS`, [`docs/VALIDATION.md`](docs/VALIDATION.md) |
+| Checksums and release validation | `SHA256SUMS`, `simulation/input_manifest.json`, `scripts/check_release.py` |
 
-## Reproduce the figures
+## Simulation groups (Table S1)
 
-Create the environment, then run from the repository root:
+All **27 coarse-grained simulation groups** reported in Table S1 of the
+Supporting Information are included:
+
+- **Baseline series (`simulation/dna_only/` and `simulation/tasks/`)**: protein-free
+  200-bp DNA (`1 DNA`), DNA-free and +DNA OCT4–MED1 composition mixtures
+  (`OCT4-only` through `50% MED1`), and midpoint cleavage `S2(807)` (`M10O90-S2`,
+  `M10O90D1-S2`). The earlier 311.15 mM pure-MED1 directories (`M50O0`,
+  `M50O0D1`) remain in `simulation/tasks/` for backward compatibility with
+  baseline provenance, while all revised manuscript analyses use the
+  concentration-matched 141.70 mM pure-MED1 groups below.
+- **Revised control & concentration-matched series (`simulation/revision/tasks/`)**:
+  - `M50O0_142mM` and `M50O0D1_142mM` ($3 \times 5~\mu$s each; 50 MED1 chains at 141.70 mM)
+  - `M50O0_slab` ($1 \times 5~\mu$s; 50 MED1 chains in a $60 \times 60 \times 300$~nm direct-coexistence box)
+  - `M10O90D1-S2_c518` and `M10O90D1-S2_c1171` ($3 \times 5~\mu$s each; cleavage variants S2(518) and S2(1171))
+  - `M0O100D1_150mM`, `M10O90D1_150mM`, and `M10O90D1-S2_150mM` ($3 \times 5~\mu$s each; physiological 150 mM salt controls)
+  - `2x_M10O90D1` ($3 \times 5~\mu$s; doubled-volume system-size control with 20 MED1, 180 OCT4, 1 DNA)
+  - `M0O100_ev`, `M10O90_ev`, `M25O75_ev`, and `M50O50_ev` ($1 \times 1.5~\mu$s each; purely repulsive excluded-volume homopolymer controls)
+
+## Reproduce the figures and verify inputs
+
+Create the analysis environment from `environment.yml`, then verify all
+released checksums and run the unit tests:
 
 ```bash
 conda env create -f environment.yml
 conda activate oct4-med1-reproduce
-python analysis/reproduce_figures.py --set all
+python scripts/check_release.py
+python -m unittest discover -s tests
 ```
 
-PyMOL must be on `PATH`. The main figures and later supplementary exports use
-**Nimbus Sans**; on Debian/Ubuntu, install `fonts-urw-base35` if it is unavailable.
-The final S1/S2/S3/S8 PDFs retain **Arial** from their earlier export, so a
-locally installed regular Arial font is also required. Fonts are not bundled.
-The plotting code checks the fonts instead of silently substituting them.
-The version pins in `requirements-analysis.txt` describe the validated
-analysis environment. Simulation production versions are recorded separately
-in each task's metadata and in `simulation/env/`.
+Main and supplementary plotting scripts reside in `analysis/`:
 
-All inputs are checked into Git directly; no decompression or preparation
-step is needed. `simulation/input_manifest.json` records their paths, sizes
-and SHA-256 hashes. The optional `python scripts/prepare_inputs.py` command
-now verifies those files in place. Figure outputs and render caches are
-written to `generated/`.
-For the five table-only supplementary figures, use `--set tables`.
-Figure 1B uses the included original PyMOL renders; add `--rerender-structures`
-to regenerate those two assets from their PDB files.
+- `analysis/plot_reframed_figures.py` — Figures 1–4
+- `analysis/plot_reframed_supplementary.py` — Figures S1–S8
+- `analysis/plot_streamlined_si_figures.py` — Figures S10–S14
+- `revision_analysis/R2_3_slab_and_conc/plot_slab_analysis.py` — Figure S9
+- `analysis/plot_academic_toc.py` — TOC graphic
+
+PyMOL must be on `PATH` to re-render 3D snapshots from the included sparse
+`output.dcd` files, and **Nimbus Sans** (`fonts-urw-base35` on Debian/Ubuntu)
+is used for manuscript typography.
 
 ## Scope of the coordinates and source data
 
-The repository includes all tabular and molecular inputs used by the final
-plotting workflow. It contains **22 selected coordinate frames from 19
-trajectories**, reused across 29 displayed panels. Their float32 coordinate
-records are copied byte-for-byte from the original DCDs, with original frame
-IDs in `trajectory_frames.json`. The sparse DCD header uses storage indices;
-physical times must be taken from the sidecar map.
-
-These coordinates reproduce the published snapshots. They are **not the
-complete production trajectories or the 1,000-frame analysis dataset**.
-The source tables retain the original 1,000-frame sampling (frames 1001,
-1005, …, 4997; 1.001–4.997 µs, 4-ns spacing) and three independent trajectory
-means per system. Recomputing all contact metrics from coordinates requires
-the corresponding analysis trajectories; see [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
-
-S7C follows the final `FIG-10-10` plot: MED1 contacts are normalized by the
-number of **physical chains/fragments** (10 for Full, 20 for Split-2).
-This is distinct from counting each parental MED1 molecule once.
+Every task directory contains the runnable initial coordinates (`start.pdb`),
+serialized OpenMM system (`system.xml`), topology map (`molecule_map.tsv`),
+recorded production metadata (`run_metadata.json`), and entry-point script
+(`run.sh`). For tasks displayed in rendered snapshots, the exact displayed
+coordinate frames are stored in sparse `output.dcd` files with 1-based original
+frame indices recorded in `trajectory_frames.json` (and `start.pdb`/`final.pdb`
+for the slab). Full multi-gigabyte production trajectories (5,000 frames per
+5-µs run) are omitted due to repository size limits; all framewise and
+replicate-averaged derived data tables used to generate the figures are
+provided in `analysis/outputs/tables/` and `revision_analysis/*/tables/`.
 
 ## Run directly from a simulation directory
 
-Each protein task directory contains these readable inputs:
-
-```text
-simulation/tasks/work/M10O90D1/
-    start.pdb          initial molecular coordinates
-    system.xml         OpenMM topology, parameters and exclusions
-    molecule_map.tsv   molecular and fragment identities
-    run_metadata.json  recorded production settings
-    run.sh             simulation entry point
-```
-
-After activating the environment, run from that directory:
+Each task directory can be validated or run directly:
 
 ```bash
-cd simulation/tasks/work/M10O90D1
+cd simulation/revision/tasks/work/M10O90D1-S2_c518
 bash run.sh --validate-only
 bash run.sh --steps 1000 --platform CUDA
 ```
 
-The wrapper loads the local `start.pdb` and `system.xml`, uses the recorded
-production seed, and writes new results to `results/`. Use `--platform CPU`
-if CUDA is unavailable, or `--output-dir /path/to/empty-directory` for another
-output location. Omit `--steps` for the complete 5-µs production run. DNA-only
-directories also contain `run.sh`; a new DNA-only run requires `--seed`.
-Input validation does not initialize GPU drivers; simulations load only the
-requested computing backend.
-Only the Full and Split-2 simulation conditions are included.
-
-## Inspect or rerun from the repository root
-
-The archived `system.xml` contains the actual production topology, parameters
-and exclusions. The construction code and the used OpenABC source/parameter
-snapshot are also included. Check a system without running dynamics:
-
-```bash
-python simulation/run_recorded.py --task-id work/M10O90D1 --validate-only
-```
-
-To run a short new simulation from its archived initial structure and system:
-
-```bash
-python simulation/run_recorded.py --task-id work/M10O90D1 \
-  --steps 1000 --platform CUDA --output-dir generated/simulation-smoke
-```
-
-Omit `--steps` only when a full 5-µs production run is intended. The runner uses
-the actual recorded production seed, including the two replacement-seed runs.
-The system-construction runner remains in `simulation/common/run_sim.py`;
-the task wrappers use the archived systems through `run_recorded.py`.
-DNA-only initial random seeds were not recorded; a new DNA-only run requires
-an explicit `--seed`. New stochastic simulations need not reproduce the exact
-original trajectory coordinates.
-
-## Validation
-
-```bash
-python -m unittest discover -s tests -v
-python analysis/validate_publication_sampling.py
-python scripts/check_release.py
-```
-
-With Poppler's `pdftotext` and `pdftoppm` installed (the `poppler-utils`
-package on Debian/Ubuntu), compare the regenerated PDFs with the references:
-
-```bash
-python scripts/compare_figures.py
-```
-
 See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for structure provenance
-and the preserved OpenABC license. Cite the manuscript title and the exact
-Git commit used for a reproduction.
+and the preserved OpenABC license. Cite the manuscript title and the exact Git
+commit used for a reproduction.

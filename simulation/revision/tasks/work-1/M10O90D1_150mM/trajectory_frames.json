@@ -1,0 +1,7 @@
+{
+  "schema": "oct4-med1-trajectory-frames-v1",
+  "source_frame_count": 5000,
+  "source_frames_one_based": [
+    1601
+  ]
+}

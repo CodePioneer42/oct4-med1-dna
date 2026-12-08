@@ -805,6 +805,503 @@
       "bytes": 505560,
       "source": "Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks/work-2/M5O95/output.dcd",
       "kind": "figure_snapshots_only"
+    },
+    {
+      "path": "simulation/revision/tasks/work/2x_M10O90D1/output.dcd",
+      "sha256": "33a0b4cdd87b009f0f7e9eb96ff04be501bb53e8ee5c73e310a212752b9d7ec4",
+      "bytes": 1162276,
+      "source": "JCIM_revising/revision_simulations/tasks/work/2x_M10O90D1/output.dcd",
+      "kind": "figure_snapshot"
+    },
+    {
+      "path": "simulation/revision/tasks/work/2x_M10O90D1/start.pdb",
+      "sha256": "9c42717a326c8c3744a785a0b8231ef05db0d3332e1552f612e8d9a43f4a66f8",
+      "bytes": 7842424,
+      "source": "JCIM_revising/revision_simulations/tasks/work/2x_M10O90D1/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work/2x_M10O90D1/system.xml",
+      "sha256": "9dc1cd559a3a08375b0c0bf1eb2df7f69f49bebfc4cdf4c969b798b533fddfde",
+      "bytes": 46329744,
+      "source": "JCIM_revising/revision_simulations/tasks/work/2x_M10O90D1/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M0O100D1_150mM/start.pdb",
+      "sha256": "287df1d1d6cf13cbe701abc0945d7c26964a0b7888338bdd4ec39e19bbbb971a",
+      "bytes": 2948404,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M0O100D1_150mM/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M0O100D1_150mM/system.xml",
+      "sha256": "5ce4a1283317181f1fb9938992cdc3845d0d3ac2ce56374967c716026c8b1ce5",
+      "bytes": 18039380,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M0O100D1_150mM/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M0O100_ev/output.dcd",
+      "sha256": "1bfd5c7e66026a76de3841a8beec26fb2cb2535c52059fa0fb2957f423762eb1",
+      "bytes": 432436,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M0O100_ev/output.dcd",
+      "kind": "figure_snapshot"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M0O100_ev/start.pdb",
+      "sha256": "63eb58eed9e312f3946dce3c7b32c9d51027a7a1393ae374ed92c5a1375c6e0d",
+      "bytes": 2916004,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M0O100_ev/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M0O100_ev/system.xml",
+      "sha256": "2e28a41ee45a9962ff9969124ccc44d852556c742a6480b018ee4a22cbf9cf69",
+      "bytes": 4663787,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M0O100_ev/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M10O90D1-S2_150mM/output.dcd",
+      "sha256": "a25a65c7f6bc865d94da0b1933548b6bbbe3a4a0d9255071dd4ade74af6e0140",
+      "bytes": 583756,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M10O90D1-S2_150mM/output.dcd",
+      "kind": "figure_snapshot"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M10O90D1-S2_150mM/start.pdb",
+      "sha256": "75084bf6c0ebd96e1adc7e633a79f66b757854bafb6535409a4704c733c0f54a",
+      "bytes": 3937414,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M10O90D1-S2_150mM/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M10O90D1-S2_150mM/system.xml",
+      "sha256": "0c8cc5db2dd007ddd579ba0a79eebc5e06cb5984692e747b100923d83799e4ae",
+      "bytes": 23313673,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M10O90D1-S2_150mM/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M10O90D1-S2_c1171/start.pdb",
+      "sha256": "75084bf6c0ebd96e1adc7e633a79f66b757854bafb6535409a4704c733c0f54a",
+      "bytes": 3937414,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M10O90D1-S2_c1171/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M10O90D1-S2_c1171/system.xml",
+      "sha256": "930a89534aff153af57b90b374e93c7f8c6faffc98add490f941bd81bcdc3a24",
+      "bytes": 23313667,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M10O90D1-S2_c1171/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M10O90D1-S2_c518/output.dcd",
+      "sha256": "6cb94291571bc3161971e1ea4e8210776cbb1873e98f7a4d7ef9b2a058c2d64c",
+      "bytes": 583756,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M10O90D1-S2_c518/output.dcd",
+      "kind": "figure_snapshot"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M10O90D1-S2_c518/start.pdb",
+      "sha256": "75084bf6c0ebd96e1adc7e633a79f66b757854bafb6535409a4704c733c0f54a",
+      "bytes": 3937414,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M10O90D1-S2_c518/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M10O90D1-S2_c518/system.xml",
+      "sha256": "c125abfa3a3878533a6a13d4c607233b675dcbe37c8b5f4fceb626f3708a3f2a",
+      "bytes": 23313673,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M10O90D1-S2_c518/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M10O90D1_150mM/start.pdb",
+      "sha256": "75084bf6c0ebd96e1adc7e633a79f66b757854bafb6535409a4704c733c0f54a",
+      "bytes": 3937414,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M10O90D1_150mM/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M10O90D1_150mM/system.xml",
+      "sha256": "43695ec5df56ca5268f321db868412975187f7272b592c27145720690f74a3b4",
+      "bytes": 23314921,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M10O90D1_150mM/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M10O90_ev/output.dcd",
+      "sha256": "891242b6e5d66c26141e024f4872267576a87b8c6802a4a8964f745deb4df6dd",
+      "bytes": 578956,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M10O90_ev/output.dcd",
+      "kind": "figure_snapshot"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M10O90_ev/start.pdb",
+      "sha256": "bfe0f087e34a594f8a69d7652bb2654a5797669c2d375a11a02a5d0422652bd1",
+      "bytes": 3905014,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M10O90_ev/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M10O90_ev/system.xml",
+      "sha256": "06456eade0af0a8cfbb20f045529790cbff040abd65715b720df0414f749e29c",
+      "bytes": 6263226,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M10O90_ev/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M25O75_ev/output.dcd",
+      "sha256": "02053c6b0666b35ab15fbfd56c50253ea24780839e81549c22798faaa5135900",
+      "bytes": 798736,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M25O75_ev/output.dcd",
+      "kind": "figure_snapshot"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M25O75_ev/start.pdb",
+      "sha256": "4dee4804c2f5949bfaf4f3bb108fd5f60d315cbe46177fe9411a797a6de939c7",
+      "bytes": 5388529,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M25O75_ev/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M25O75_ev/system.xml",
+      "sha256": "95941b1a12f1027884c562b148f14a3f92460671a4ce1093cd290d2a3ef849fc",
+      "bytes": 8662491,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M25O75_ev/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M50O0D1_142mM/output.dcd",
+      "sha256": "976e133ef6855dd16214c8e0b49a8ef7d64865895ba2c64c0cd0ff71c6c72d8a",
+      "bytes": 953836,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M50O0D1_142mM/output.dcd",
+      "kind": "figure_snapshot"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M50O0D1_142mM/start.pdb",
+      "sha256": "0d17f37dbab281ebad93c153c0c08b0e57b3e6ed10f965b8faa2515117a65e0b",
+      "bytes": 6435454,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M50O0D1_142mM/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M50O0D1_142mM/system.xml",
+      "sha256": "11cebb828644bebfcf676d06b9ba9b1808809eb2c67c5108e2f6abd3292bc01b",
+      "bytes": 35514951,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M50O0D1_142mM/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M50O0_142mM/output.dcd",
+      "sha256": "ac68153a58c7df28b23e6ef92e144c8cc7723dcd4e11ac90258043a0402b1327",
+      "bytes": 949036,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M50O0_142mM/output.dcd",
+      "kind": "figure_snapshot"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M50O0_142mM/start.pdb",
+      "sha256": "532a70ea1f8d1b11e95b1a2138029676ea155439ba4d071921d9f477a15600a0",
+      "bytes": 6403054,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M50O0_142mM/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M50O0_142mM/system.xml",
+      "sha256": "645c54cade3dcc10b8d365026b0c34f5fb53261cea62a9bb6867cc53281826b7",
+      "bytes": 35061493,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M50O0_142mM/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M50O0_slab/final.pdb",
+      "sha256": "012ccbd2e92f50b08f8511dd80e1573f13cf469760b674ca67f2044b4328a695",
+      "bytes": 6403202,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M50O0_slab/final.pdb",
+      "kind": "figure_snapshot"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M50O0_slab/start.pdb",
+      "sha256": "c2df01c5c354672da9267a9d4c14753b96cdc6fae8e86534d4f4fbca243b4b8c",
+      "bytes": 6403202,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M50O0_slab/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M50O0_slab/system.xml",
+      "sha256": "9be29a5ba64bef15470569100777962362190d6a80e2e97f80f6109d0491787e",
+      "bytes": 35061473,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M50O0_slab/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M50O50_ev/output.dcd",
+      "sha256": "5699b417ca6ee5c4dc1ef9f3e106287f3b5faa47f691b82ab9bc932cbe8d73e7",
+      "bytes": 1165036,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M50O50_ev/output.dcd",
+      "kind": "figure_snapshot"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M50O50_ev/start.pdb",
+      "sha256": "deb08f6717342111ae209fde42700c1a1c2387a9e4ff42aeabafb3f1c2aa42f4",
+      "bytes": 7861054,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M50O50_ev/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work/M50O50_ev/system.xml",
+      "sha256": "e5718a50c25de3bcfb42f53b0b6770fcf099e6c5913ed60e9481370634354e83",
+      "bytes": 12661269,
+      "source": "JCIM_revising/revision_simulations/tasks/work/M50O50_ev/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-1/2x_M10O90D1/start.pdb",
+      "sha256": "d5b5cb2fb21ddb4cd3c4e9631ac8076b66daf3950060f85df68df6d4568aecc3",
+      "bytes": 7842424,
+      "source": "JCIM_revising/revision_simulations/tasks/work-1/2x_M10O90D1/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-1/2x_M10O90D1/system.xml",
+      "sha256": "9dc1cd559a3a08375b0c0bf1eb2df7f69f49bebfc4cdf4c969b798b533fddfde",
+      "bytes": 46329744,
+      "source": "JCIM_revising/revision_simulations/tasks/work-1/2x_M10O90D1/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-1/M0O100D1_150mM/output.dcd",
+      "sha256": "9e55f994a98ec782248e17f8b9d04a08c00a7cfbeebad4cde83152100d427623",
+      "bytes": 437236,
+      "source": "JCIM_revising/revision_simulations/tasks/work-1/M0O100D1_150mM/output.dcd",
+      "kind": "figure_snapshot"
+    },
+    {
+      "path": "simulation/revision/tasks/work-1/M0O100D1_150mM/start.pdb",
+      "sha256": "8057627e6280ac43ef705503d71ae02110ebb82921e520149cc8ac73e400ef1a",
+      "bytes": 2948404,
+      "source": "JCIM_revising/revision_simulations/tasks/work-1/M0O100D1_150mM/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-1/M0O100D1_150mM/system.xml",
+      "sha256": "5ce4a1283317181f1fb9938992cdc3845d0d3ac2ce56374967c716026c8b1ce5",
+      "bytes": 18039380,
+      "source": "JCIM_revising/revision_simulations/tasks/work-1/M0O100D1_150mM/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-1/M10O90D1-S2_150mM/start.pdb",
+      "sha256": "3748d3b2ac8c3f81b9d803e721342f18c80e29e4ecc39ffeb583203410b448d2",
+      "bytes": 3937414,
+      "source": "JCIM_revising/revision_simulations/tasks/work-1/M10O90D1-S2_150mM/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-1/M10O90D1-S2_150mM/system.xml",
+      "sha256": "0c8cc5db2dd007ddd579ba0a79eebc5e06cb5984692e747b100923d83799e4ae",
+      "bytes": 23313673,
+      "source": "JCIM_revising/revision_simulations/tasks/work-1/M10O90D1-S2_150mM/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-1/M10O90D1-S2_c1171/start.pdb",
+      "sha256": "3748d3b2ac8c3f81b9d803e721342f18c80e29e4ecc39ffeb583203410b448d2",
+      "bytes": 3937414,
+      "source": "JCIM_revising/revision_simulations/tasks/work-1/M10O90D1-S2_c1171/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-1/M10O90D1-S2_c1171/system.xml",
+      "sha256": "930a89534aff153af57b90b374e93c7f8c6faffc98add490f941bd81bcdc3a24",
+      "bytes": 23313667,
+      "source": "JCIM_revising/revision_simulations/tasks/work-1/M10O90D1-S2_c1171/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-1/M10O90D1-S2_c518/start.pdb",
+      "sha256": "3748d3b2ac8c3f81b9d803e721342f18c80e29e4ecc39ffeb583203410b448d2",
+      "bytes": 3937414,
+      "source": "JCIM_revising/revision_simulations/tasks/work-1/M10O90D1-S2_c518/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-1/M10O90D1-S2_c518/system.xml",
+      "sha256": "c125abfa3a3878533a6a13d4c607233b675dcbe37c8b5f4fceb626f3708a3f2a",
+      "bytes": 23313673,
+      "source": "JCIM_revising/revision_simulations/tasks/work-1/M10O90D1-S2_c518/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-1/M10O90D1_150mM/output.dcd",
+      "sha256": "0820c753cc3b720f5a8f1f69760cc5c7d8722ac7b76696d6d62dc968b657a7b6",
+      "bytes": 583756,
+      "source": "JCIM_revising/revision_simulations/tasks/work-1/M10O90D1_150mM/output.dcd",
+      "kind": "figure_snapshot"
+    },
+    {
+      "path": "simulation/revision/tasks/work-1/M10O90D1_150mM/start.pdb",
+      "sha256": "3748d3b2ac8c3f81b9d803e721342f18c80e29e4ecc39ffeb583203410b448d2",
+      "bytes": 3937414,
+      "source": "JCIM_revising/revision_simulations/tasks/work-1/M10O90D1_150mM/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-1/M10O90D1_150mM/system.xml",
+      "sha256": "43695ec5df56ca5268f321db868412975187f7272b592c27145720690f74a3b4",
+      "bytes": 23314921,
+      "source": "JCIM_revising/revision_simulations/tasks/work-1/M10O90D1_150mM/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-1/M50O0D1_142mM/start.pdb",
+      "sha256": "dfa0edf56d51895c4d6b0c8c3a85bfcc60fdec567504dbdf5e7180dd49a505d7",
+      "bytes": 6435454,
+      "source": "JCIM_revising/revision_simulations/tasks/work-1/M50O0D1_142mM/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-1/M50O0D1_142mM/system.xml",
+      "sha256": "11cebb828644bebfcf676d06b9ba9b1808809eb2c67c5108e2f6abd3292bc01b",
+      "bytes": 35514951,
+      "source": "JCIM_revising/revision_simulations/tasks/work-1/M50O0D1_142mM/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-1/M50O0_142mM/start.pdb",
+      "sha256": "39c09cdb6852e621213c0fd1e5b6ad56d61402c4c887c9c8fac8469fae6591fd",
+      "bytes": 6403054,
+      "source": "JCIM_revising/revision_simulations/tasks/work-1/M50O0_142mM/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-1/M50O0_142mM/system.xml",
+      "sha256": "645c54cade3dcc10b8d365026b0c34f5fb53261cea62a9bb6867cc53281826b7",
+      "bytes": 35061493,
+      "source": "JCIM_revising/revision_simulations/tasks/work-1/M50O0_142mM/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-2/2x_M10O90D1/start.pdb",
+      "sha256": "2c6993701a3f6df48f8c7437dffcdbf63fdc7152f9fd431ca58b7211f9dae517",
+      "bytes": 7842424,
+      "source": "JCIM_revising/revision_simulations/tasks/work-2/2x_M10O90D1/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-2/2x_M10O90D1/system.xml",
+      "sha256": "9dc1cd559a3a08375b0c0bf1eb2df7f69f49bebfc4cdf4c969b798b533fddfde",
+      "bytes": 46329744,
+      "source": "JCIM_revising/revision_simulations/tasks/work-2/2x_M10O90D1/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-2/M0O100D1_150mM/start.pdb",
+      "sha256": "fa9f85f946b18ace633b3709430e0ee6d727c51ea00e816a8672849ba3f6ffdb",
+      "bytes": 2948404,
+      "source": "JCIM_revising/revision_simulations/tasks/work-2/M0O100D1_150mM/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-2/M0O100D1_150mM/system.xml",
+      "sha256": "5ce4a1283317181f1fb9938992cdc3845d0d3ac2ce56374967c716026c8b1ce5",
+      "bytes": 18039380,
+      "source": "JCIM_revising/revision_simulations/tasks/work-2/M0O100D1_150mM/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-2/M10O90D1-S2_150mM/start.pdb",
+      "sha256": "25b6d06d57c03811e8fe308dffc80f5578ba39ff49064d2fc6fd3ec351191c0f",
+      "bytes": 3937414,
+      "source": "JCIM_revising/revision_simulations/tasks/work-2/M10O90D1-S2_150mM/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-2/M10O90D1-S2_150mM/system.xml",
+      "sha256": "0c8cc5db2dd007ddd579ba0a79eebc5e06cb5984692e747b100923d83799e4ae",
+      "bytes": 23313673,
+      "source": "JCIM_revising/revision_simulations/tasks/work-2/M10O90D1-S2_150mM/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-2/M10O90D1-S2_c1171/output.dcd",
+      "sha256": "7ed66cc59991192d0ed99fd89c1094d797a5b08b2242ddb06f6b3ec2b011d08c",
+      "bytes": 583756,
+      "source": "JCIM_revising/revision_simulations/tasks/work-2/M10O90D1-S2_c1171/output.dcd",
+      "kind": "figure_snapshot"
+    },
+    {
+      "path": "simulation/revision/tasks/work-2/M10O90D1-S2_c1171/start.pdb",
+      "sha256": "25b6d06d57c03811e8fe308dffc80f5578ba39ff49064d2fc6fd3ec351191c0f",
+      "bytes": 3937414,
+      "source": "JCIM_revising/revision_simulations/tasks/work-2/M10O90D1-S2_c1171/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-2/M10O90D1-S2_c1171/system.xml",
+      "sha256": "930a89534aff153af57b90b374e93c7f8c6faffc98add490f941bd81bcdc3a24",
+      "bytes": 23313667,
+      "source": "JCIM_revising/revision_simulations/tasks/work-2/M10O90D1-S2_c1171/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-2/M10O90D1-S2_c518/start.pdb",
+      "sha256": "25b6d06d57c03811e8fe308dffc80f5578ba39ff49064d2fc6fd3ec351191c0f",
+      "bytes": 3937414,
+      "source": "JCIM_revising/revision_simulations/tasks/work-2/M10O90D1-S2_c518/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-2/M10O90D1-S2_c518/system.xml",
+      "sha256": "c125abfa3a3878533a6a13d4c607233b675dcbe37c8b5f4fceb626f3708a3f2a",
+      "bytes": 23313673,
+      "source": "JCIM_revising/revision_simulations/tasks/work-2/M10O90D1-S2_c518/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-2/M10O90D1_150mM/start.pdb",
+      "sha256": "25b6d06d57c03811e8fe308dffc80f5578ba39ff49064d2fc6fd3ec351191c0f",
+      "bytes": 3937414,
+      "source": "JCIM_revising/revision_simulations/tasks/work-2/M10O90D1_150mM/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-2/M10O90D1_150mM/system.xml",
+      "sha256": "43695ec5df56ca5268f321db868412975187f7272b592c27145720690f74a3b4",
+      "bytes": 23314921,
+      "source": "JCIM_revising/revision_simulations/tasks/work-2/M10O90D1_150mM/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-2/M50O0D1_142mM/start.pdb",
+      "sha256": "1b72af34de27bd67302a5ddc6895a463d69f653f8e22cdc5591a4d2427b1c33a",
+      "bytes": 6435454,
+      "source": "JCIM_revising/revision_simulations/tasks/work-2/M50O0D1_142mM/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-2/M50O0D1_142mM/system.xml",
+      "sha256": "11cebb828644bebfcf676d06b9ba9b1808809eb2c67c5108e2f6abd3292bc01b",
+      "bytes": 35514951,
+      "source": "JCIM_revising/revision_simulations/tasks/work-2/M50O0D1_142mM/system.xml",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-2/M50O0_142mM/start.pdb",
+      "sha256": "c533f6f4a186a2fca0e3a5fa92a47d89034d9ce0f56695704488449ccfb38dcc",
+      "bytes": 6403054,
+      "source": "JCIM_revising/revision_simulations/tasks/work-2/M50O0_142mM/start.pdb",
+      "kind": "production_input"
+    },
+    {
+      "path": "simulation/revision/tasks/work-2/M50O0_142mM/system.xml",
+      "sha256": "645c54cade3dcc10b8d365026b0c34f5fb53261cea62a9bb6867cc53281826b7",
+      "bytes": 35061493,
+      "source": "JCIM_revising/revision_simulations/tasks/work-2/M50O0_142mM/system.xml",
+      "kind": "production_input"
     }
   ]
 }

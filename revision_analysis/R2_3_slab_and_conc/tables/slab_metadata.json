@@ -1,0 +1,24 @@
+{
+  "task_id": "work/M50O0_slab",
+  "n_chains": 50,
+  "chain_length_aa": 1581,
+  "chain_mass_kda": 168.4641,
+  "mean_residue_mass_da": 106.5554,
+  "box_nm": [
+    60.0,
+    60.0,
+    300.0
+  ],
+  "box_mean_mM": 121.5422,
+  "box_mean_mg_mL": 12.951,
+  "n_dcd_frames": 5000,
+  "sampled_frames": 1002,
+  "uniform_z_com_std_nm": 86.6025,
+  "uniform_z_com_std_centered_nm": 79.4981,
+  "uniform_R_order_50chains": 0.1247,
+  "uniform_centered_core_mM": 151.94,
+  "uniform_centered_dilute_mM": 97.42,
+  "t0_core_mM": 578.85,
+  "t0_dilute_mM": 0.0,
+  "t0_Rg_nm": 12.13
+}

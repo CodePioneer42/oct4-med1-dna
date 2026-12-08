@@ -1,0 +1,24 @@
+{
+  "M50O0_142mM": {
+    "system": "M50O0_142mM",
+    "replicate": "work",
+    "frame": 3173,
+    "time_us": 3.173,
+    "direct_largest_protein_fraction": 0.46,
+    "PP_edge_density": 0.035918367346938776,
+    "DNA_linked_bead_all_q90_nm": NaN,
+    "DNA_linked_physical_fraction": NaN,
+    "selection_score": 0.008650000000000003
+  },
+  "M50O0D1_142mM": {
+    "system": "M50O0D1_142mM",
+    "replicate": "work",
+    "frame": 3197,
+    "time_us": 3.197,
+    "direct_largest_protein_fraction": NaN,
+    "PP_edge_density": NaN,
+    "DNA_linked_bead_all_q90_nm": 43.816858622356186,
+    "DNA_linked_physical_fraction": 0.7,
+    "selection_score": 0.029092397374554733
+  }
+}

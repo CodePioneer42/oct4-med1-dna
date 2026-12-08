@@ -1,0 +1,76 @@
+{
+  "exclusion_audit": {
+    "assembled_exclusions": 96950,
+    "box_nm": [
+      104.381999,
+      104.381999,
+      104.381999
+    ],
+    "custom_nonbonded_force_exclusions": [
+      96950
+    ],
+    "force_field_mode": "uniform_neutral_homopolymer_custom_eps_0",
+    "homopolymer_params": {
+      "alpha_bar_kJ_mol_nm12": 0.00232486,
+      "bead_mass_da": 110.0,
+      "bond_k_kJ_mol_nm2": 1000.0,
+      "bond_r0_nm": 0.38,
+      "cutoff_nm": 2.0,
+      "electrostatics": false,
+      "eps_kJ_mol": 0.0,
+      "eps_source": "custom_eps_0",
+      "eta_nm_inv": 7.0,
+      "folded_domain_restraints": false,
+      "r0_nm": 0.8
+    },
+    "med1_exclusions_per_chain": null,
+    "med1_physical_chains": 50,
+    "med1_sequence_equivalents": 50,
+    "particles": 97050,
+    "salt_mM": 0.0
+  },
+  "mdtraj_version": "1.11.1",
+  "numpy_version": "2.4.6",
+  "openabc_version": "1.0.7",
+  "openmm_version": "8.5.1.dev-f7fa0c2",
+  "pandas_version": "2.3.3",
+  "platform": "CUDA",
+  "precision": "mixed",
+  "run_parameters": {
+    "friction_per_ps": 0.01,
+    "max_temperature_k": 1000.0,
+    "output_interval": 100000,
+    "portable_state_interval": 1000000,
+    "safety_interval": 100000,
+    "salt_mM": 0.0,
+    "target_simulation_time_ns": 1500.0,
+    "temperature_k": 300.0,
+    "timestep_fs": 10.0,
+    "total_steps": 150000000
+  },
+  "start_pdb_sha256": "deb08f6717342111ae209fde42700c1a1c2387a9e4ff42aeabafb3f1c2aa42f4",
+  "system_xml_sha256": "e5718a50c25de3bcfb42f53b0b6770fcf099e6c5913ed60e9481370634354e83",
+  "task": {
+    "box_a_nm": 104.381999,
+    "box_b_nm": 104.381999,
+    "box_c_nm": 104.381999,
+    "coord_seed": 2026080209,
+    "coordinate_source": "exact_copy_of_orig:work/M50O50",
+    "med1_cut_residues": [],
+    "med1_fragments": 1,
+    "n_dna": 0,
+    "n_med1": 50,
+    "n_oct4": 50,
+    "output_interval": 100000,
+    "parent_task": "orig:work/M50O50",
+    "priority": 32,
+    "replicate": "work",
+    "salt_mM": 0.0,
+    "seed": 2026081109,
+    "series_tags": "homopolymer,eps=0.0,r2_null",
+    "system": "M50O50_ev",
+    "task_id": "work/M50O50_ev",
+    "tier": "P0",
+    "total_steps": 150000000
+  }
+}

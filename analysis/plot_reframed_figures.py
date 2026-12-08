@@ -3,9 +3,19 @@
 
 from __future__ import annotations
 
+import argparse
 import json
+import sys
 import warnings
 from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+PAPER_DIR = Path(__file__).resolve().parent
+PDB_ROOT = Path(__file__).resolve().parents[1] / "simulation" / "inputs"
+REV_ANALYSIS = Path(__file__).resolve().parents[1] / "revision_analysis"
+for _p in (str(HERE), str(PAPER_DIR)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -20,18 +30,25 @@ from matplotlib.transforms import Bbox
 from scipy.spatial import cKDTree
 
 import run_balanced_analysis as base
-import model_rendering as legacy
+import run_paper_analysis as legacy
 from publication_style import FONT, OCT4_REGIONS, MED1_REGIONS, CONDITIONS, LAYERS, D90_CONTOUR, DNA_METRIC_COLOR
 from publication_style import AXIS_LABEL_SIZE, TICK_LABEL_SIZE, LEGEND_SIZE, PANEL_LABEL_SIZE
 
 
-HERE = Path(__file__).resolve().parent
-OUTPUT = base.DEFAULT_OUTPUT
-TABLES = OUTPUT / "tables"
-MAIN_FIGURES = OUTPUT / "figures" / "main"
-PRIMARY_DNA_PAIRS = list(base.DNA_PAIRS)
+PAPER_OUTPUT = PAPER_DIR / "outputs"
+TABLES = PAPER_OUTPUT / "tables"
+ORIG_MAIN_FIGURES = PAPER_OUTPUT / "cache" / "figure_exports" / "FIG-10-10" / "structures"
+OUTPUT = HERE / "outputs"
+MAIN_FIGURES = OUTPUT / "main"
+REF_311_COLOR = "#6E6E6E"
+PRIMARY_DNA_PAIRS = [
+    ("M0O100", "M0O100D1", "0% MED1"),
+    ("M10O90", "M10O90D1", "10% MED1"),
+    ("M20O80", "M20O80D1", "20% MED1"),
+    ("M50O0_142mM", "M50O0D1_142mM", "pure MED1 (142 mM)"),
+]
 PRIMARY_DNA_SYSTEMS = [pair[1] for pair in PRIMARY_DNA_PAIRS]
-ALL_DNA_SYSTEMS = [pair[1] for pair in base.DNA_PAIRS]
+ALL_DNA_SYSTEMS = [pair[1] for pair in PRIMARY_DNA_PAIRS]
 ALL_DNA_LABELS = [
     "OCT4-\nonly",
     "10%\nMED1",
@@ -48,11 +65,31 @@ DNA_CONFORMATION_SYSTEMS = ["D1", *ALL_DNA_SYSTEMS]
 DNA_CONFORMATION_LABELS = ["DNA\nonly", "OCT4-\nonly", "10%\nMED1", "20%\nMED1", "MED1-\nonly"]
 DNA_CONFORMATION_COLORS = [base.COLORS["DNA"], *ALL_DNA_COLORS]
 FIG2_DNA_LABELS = ["OCT4-\nonly", "10%\nMED1", "20%\nMED1", "MED1-\nonly"]
+REV_TASKS_DIR = Path(__file__).resolve().parents[1] / "simulation" / "revision" / "tasks"
+SELECTED_142MM_JSON = OUTPUT / "selected_142mM_snapshots.json"
+SELECTED_SPLIT_JSON = OUTPUT / "selected_split_snapshots.json"
+SPLIT_EXTRA_PROFILES_CSV = OUTPUT / "split_c518_c1171_radial_profiles_group.csv"
+SPLIT4_SYSTEMS = [
+    "M10O90D1",
+    "M10O90D1-S2_c518",
+    "M10O90D1-S2",
+    "M10O90D1-S2_c1171",
+]
+SPLIT4_SHORT_LABELS = ["Full", "S2(518)", "S2(807)", "S2(1171)"]
+SPLIT4_TICK_LABELS = ["Full", "S2\n(518)", "S2\n(807)", "S2\n(1171)"]
+SPLIT4_SNAP_LABELS = ["Full", "S2(518)", "S2(807)", "S2(1171)"]
+SPLIT4_COLORS = [
+    base.COLORS["mixed"],   # #007C83
+    OCT4_REGIONS[1],        # #367FA5
+    "#9B6D00",              # ochre
+    base.COLORS["MED1"],    # #C05A24
+]
+SPLIT4_LINESTYLES = ["-", "--", "-.", (0, (1.4, 0.9))]
 # DNA conditions use unfilled/forest-green bars, separate from protein colors.
 FIG2_CONDITION_COLORS = CONDITIONS
-SPLIT_D0 = ["M10O90", "M10O90-S2"]
-SPLIT_D1 = ["M10O90D1", "M10O90D1-S2"]
-SPLIT_LABELS = ["Full", "Split-2"]
+SPLIT_D0 = ["M10O90", "M10O90-S2", "M10O90-S4"]
+SPLIT_D1 = ["M10O90D1", "M10O90D1-S2", "M10O90D1-S4"]
+SPLIT_LABELS = ["Full", "Split-2", "Split-4"]
 LEGEND_FONT = FontProperties(family=FONT, size=LEGEND_SIZE, weight="normal")
 D90_CONTOUR_COLOR = D90_CONTOUR
 OCT4_REGION_COLORS = OCT4_REGIONS
@@ -228,6 +265,26 @@ def load_tables() -> dict[str, pd.DataFrame]:
     base.validate_sampling(tables["mechanism_framewise"])
     if not tables["DNA_conformation_with_D1_by_replicate"]["n_frames"].eq(base.N_SAMPLED_FRAMES).all():
         raise RuntimeError("DNA conformation tables have inconsistent sampling")
+    tables["pure_med1_repeat"] = pd.read_csv(
+        REV_ANALYSIS / "R2_3_slab_and_conc/tables/r2_3_pure_med1_by_replicate.csv"
+    )
+    tables["pure_med1_flink"] = pd.read_csv(
+        REV_ANALYSIS / "R2_3_slab_and_conc/tables/r2_3_pure_med1_f_linked_radial_group.csv"
+    )
+    tables["r1_1_profiles"] = pd.read_csv(
+        REV_ANALYSIS / "R1_1_radial_density/tables/r1_1_radial_profiles_group.csv"
+    )
+    tables["r1_1_scalar_repeat"] = pd.read_csv(
+        REV_ANALYSIS / "R1_1_radial_density/tables/r1_1_scalar_summary_by_replicate.csv"
+    )
+    tables["r1_4_layers_repeat"] = pd.read_csv(
+        REV_ANALYSIS / "R1_4_bridging/tables/r1_4_c1171_layers_reach_by_replicate.csv"
+    )
+    tables["r1_4_flink"] = pd.read_csv(
+        REV_ANALYSIS / "R1_4_bridging/tables/r1_4_c1171_f_linked_radial_group.csv"
+    )
+    if SPLIT_EXTRA_PROFILES_CSV.exists():
+        tables["split_extra_profiles"] = pd.read_csv(SPLIT_EXTRA_PROFILES_CSV)
     return tables
 
 
@@ -398,6 +455,35 @@ def draw_projected_d90_contour(
         key.set_zorder(7)
 
 
+def select_matched_snapshot(
+    framewise: pd.DataFrame,
+    systems: list[str],
+) -> pd.DataFrame:
+    """Choose one common repeat/frame without looking at rendered structures."""
+    metrics = ["direct_largest_protein_fraction", "PP_edge_density"]
+    candidates = framewise[framewise["system"].isin(systems)].copy()
+    centers = candidates.groupby("system", observed=True)[metrics].median()
+    scales = candidates.groupby("system", observed=True)[metrics].std(ddof=1).clip(lower=1e-8)
+    ranked: list[tuple[float, str, int]] = []
+    for (replicate, frame), group in candidates.groupby(["replicate", "frame"], observed=True):
+        if set(group["system"]) != set(systems):
+            continue
+        score = 0.0
+        for row in group.itertuples(index=False):
+            score += sum(
+                abs((float(getattr(row, metric)) - centers.loc[row.system, metric]) / scales.loc[row.system, metric])
+                for metric in metrics
+            )
+        score += 0.05 * abs(float(group["time_us"].iloc[0]) - 3.0)
+        ranked.append((score, str(replicate), int(frame)))
+    if not ranked:
+        raise RuntimeError(f"No matched snapshot for {systems}")
+    _, replicate, frame = min(ranked)
+    return candidates[
+        (candidates["replicate"] == replicate) & (candidates["frame"] == frame)
+    ].copy()
+
+
 def select_radial_snapshot(
     extension_framewise: pd.DataFrame,
     system: str,
@@ -469,6 +555,48 @@ def select_matched_mechanism_snapshot(
     ).reset_index(drop=True)
 
 
+def select_displayed_mechanism_snapshots(
+    extension_framewise: pd.DataFrame,
+) -> pd.DataFrame:
+    """Choose a representative Full view distinct from the displayed Split-2 view."""
+    matched = select_matched_mechanism_snapshot(extension_framewise)
+    split_row = matched[matched["condition"] == "Split-2"].iloc[[0]].copy()
+    split_pair = (str(split_row.iloc[0]["replicate"]), int(split_row.iloc[0]["frame"]))
+
+    metrics = [
+        "continuity_block_residue_LCC_fraction",
+        "DNA_linked_bead_all_q90_nm",
+    ]
+    full_candidates = extension_framewise[
+        extension_framewise["system"] == SPLIT_D1[0]
+    ].copy()
+    full_candidates = full_candidates[
+        ~(
+            (full_candidates["replicate"].astype(str) == split_pair[0])
+            & (full_candidates["frame"].astype(int) == split_pair[1])
+        )
+    ].copy()
+    score = np.zeros(len(full_candidates), dtype=float)
+    for metric in metrics:
+        center = full_candidates[metric].median()
+        scale = max(float(full_candidates[metric].std(ddof=1)), 1e-8)
+        score += np.abs(full_candidates[metric] - center) / scale
+    score += 0.05 * np.abs(full_candidates["time_us"] - 3.0)
+    full_row = full_candidates.iloc[[int(np.argmin(score))]].copy()
+    full_row["condition"] = "Full"
+    full_row["selection_score"] = float(np.min(score))
+    full_row["selection_rule"] = (
+        "Full snapshot nearest the Full medians of corrected fixed-block residue "
+        "LCC and unified DNA-linked bead d90, excluding the displayed Split-2 "
+        "repeat/frame; weak 3-us preference"
+    )
+    split_row["selection_rule"] = (
+        "Split-2 snapshot from the matched mechanism screen; displayed Full "
+        "snapshot selected separately"
+    )
+    return pd.concat([full_row, split_row], ignore_index=True, sort=False)
+
+
 def _draw_pdb_model_fallback(
     ax: plt.Axes,
     coordinates: np.ndarray,
@@ -519,10 +647,10 @@ def draw_input_conformations(
 ) -> None:
     """Display OCT4 and MED1 side by side at a common spatial magnification."""
     pymol_images = [
-        MAIN_FIGURES / "fig1_panel_b_oct4_pymol.png",
-        MAIN_FIGURES / "fig1_panel_b_med1_pymol.png",
+        ORIG_MAIN_FIGURES / "fig1_panel_b_oct4_pymol.png",
+        ORIG_MAIN_FIGURES / "fig1_panel_b_med1_pymol.png",
     ]
-    scale_metadata = MAIN_FIGURES / "fig1_panel_b_scale.json"
+    scale_metadata = ORIG_MAIN_FIGURES / "fig1_panel_b_scale.json"
     if all(path.exists() for path in pymol_images) and scale_metadata.exists():
         metadata = json.loads(scale_metadata.read_text())
         views = np.asarray([metadata["views"][protein] for protein in ["oct4", "med1"]])
@@ -729,23 +857,24 @@ def draw_sequence_region_map(
 
 def draw_original_object_panels(fig: plt.Figure, spec) -> tuple[float, list[plt.Axes]]:
     """Draw the two protein maps and their corresponding input conformations."""
+    root = PDB_ROOT
     med1_colors = MED1_REGION_COLORS
     oct4_colors = OCT4_REGION_COLORS
     med1_coordinates, _ = legacy.read_pdb_bead_coordinates(
-        base.PACKAGE_ROOT / "inputs/MED1-alphafold.pdb", "CA"
+        root / "work/input-pdb/MED1-alphafold.pdb", "CA"
     )
     oct4_coordinates, _ = legacy.read_pdb_bead_coordinates(
-        base.PACKAGE_ROOT / "inputs/OCT4.pdb", "CA"
+        root / "work/input-pdb/OCT4.pdb", "CA"
     )
     med1_charge = sum(
         legacy.AA_CHARGE.get(name, 0.0)
         for name in legacy.read_residue_names(
-            base.PACKAGE_ROOT / "inputs/MED1-alphafold.pdb"
+            root / "work/input-pdb/MED1-alphafold.pdb"
         )
     )
     oct4_charge = sum(
         legacy.AA_CHARGE.get(name, 0.0)
-        for name in legacy.read_residue_names(base.PACKAGE_ROOT / "inputs/OCT4.pdb")
+        for name in legacy.read_residue_names(root / "work/input-pdb/OCT4.pdb")
     )
 
     # One compact sequence-map column followed by two equal structure columns.
@@ -796,6 +925,55 @@ def draw_original_object_panels(fig: plt.Figure, spec) -> tuple[float, list[plt.
     return a_label_x_fig, [*sequence_axes, conformation_ax]
 
 
+def draw_object_models(ax: plt.Axes) -> None:
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.axis("off")
+    x = np.linspace(0.20, 0.92, 500)
+    med1_y = 0.78 + 0.025 * np.sin(11 * np.pi * x) + 0.012 * np.sin(31 * np.pi * x)
+    ax.plot(x, med1_y, color=base.COLORS["MED1"], lw=2.0)
+    for start, stop in [(77, 232), (252, 274), (287, 349), (361, 518)]:
+        left = 0.20 + (start - 1) / base.MED1_LENGTH * 0.72
+        right = 0.20 + stop / base.MED1_LENGTH * 0.72
+        ax.plot([left, right], [0.78, 0.78], color="#8E3340", lw=5.0, solid_capstyle="round")
+    ax.text(0.02, 0.79, "MED1", fontweight="bold", va="center")
+    ax.text(0.20, 0.69, "1,581 residues; long multiregion chain", fontsize=7.1, color="#555555")
+
+    ax.plot([0.20, 0.92], [0.47, 0.47], color=base.COLORS["OCT4"], lw=2.0)
+    pou_specific_left = 0.20 + (136 - 1) / base.OCT4_LENGTH * 0.72
+    pou_specific_width = (217 - 136 + 1) / base.OCT4_LENGTH * 0.72
+    pou_homeo_left = 0.20 + (234 - 1) / base.OCT4_LENGTH * 0.72
+    pou_homeo_width = (286 - 234 + 1) / base.OCT4_LENGTH * 0.72
+    ax.add_patch(FancyBboxPatch((pou_specific_left, 0.425), pou_specific_width, 0.09, boxstyle="round,pad=0.01", facecolor="#5C88B7", edgecolor="black"))
+    ax.add_patch(FancyBboxPatch((pou_homeo_left, 0.425), pou_homeo_width, 0.09, boxstyle="round,pad=0.01", facecolor="#8067B7", edgecolor="black"))
+    ax.text(0.02, 0.47, "OCT4", fontweight="bold", va="center")
+    ax.text(0.20, 0.35, "360 residues; POU-specific and homeodomains", fontsize=7.1, color="#555555")
+
+    dna_x = np.linspace(0.20, 0.92, 200)
+    ax.plot(dna_x, 0.17 + 0.018 * np.sin(12 * np.pi * dna_x), color=base.COLORS["DNA"], lw=1.7)
+    ax.plot(dna_x, 0.13 + 0.018 * np.sin(12 * np.pi * dna_x + np.pi), color=base.COLORS["DNA"], lw=1.7)
+    ax.text(0.02, 0.15, "dsDNA", fontweight="bold", va="center")
+    ax.text(0.20, 0.04, "200 bp; 400 coarse-grained beads", fontsize=7.1, color="#555555")
+    base.set_panel_title(ax, "A", "Coarse-grained simulation objects", label_x=-0.02)
+
+
+def draw_design_matrix(ax: plt.Axes) -> None:
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.axis("off")
+    boxes = [
+        (0.02, 0.69, 0.96, 0.25, "Composition", "100 protein chains\n0–50% MED1\nfixed residue concentration"),
+        (0.02, 0.37, 0.96, 0.25, "DNA addition", "matched protein coordinates and seed\n−DNA  →  +1 dsDNA\n0%, 10%, 20%, and pure-MED1 backgrounds"),
+        (0.02, 0.05, 0.96, 0.25, "Chain continuity", "10 MED1 parents + 90 OCT4\nFull  →  Split-2  →  Split-4\nfixed 100-parent / 130-block views"),
+    ]
+    colors = ["#FBEAEC", "#EAF5E8", "#F3ECF7"]
+    for (x, y, width, height, heading, body), color in zip(boxes, colors):
+        ax.add_patch(FancyBboxPatch((x, y), width, height, boxstyle="round,pad=0.012", facecolor=color, edgecolor="#B8B8B8", linewidth=0.7))
+        ax.text(x + 0.025, y + height - 0.055, heading, fontweight="bold", fontsize=8.3, va="top")
+        ax.text(x + 0.46, y + height / 2, body, fontsize=7.0, va="center", linespacing=1.22)
+    base.set_panel_title(ax, "B", "Matched simulation designs", label_x=-0.02)
+
+
 def plot_figure1(tables: dict[str, pd.DataFrame], out: Path) -> None:
     """Use the reference's Helvetica style without changing other figures."""
     with plt.rc_context({
@@ -817,12 +995,22 @@ def _plot_figure1(tables: dict[str, pd.DataFrame], out: Path) -> None:
     cluster_repeat = cluster_repeat[np.isclose(cluster_repeat["cutoff_nm"], base.PRIMARY_CUTOFF_NM)]
     frame_group = tables["balanced_frame_group"].set_index("system")
     frame_repeat = tables["balanced_frame_repeat"]
+    pure_med1_rep = tables["pure_med1_repeat"]
+    m142_rep = pure_med1_rep[pure_med1_rep["system"] == "M50O0_142mM"].set_index("replicate").reindex(base.REPEATS)
+    m311_lcc_rep = cluster_repeat[cluster_repeat["system"] == "M50O0"].set_index("replicate").reindex(base.REPEATS)["largest_cluster_fraction"].to_numpy(float)
+    m311_free_rep = cluster_repeat[cluster_repeat["system"] == "M50O0"].set_index("replicate").reindex(base.REPEATS)["monomer_fraction"].to_numpy(float)
+    m311_deg_rep = frame_repeat[frame_repeat["system"] == "M50O0"].set_index("replicate").reindex(base.REPEATS)["MED1_mean_degree"].to_numpy(float)
+    m142_lcc_rep = m142_rep["direct_lcc_frac"].to_numpy(float)
+    m142_free_rep = m142_rep["free_chain_frac"].to_numpy(float)
+    m142_deg_rep = m142_rep["deg_MED1"].to_numpy(float)
+
     design = tables["system_design"]
     x_map = base.composition_x(design)
-    figure1_systems = [*base.COMPOSITION_SYSTEMS, "M50O0"]
     med1_only_x = 62.0
+    x_map["M50O0_142mM"] = med1_only_x
     x_map["M50O0"] = med1_only_x
-    x = np.asarray([x_map[system] for system in figure1_systems])
+    matched_systems = [*base.COMPOSITION_SYSTEMS, "M50O0_142mM"]
+    x = np.asarray([x_map[system] for system in matched_systems])
 
     fig = plt.figure(figsize=(7.20, 6.11), constrained_layout=False)
     # Stage panel sizes here; pack_figure_rows sets the final physical gaps.
@@ -847,16 +1035,34 @@ def _plot_figure1(tables: dict[str, pd.DataFrame], out: Path) -> None:
     axes = [fig.add_subplot(metric_grid[0, col]) for col in range(2)]
 
     ax = axes[0]
-    values = cluster_group.loc[figure1_systems, "largest_cluster_fraction_mean"].to_numpy(float)
-    errors = cluster_group.loc[figure1_systems, "largest_cluster_fraction_sd"].to_numpy(float)
-    free_values = cluster_group.loc[figure1_systems, "monomer_fraction_mean"].to_numpy(float)
-    free_errors = cluster_group.loc[figure1_systems, "monomer_fraction_sd"].to_numpy(float)
+    values = np.append(
+        cluster_group.loc[list(base.COMPOSITION_SYSTEMS), "largest_cluster_fraction_mean"].to_numpy(float),
+        float(m142_lcc_rep.mean()),
+    )
+    errors = np.append(
+        cluster_group.loc[list(base.COMPOSITION_SYSTEMS), "largest_cluster_fraction_sd"].to_numpy(float),
+        float(m142_lcc_rep.std(ddof=1)),
+    )
+    free_values = np.append(
+        cluster_group.loc[list(base.COMPOSITION_SYSTEMS), "monomer_fraction_mean"].to_numpy(float),
+        float(m142_free_rep.mean()),
+    )
+    free_errors = np.append(
+        cluster_group.loc[list(base.COMPOSITION_SYSTEMS), "monomer_fraction_sd"].to_numpy(float),
+        float(m142_free_rep.std(ddof=1)),
+    )
     ax.plot(x, values, color="black", lw=1.05, zorder=1)
     ax.errorbar(x, values, yerr=errors, fmt="none", ecolor="black", elinewidth=0.75, capsize=2.8, zorder=2)
     ax.scatter(x, values, s=24, color="black", edgecolor="black", linewidth=0.55, zorder=4)
-    for index, system in enumerate(figure1_systems):
-        repeat_values = cluster_repeat[cluster_repeat["system"] == system]["largest_cluster_fraction"].to_numpy(float)
+    for index, system in enumerate(matched_systems):
+        repeat_values = (
+            m142_lcc_rep
+            if system == "M50O0_142mM"
+            else cluster_repeat[cluster_repeat["system"] == system]["largest_cluster_fraction"].to_numpy(float)
+        )
         ax.scatter(x[index] + replicate_offsets(len(repeat_values), 0.28), repeat_values, s=14, facecolor="white", edgecolor="black", linewidth=0.65, zorder=5)
+    # (Only concentration-matched 141.70 mM data shown in main text)
+
     tick_positions = [0, 10, 20, 30, 40, 50, med1_only_x]
     tick_labels = ["OCT4-\nonly", "10", "20", "30", "40", "50", "MED1-\nonly"]
     ax.set_xticks(tick_positions, tick_labels)
@@ -866,8 +1072,12 @@ def _plot_figure1(tables: dict[str, pd.DataFrame], out: Path) -> None:
     free_ax.plot(x, free_values, color="black", lw=1.0, ls="--", zorder=1)
     free_ax.errorbar(x, free_values, yerr=free_errors, fmt="none", ecolor="black", elinewidth=0.75, capsize=2.8, zorder=2)
     free_ax.scatter(x, free_values, s=25, facecolor="white", edgecolor="black", marker="s", linewidth=0.65, zorder=4)
-    for index, system in enumerate(figure1_systems):
-        repeat_values = cluster_repeat[cluster_repeat["system"] == system]["monomer_fraction"].to_numpy(float)
+    for index, system in enumerate(matched_systems):
+        repeat_values = (
+            m142_free_rep
+            if system == "M50O0_142mM"
+            else cluster_repeat[cluster_repeat["system"] == system]["monomer_fraction"].to_numpy(float)
+        )
         free_ax.scatter(x[index] + replicate_offsets(len(repeat_values), 0.28), repeat_values, s=14, facecolor="white", edgecolor="black", marker="s", linewidth=0.65, zorder=5)
     free_ax.set(ylabel="Free-chain fraction", ylim=(0, 0.38))
     free_ax.yaxis.labelpad = 5.5
@@ -883,7 +1093,11 @@ def _plot_figure1(tables: dict[str, pd.DataFrame], out: Path) -> None:
     }
     ax.legend(
         handles=[
-            Line2D([0], [0], color="black", lw=1.05, marker="o", markersize=4.5, label="LCC"),
+            Line2D(
+                [0], [0], color="black", lw=1.05, marker="o",
+                markerfacecolor="white", markeredgecolor="black", markeredgewidth=0.85,
+                markersize=4.5, label="LCC",
+            ),
         ],
         loc="lower left",
         bbox_to_anchor=(0.08, 0.33),
@@ -891,7 +1105,11 @@ def _plot_figure1(tables: dict[str, pd.DataFrame], out: Path) -> None:
     )
     free_ax.legend(
         handles=[
-            Line2D([0], [0], color="black", lw=1.0, ls="--", marker="s", markerfacecolor="white", markersize=4.5, label="Free chain"),
+            Line2D(
+                [0], [0], color="black", lw=1.0, ls="--", marker="s",
+                markerfacecolor="white", markeredgecolor="black", markeredgewidth=0.85,
+                markersize=4.5, label="Free chain",
+            ),
         ],
         loc="lower left",
         bbox_to_anchor=(0.08, 0.89),
@@ -902,10 +1120,19 @@ def _plot_figure1(tables: dict[str, pd.DataFrame], out: Path) -> None:
         ("OCT4_mean_degree", "OCT4", base.COLORS["OCT4"]),
         ("MED1_mean_degree", "MED1", base.COLORS["MED1"]),
     ]:
-        systems = [system for system in figure1_systems if np.isfinite(frame_group.loc[system, f"{metric}_mean"])]
-        means = [frame_group.loc[system, f"{metric}_mean"] for system in systems]
-        sds = [frame_group.loc[system, f"{metric}_sd"] for system in systems]
+        systems = [
+            system
+            for system in base.COMPOSITION_SYSTEMS
+            if np.isfinite(frame_group.loc[system, f"{metric}_mean"])
+        ]
+        means = [float(frame_group.loc[system, f"{metric}_mean"]) for system in systems]
+        sds = [float(frame_group.loc[system, f"{metric}_sd"]) for system in systems]
         positions = [x_map[system] for system in systems]
+        if molecule == "MED1":
+            systems = [*systems, "M50O0_142mM"]
+            means.append(float(m142_deg_rep.mean()))
+            sds.append(float(m142_deg_rep.std(ddof=1)))
+            positions.append(med1_only_x)
         ax.plot(positions, means, color=color, lw=1.05, zorder=1)
         ax.errorbar(positions, means, yerr=sds, fmt="none", ecolor=color, elinewidth=0.75, capsize=2.8, zorder=2)
         ax.scatter(
@@ -919,27 +1146,40 @@ def _plot_figure1(tables: dict[str, pd.DataFrame], out: Path) -> None:
             zorder=4,
         )
         for system in systems:
-            repeat_values = frame_repeat[frame_repeat["system"] == system][metric].dropna().to_numpy(float)
+            repeat_values = (
+                m142_deg_rep
+                if system == "M50O0_142mM"
+                else frame_repeat[frame_repeat["system"] == system][metric].dropna().to_numpy(float)
+            )
             ax.scatter(x_map[system] + replicate_offsets(len(repeat_values), 0.24), repeat_values, s=13, facecolor="white", edgecolor=color, linewidth=0.6, zorder=5)
+
     ax.set_xticks(tick_positions, tick_labels)
-    ax.set(xlabel="MED1 molecule fraction (%)", ylabel="Partners per chain", xlim=(-2, 68), ylim=(0.78, 4.15))
+    ax.set(xlabel="MED1 molecule fraction (%)", ylabel="Partners per chain", xlim=(-2, 68), ylim=(0.78, 3.65))
     ax.tick_params(axis="x", labelsize=7.0, pad=2)
     draw_x_axis_break(ax, 56.0, linewidth=0.65)
     oct4_legend = ax.legend(
         handles=[
-            Line2D([0], [0], color=base.COLORS["OCT4"], lw=1.05, marker="o", markersize=4.5, label="Partners per OCT4 chain"),
+            Line2D(
+                [0], [0], color=base.COLORS["OCT4"], lw=1.05, marker="o",
+                markerfacecolor="white", markeredgecolor=base.COLORS["OCT4"], markeredgewidth=0.85,
+                markersize=4.5, label="Partners per OCT4 chain",
+            ),
         ],
         loc="lower left",
-        bbox_to_anchor=(0.08, 0.09),
+        bbox_to_anchor=(0.08, 0.16),
         **curve_legend_style,
     )
     ax.add_artist(oct4_legend)
     ax.legend(
         handles=[
-            Line2D([0], [0], color=base.COLORS["MED1"], lw=1.05, marker="o", markersize=4.5, label="Partners per MED1 chain"),
+            Line2D(
+                [0], [0], color=base.COLORS["MED1"], lw=1.05, marker="o",
+                markerfacecolor="white", markeredgecolor=base.COLORS["MED1"], markeredgewidth=0.85,
+                markersize=4.5, label="Partners per MED1 chain",
+            ),
         ],
         loc="lower left",
-        bbox_to_anchor=(0.08, 0.84),
+        bbox_to_anchor=(0.08, 0.87),
         **curve_legend_style,
     )
 
@@ -979,17 +1219,34 @@ def _plot_figure1(tables: dict[str, pd.DataFrame], out: Path) -> None:
     structure_grid = results_grid[1, 0].subgridspec(1, 4, wspace=0.0)
     manifest = tables["trajectory_manifest"]
     framewise = tables["balanced_framewise_network_contacts_DNA"]
+    sel_142 = json.loads(SELECTED_142MM_JSON.read_text(encoding="utf-8"))
     structure_systems = [
         ("M0O100", "OCT4-only"),
         ("M10O90", "10% MED1"),
         ("M50O50", "50% MED1"),
-        ("M50O0", "MED1-only"),
+        ("M50O0_142mM", "MED1-only"),
     ]
     snapshot_axes = []
     for index, (system, label) in enumerate(structure_systems):
-        selection = base.select_snapshot(framewise, system)
-        task = base.get_task(manifest, system, str(selection["replicate"]))
-        snapshot = base.build_spatial_snapshot(task, int(selection["frame"]), mode="full_system")
+        if system == "M50O0_142mM":
+            srow = sel_142["M50O0_142mM"]
+            rep_name = str(srow["replicate"])
+            frame_idx = int(srow["frame"])
+            task = base.Task(
+                system="M50O0_142mM",
+                replicate=rep_name,
+                n_med1=50,
+                n_oct4=0,
+                n_dna=0,
+                med1_fragments=1,
+                box_nm=97.482739,
+                path=REV_TASKS_DIR / rep_name / "M50O0_142mM",
+            )
+            snapshot = base.build_spatial_snapshot(task, frame_idx, mode="full_system")
+        else:
+            selection = base.select_snapshot(framewise, system)
+            task = base.get_task(manifest, system, str(selection["replicate"]))
+            snapshot = base.build_spatial_snapshot(task, int(selection["frame"]), mode="full_system")
         ax = fig.add_subplot(structure_grid[0, index])
         snapshot_axes.append(ax)
         base.draw_spatial_snapshot(
@@ -1077,11 +1334,11 @@ def plot_paired_dna_bars(
     ]
     for index, (_, _, label) in enumerate(PRIMARY_DNA_PAIRS):
         sub = table[table["comparison"] == label].set_index("replicate").reindex(base.REPEATS)
-        draw_bar_summary(ax, index - 0.16, sub["without_DNA"].to_numpy(float), FIG2_CONDITION_COLORS["without_DNA"])
-        draw_bar_summary(ax, index + 0.16, sub["with_DNA"].to_numpy(float), FIG2_CONDITION_COLORS["with_DNA"])
+        draw_bar_summary(ax, index - 0.16, sub["without_DNA"].to_numpy(float), FIG2_CONDITION_COLORS["without_DNA"], width=0.28)
+        draw_bar_summary(ax, index + 0.16, sub["with_DNA"].to_numpy(float), FIG2_CONDITION_COLORS["with_DNA"], width=0.28)
     ax.set_xticks(np.arange(len(PRIMARY_DNA_PAIRS)), FIG2_DNA_LABELS)
     ax.tick_params(axis="x", labelsize=7.0, pad=1.0)
-    ax.set(ylabel=ylabel, ylim=ylim)
+    ax.set(ylabel=ylabel, ylim=ylim, xlim=(-0.55, len(PRIMARY_DNA_PAIRS) - 0.45))
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     draw_panel_label(ax, panel, x=-0.14)
@@ -1188,7 +1445,7 @@ def plot_dna_association_bars(ax: plt.Axes, repeat: pd.DataFrame) -> None:
                              color, width=0.22, marker=marker)
     ax.set_xticks(range(len(PRIMARY_DNA_SYSTEMS)), FIG2_DNA_LABELS)
     ax.tick_params(axis="x", labelsize=7.0, pad=1.0)
-    ax.set(ylabel="Fraction of protein chains", ylim=(0, 0.8), yticks=np.linspace(0, 0.8, 5))
+    ax.set(ylabel="Fraction of protein chains", ylim=(0, 0.8), yticks=np.linspace(0, 0.8, 5), xlim=(-0.55, len(PRIMARY_DNA_SYSTEMS) - 0.45))
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     styled_legend(ax, handles=[Patch(facecolor=to_rgba(c, 0.90), edgecolor="black", linewidth=1.05, label=label)
@@ -1205,7 +1462,7 @@ def plot_dna_rg_line(
     x = np.arange(len(DNA_CONFORMATION_SYSTEMS), dtype=float)
     axes = [
         (
-            ax, "DNA_Rg_nm", "black", "o", r"DNA $R_g$ (nm)", (16.4, 18.15),
+            ax, "DNA_Rg_nm", "black", "o", r"DNA $R_g$ (nm)", (16.4, 18.18),
             "-", [16.5, 17.0, 17.5, 18.0], r"DNA $R_g$", "upper left", (0.07, 0.985),
         ),
         (
@@ -1253,7 +1510,6 @@ def plot_dna_rg_line(
         axis.set(ylabel=ylabel, ylim=ylim, yticks=yticks)
         axis.yaxis.label.set_color(color)
         axis.tick_params(axis="y", colors=color, labelsize=7.0)
-        # Opposite clear corners keep both legends away from the measured curves.
         axis.legend(
             handles=[
                 Line2D(
@@ -1279,12 +1535,13 @@ def plot_dna_rg_line(
     ax_right.spines["top"].set_visible(False)
     ax_right.tick_params(axis="x", bottom=False, labelbottom=False)
     ax.set_xticks(range(len(DNA_CONFORMATION_SYSTEMS)), DNA_CONFORMATION_LABELS)
+    ax.set_xlim(-0.45, len(DNA_CONFORMATION_SYSTEMS) - 0.55)
     ax.tick_params(axis="x", labelsize=7.0, pad=1.0)
     draw_panel_label(ax, "D", x=-0.17)
 
 
 def plot_figure2(tables: dict[str, pd.DataFrame], out: Path) -> None:
-    fig = plt.figure(figsize=(7.20, 4.80), constrained_layout=False)
+    fig = plt.figure(figsize=(7.20, 4.95), constrained_layout=False)
     outer = fig.add_gridspec(
         2,
         1,
@@ -1305,39 +1562,70 @@ def plot_figure2(tables: dict[str, pd.DataFrame], out: Path) -> None:
     partner_rows = upper_metrics[0, 1].subgridspec(2, 1, hspace=0.14)
     med1_partner_ax = fig.add_subplot(partner_rows[0, 0])
     oct4_partner_ax = fig.add_subplot(partner_rows[1, 0], sharex=med1_partner_ax)
+
+    pure_med1 = tables["pure_med1_repeat"]
+    m142_d0 = pure_med1[pure_med1["system"] == "M50O0_142mM"].set_index("replicate").reindex(base.REPEATS)
+    m142_d1 = pure_med1[pure_med1["system"] == "M50O0D1_142mM"].set_index("replicate").reindex(base.REPEATS)
+
     paired = tables["balanced_paired"].copy()
-    frame_repeat = tables["balanced_frame_repeat"].set_index(["system", "replicate"])
-    protein_counts = tables["system_design"].set_index("system")[
-        "n_physical_protein_chains"
+    paired_142 = [
+        {
+            "comparison": "pure MED1 (142 mM)",
+            "replicate": rep,
+            "cutoff_nm": base.PRIMARY_CUTOFF_NM,
+            "metric": "largest_cluster_fraction",
+            "without_DNA": float(m142_d0.loc[rep, "direct_lcc_frac"]),
+            "with_DNA": float(m142_d1.loc[rep, "direct_lcc_frac"]),
+        }
+        for rep in base.REPEATS
     ]
-    partner_rows = []
-    for without, with_dna, label in PRIMARY_DNA_PAIRS:
-        for replicate in base.REPEATS:
-            without_row = frame_repeat.loc[(without, replicate)]
-            with_dna_row = frame_repeat.loc[(with_dna, replicate)]
-            without_partners = (
-                2.0 * float(without_row["n_PP_edges"]) / protein_counts.loc[without]
-            )
-            with_dna_partners = (
-                2.0 * float(with_dna_row["n_PP_edges"]) / protein_counts.loc[with_dna]
-            )
-            partner_rows.append(
+    paired = pd.concat([paired, pd.DataFrame(paired_142)], ignore_index=True)
+
+    frame_repeat_ext = tables["balanced_frame_repeat"].copy()
+    frame_142_rows = []
+    for sys_name, df_src in [("M50O0_142mM", m142_d0), ("M50O0D1_142mM", m142_d1)]:
+        for rep in base.REPEATS:
+            frame_142_rows.append(
                 {
-                    "comparison": label,
-                    "replicate": replicate,
-                    "cutoff_nm": base.PRIMARY_CUTOFF_NM,
-                    "metric": "partners_per_chain",
-                    "without_DNA": without_partners,
-                    "with_DNA": with_dna_partners,
+                    "system": sys_name,
+                    "replicate": rep,
+                    "MED1_protein_mean_degree": float(df_src.loc[rep, "deg_MED1"]),
+                    "OCT4_protein_mean_degree": np.nan,
                 }
             )
-    paired = pd.concat([paired, pd.DataFrame(partner_rows)], ignore_index=True)
+    frame_repeat_ext = pd.concat([frame_repeat_ext, pd.DataFrame(frame_142_rows)], ignore_index=True)
+
+    mech_repeat_ext = tables["mechanism_repeat"].copy()
+    mech_142_rows = [
+        {
+            "system": "M50O0D1_142mM",
+            "replicate": rep,
+            "DNA_direct_physical_fraction": float(m142_d1.loc[rep, "direct_frac"]),
+            "DNA_second_physical_fraction": float(m142_d1.loc[rep, "second_frac"]),
+            "DNA_third_plus_physical_fraction": float(m142_d1.loc[rep, "third_plus_frac"]),
+        }
+        for rep in base.REPEATS
+    ]
+    mech_repeat_ext = pd.concat([mech_repeat_ext, pd.DataFrame(mech_142_rows)], ignore_index=True)
+
+    dna_conf_ext = tables["DNA_conformation_with_D1_by_replicate"].copy()
+    dna_142_rows = [
+        {
+            "system": "M50O0D1_142mM",
+            "replicate": rep,
+            "DNA_Rg_nm": float(m142_d1.loc[rep, "dna_rg_nm"]),
+            "DNA_Ree_nm": float(m142_d1.loc[rep, "dna_e2e_nm"]),
+        }
+        for rep in base.REPEATS
+    ]
+    dna_conf_ext = pd.concat([dna_conf_ext, pd.DataFrame(dna_142_rows)], ignore_index=True)
+
     plot_paired_dna_bars(axes[0], paired, "largest_cluster_fraction", "LCC fraction", (0, 1.06), "A")
     axes[0].set_yticks(np.linspace(0, 1, 5))
     plot_partner_species_rows(
         med1_partner_ax,
         oct4_partner_ax,
-        tables["balanced_frame_repeat"],
+        frame_repeat_ext,
     )
     styled_legend(
         axes[0],
@@ -1351,11 +1639,13 @@ def plot_figure2(tables: dict[str, pd.DataFrame], out: Path) -> None:
         handlelength=1.2,
         handletextpad=0.35,
     )
-    plot_dna_association_bars(axes[1], tables["mechanism_repeat"])
-    plot_dna_rg_line(axes[2], tables["DNA_conformation_with_D1_by_replicate"])
+    plot_dna_association_bars(axes[1], mech_repeat_ext)
+    plot_dna_rg_line(axes[2], dna_conf_ext)
     dna_right_ax = fig.axes[-1]
     dna_right_ax.set_ylabel("DNA end-to-end\ndistance (nm)")
     apply_reference_typography(fig)
+    for ax_x in [axes[0], oct4_partner_ax, axes[1], axes[2]]:
+        ax_x.tick_params(axis="x", labelsize=7.2)
     pack_figure_columns(fig, [[axes[0]], [med1_partner_ax, oct4_partner_ax]], [1, 1], gap_pt=18)
     pack_figure_columns(fig, [[axes[1]], [axes[2], dna_right_ax]], [1, 1], gap_pt=18)
     pack_figure_rows(
@@ -1368,102 +1658,129 @@ def plot_figure2(tables: dict[str, pd.DataFrame], out: Path) -> None:
 
 
 def plot_figure3(tables: dict[str, pd.DataFrame], out: Path) -> pd.DataFrame:
-    fig = plt.figure(figsize=(7.20, 5.55), constrained_layout=False)
+    fig = plt.figure(figsize=(7.20, 5.05), constrained_layout=False)
     outer = fig.add_gridspec(
         2,
         1,
-        height_ratios=[0.90, 1.24],
+        height_ratios=[0.84, 1.24],
         left=0.055,
         right=0.995,
-        bottom=0.06,
+        bottom=0.055,
         top=0.975,
         hspace=0.08,
     )
     top = outer[0, 0].subgridspec(
         1,
         3,
-        width_ratios=[1.50, 1.0, 1.0],
-        wspace=0.42,
+        width_ratios=[1.46, 1.06, 0.98],
+        wspace=0.40,
     )
-    density_ax = fig.add_subplot(top[0, 0])
-    profile_specs = [
-        ("M0O100D1", ALL_DNA_COLORS[0], "OCT4-only"),
-        ("M10O90D1", ALL_DNA_COLORS[1], "10% MED1"),
-        ("M20O80D1", ALL_DNA_COLORS[2], "20% MED1"),
-        ("M50O0D1", ALL_DNA_COLORS[3], "MED1-only"),
-    ]
-    hist_repeat = tables["mechanism_radial_histogram_repeat"]
-    distribution = hist_repeat[
-        (hist_repeat["distance_scope"] == "bead")
-        & (hist_repeat["protein_type"] == "all")
-        & hist_repeat["system"].isin(ALL_DNA_SYSTEMS)
-        & (hist_repeat["bin_end_nm"] <= 40)
-    ].copy()
-    distribution["one_nm_bin_start"] = np.floor(
-        distribution["bin_start_nm"]
-    ).astype(int)
-    distribution = (
-        distribution.groupby(
-            ["system", "replicate", "one_nm_bin_start"],
-            as_index=False,
-            observed=True,
-        )["frame_mean_count"]
-        .sum()
-        .groupby(["system", "one_nm_bin_start"], as_index=False, observed=True)[
-            "frame_mean_count"
-        ]
-        .mean()
-    )
-    for system, color, label in profile_specs:
-        sub = distribution[distribution["system"] == system].sort_values(
-            "one_nm_bin_start"
-        )
-        density_ax.plot(
-            sub["one_nm_bin_start"] + 0.5,
-            sub["frame_mean_count"],
-            color=color,
-            lw=1.6,
-            ls="-",
-            label=label,
-        )
-    density_ax.set(
-        xlabel="Nearest-DNA distance (nm)",
-        ylabel="DNA-linked amino acids",
-        xlim=(0, 40),
-        ylim=(0, 3000),
-    )
-    density_handles, density_labels = density_ax.get_legend_handles_labels()
-    density_legend_order = [0, 1, 2, 3]
+    radial_rows = top[0, 0].subgridspec(2, 1, hspace=0.14, height_ratios=[0.90, 1.10])
+    g_ax = fig.add_subplot(radial_rows[0, 0])
+    f_ax = fig.add_subplot(radial_rows[1, 0], sharex=g_ax)
+
+    profiles = tables["r1_1_profiles"]
+    pure_flink = tables["pure_med1_flink"]
+    pure_med1_rep = tables["pure_med1_repeat"]
+
+    # Top of A: accessible-volume-normalized species enrichment g_all(r) (all residues)
+    for system, ls in [("M10O90D1", "-"), ("M20O80D1", "--")]:
+        sub = profiles[(profiles["system"] == system) & (profiles["r_center_nm"] >= 1.5) & (profiles["r_center_nm"] <= 39.5)].sort_values("r_center_nm")
+        r = sub["r_center_nm"].to_numpy(float)
+        for sp, color in [("OCT4", base.COLORS["OCT4"]), ("MED1", base.COLORS["MED1"])]:
+            mean = sub[f"{sp}_all_enrichment_mean"].to_numpy(float)
+            sd = sub[f"{sp}_all_enrichment_sd"].to_numpy(float)
+            g_ax.plot(r, mean, color=color, lw=1.35, ls=ls, zorder=3)
+            if ls == "-":
+                g_ax.fill_between(r, np.maximum(mean - sd, 1e-2), mean + sd, color=color, alpha=0.14, lw=0, zorder=1)
+    g_ax.axhline(1.0, color="#888888", lw=0.75, ls=":", zorder=0)
+    g_ax.set_yscale("log")
+    g_ax.set(ylabel=r"$g_{\mathrm{all}}(r)$", xlim=(0, 40), ylim=(0.45, 58.0), yticks=[1, 10])
+    g_ax.set_yticklabels(["1", "10"])
+    g_ax.tick_params(axis="x", bottom=False, labelbottom=False)
+    g_ax.spines["top"].set_visible(False)
+    g_ax.spines["right"].set_visible(False)
     styled_legend(
-        density_ax,
-        handles=[density_handles[index] for index in density_legend_order],
-        labels=[density_labels[index] for index in density_legend_order],
-        loc="center",
-        bbox_to_anchor=(0.60, 0.44),
-        ncols=1,
-        columnspacing=0.8,
-        handlelength=1.5,
-        handletextpad=0.3,
-        labelspacing=0.15,
-        borderaxespad=0.15,
-        prop=FontProperties(family=FONT, size=LEGEND_SIZE, weight="normal"),
+        g_ax,
+        handles=[
+            Line2D([0], [0], color=base.COLORS["OCT4"], lw=1.35, ls="-", label="OCT4 (10%)"),
+            Line2D([0], [0], color=base.COLORS["MED1"], lw=1.35, ls="-", label="MED1 (10%)"),
+            Line2D([0], [0], color=base.COLORS["OCT4"], lw=1.35, ls="--", label="OCT4 (20%)"),
+            Line2D([0], [0], color=base.COLORS["MED1"], lw=1.35, ls="--", label="MED1 (20%)"),
+        ],
+        loc="upper right",
+        bbox_to_anchor=(1.0, 1.05),
+        ncols=2,
+        columnspacing=0.55,
+        handlelength=1.10,
+        handletextpad=0.28,
+        labelspacing=0.14,
+        borderaxespad=0.05,
+        prop=FontProperties(family=FONT, size=6.2, weight="normal"),
     )
-    draw_panel_label(density_ax, "A", x=-0.17)
+    draw_panel_label(g_ax, "A", x=-0.19)
+
+    # Bottom of A: DNA-linked residue fraction f_linked(r) across compositions
+    flink_specs = [
+        ("M0O100D1", ALL_DNA_COLORS[0], "-", "OCT4-only"),
+        ("M10O90D1", ALL_DNA_COLORS[1], "-", "10% MED1"),
+        ("M20O80D1", ALL_DNA_COLORS[2], "-", "20% MED1"),
+    ]
+    for system, color, ls, label in flink_specs:
+        sub = profiles[(profiles["system"] == system) & (profiles["r_center_nm"] <= 39.5)].sort_values("r_center_nm")
+        r = sub["r_center_nm"].to_numpy(float)
+        mean = sub["ALL_f_linked_mean"].to_numpy(float)
+        sd = sub["ALL_f_linked_sd"].to_numpy(float)
+        f_ax.plot(r, mean, color=color, lw=1.35, ls=ls, label=label, zorder=3)
+        f_ax.fill_between(r, np.clip(mean - sd, 0, 1), np.clip(mean + sd, 0, 1), color=color, alpha=0.14, lw=0, zorder=1)
+    for system, color, ls, label in [
+        ("M50O0D1_142mM", ALL_DNA_COLORS[3], "-", "MED1-only"),
+    ]:
+        sub = pure_flink[(pure_flink["system"] == system) & (pure_flink["r_nm"] <= 39.5)].sort_values("r_nm")
+        r = sub["r_nm"].to_numpy(float)
+        mean = sub["f_linked_mean"].to_numpy(float)
+        sd = sub["f_linked_sd"].to_numpy(float)
+        f_ax.plot(r, mean, color=color, lw=1.35, ls=ls, label=label, zorder=3)
+        f_ax.fill_between(r, np.clip(mean - sd, 0, 1), np.clip(mean + sd, 0, 1), color=color, alpha=0.14, lw=0, zorder=1)
+    f_ax.set(
+        xlabel="Nearest-DNA distance (nm)",
+        ylabel=r"$f_{\mathrm{linked}}(r)$",
+        xlim=(0, 40),
+        ylim=(-0.03, 1.07),
+        yticks=[0.0, 0.5, 1.0],
+    )
+    f_ax.spines["top"].set_visible(False)
+    f_ax.spines["right"].set_visible(False)
+    styled_legend(
+        f_ax,
+        loc="lower left",
+        bbox_to_anchor=(0.01, -0.02),
+        ncols=1,
+        handlelength=1.0,
+        handletextpad=0.25,
+        labelspacing=0.08,
+        borderaxespad=0.10,
+        prop=FontProperties(family=FONT, size=6.2, weight="normal"),
+    )
 
     q90_ax = fig.add_subplot(top[0, 1])
     extension_repeat = tables["mechanism_repeat"]
+    m142_d1_rep = pure_med1_rep[pure_med1_rep["system"] == "M50O0D1_142mM"].set_index("replicate").reindex(base.REPEATS)
     q90_means = []
     for index, (system, color) in enumerate(zip(ALL_DNA_SYSTEMS, ALL_DNA_COLORS)):
-        sub = extension_repeat[extension_repeat["system"] == system].set_index("replicate").reindex(base.REPEATS)
-        values = sub["DNA_linked_bead_all_q90_nm"].to_numpy(float)
+        if system == "M50O0D1_142mM":
+            values = m142_d1_rep["MED1_linked_d90"].to_numpy(float)
+        else:
+            sub = extension_repeat[extension_repeat["system"] == system].set_index("replicate").reindex(base.REPEATS)
+            values = sub["DNA_linked_bead_all_q90_nm"].to_numpy(float)
         q90_means.append(float(values.mean()))
-        q90_ax.scatter(index + replicate_offsets(3, 0.035), values, s=21, facecolor="white", edgecolor=color, marker="o", linewidth=0.75, zorder=6)
+        q90_ax.scatter(index + replicate_offsets(3, 0.05), values, s=21, facecolor="white", edgecolor=color, marker="o", linewidth=0.75, zorder=6)
         draw_mean_sd(q90_ax, index, values, color, marker="o")
     q90_ax.plot(range(len(ALL_DNA_SYSTEMS)), q90_means, color="#333333", lw=1.05, zorder=1)
     q90_ax.set_xticks(range(len(ALL_DNA_LABELS)), ALL_DNA_LABELS)
-    q90_ax.tick_params(axis="x", labelsize=7.0)
-    q90_ax.set(ylabel=r"$d_{90}$ from DNA (nm)", ylim=(10, 39.5))
-    draw_panel_label(q90_ax, "B", x=-0.17)
+    q90_ax.tick_params(axis="x", labelsize=7.2)
+    q90_ax.set(ylabel=r"$d_{90}$ from DNA (nm)", ylim=(10, 46.5), xlim=(-0.45, len(ALL_DNA_LABELS) - 0.55))
+    draw_panel_label(q90_ax, "B", x=-0.19)
 
     species_q90_ax = fig.add_subplot(top[0, 2])
     mixed_systems = ["M10O90D1", "M20O80D1"]
@@ -1478,7 +1795,7 @@ def plot_figure3(tables: dict[str, pd.DataFrame], out: Path) -> pd.DataFrame:
             species_q90_ax.scatter(index + offset + replicate_offsets(3, 0.02), values, s=20, facecolor="white", edgecolor=color, marker=marker, linewidth=0.75, zorder=6)
             draw_mean_sd(species_q90_ax, index + offset, values, color, marker=marker)
     species_q90_ax.set_xticks(range(len(mixed_labels)), mixed_labels)
-    species_q90_ax.set(ylabel=r"$d_{90}$ from DNA (nm)", ylim=(17, 41))
+    species_q90_ax.set(ylabel=r"$d_{90}$ from DNA (nm)", ylim=(17, 42.5), xlim=(-0.45, 1.45))
     styled_legend(
         species_q90_ax,
         handles=[
@@ -1488,16 +1805,18 @@ def plot_figure3(tables: dict[str, pd.DataFrame], out: Path) -> pd.DataFrame:
         loc="upper left",
         bbox_to_anchor=(0.02, 0.995),
         handlelength=1.0,
-        handletextpad=0.35,
+        handletextpad=0.30,
+        labelspacing=0.18,
     )
-    draw_panel_label(species_q90_ax, "C", x=-0.17)
+    draw_panel_label(species_q90_ax, "C", x=-0.22)
 
     structure = outer[1, 0].subgridspec(1, 4, wspace=0.045)
     extension_frame = tables["mechanism_framewise"]
     manifest = tables["trajectory_manifest"]
+    sel_142 = json.loads(SELECTED_142MM_JSON.read_text(encoding="utf-8"))
     selected_rows = []
     snapshot_axes = []
-    snapshot_systems = ["M0O100D1", "M10O90D1", "M20O80D1", "M50O0D1"]
+    snapshot_systems = ["M0O100D1", "M10O90D1", "M20O80D1", "M50O0D1_142mM"]
     snapshot_labels = [
         "OCT4-only +DNA",
         "10% MED1 +DNA",
@@ -1507,17 +1826,36 @@ def plot_figure3(tables: dict[str, pd.DataFrame], out: Path) -> pd.DataFrame:
     common_half_span = max(
         float(
             manifest.loc[
-                manifest["system"].isin(snapshot_systems), "box_nm"
+                manifest["system"].isin(snapshot_systems[:3]), "box_nm"
             ].max()
         )
         / 2,
-        41.5,
+        97.482739 / 2.0,
     )
     for index, (system, label) in enumerate(zip(snapshot_systems, snapshot_labels)):
-        row = select_radial_snapshot(extension_frame, system)
-        selected_rows.append(row.to_dict())
-        task = base.get_task(manifest, system, str(row["replicate"]))
-        snapshot = base.build_spatial_snapshot(task, int(row["frame"]), mode="DNA_linked_component")
+        if system == "M50O0D1_142mM":
+            srow = sel_142["M50O0D1_142mM"]
+            selected_rows.append(dict(srow))
+            rep_name = str(srow["replicate"])
+            frame_idx = int(srow["frame"])
+            d90_val = float(srow["DNA_linked_bead_all_q90_nm"])
+            task = base.Task(
+                system="M50O0D1_142mM",
+                replicate=rep_name,
+                n_med1=50,
+                n_oct4=0,
+                n_dna=1,
+                med1_fragments=1,
+                box_nm=97.482739,
+                path=REV_TASKS_DIR / rep_name / "M50O0D1_142mM",
+            )
+            snapshot = base.build_spatial_snapshot(task, frame_idx, mode="DNA_linked_component")
+        else:
+            row = select_radial_snapshot(extension_frame, system)
+            selected_rows.append(row.to_dict())
+            d90_val = float(row["DNA_linked_bead_all_q90_nm"])
+            task = base.get_task(manifest, system, str(row["replicate"]))
+            snapshot = base.build_spatial_snapshot(task, int(row["frame"]), mode="DNA_linked_component")
         ax = fig.add_subplot(structure[0, index])
         snapshot_axes.append(ax)
         base.draw_spatial_snapshot(
@@ -1529,7 +1867,7 @@ def plot_figure3(tables: dict[str, pd.DataFrame], out: Path) -> pd.DataFrame:
         draw_projected_d90_contour(
             ax,
             snapshot,
-            float(row["DNA_linked_bead_all_q90_nm"]),
+            d90_val,
             show_key=index == 0,
             key_label="Projected contour",
         )
@@ -1541,224 +1879,405 @@ def plot_figure3(tables: dict[str, pd.DataFrame], out: Path) -> pd.DataFrame:
             transform=ax.transAxes,
             ha="left",
             va="top",
-            fontsize=8.2,
+            fontsize=8.0,
             bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.86, "pad": 1.0},
             zorder=6,
         )
         if index == 0:
             draw_panel_label(ax, "D", y=1.01, align_x_fig=0.015)
     apply_reference_typography(fig)
-    pack_figure_columns(fig, [[density_ax], [q90_ax], [species_q90_ax]], [1.50, 1.0, 1.0])
-    pack_figure_rows(fig, [[density_ax, q90_ax, species_q90_ax], snapshot_axes], gap_pt=14, resize=True)
+    q90_ax.tick_params(axis="x", labelsize=7.2)
+    for leg, sz in [
+        (g_ax.get_legend(), 6.2),
+        (f_ax.get_legend(), 6.2),
+        (species_q90_ax.get_legend(), 7.0),
+    ]:
+        if leg is not None:
+            for t in leg.get_texts():
+                t.set_fontsize(sz)
+    pack_figure_columns(fig, [[g_ax, f_ax], [q90_ax], [species_q90_ax]], [1.46, 1.06, 0.98])
+    pack_figure_rows(fig, [[g_ax, f_ax, q90_ax, species_q90_ax], snapshot_axes], gap_pt=14, resize=True)
     base.save_figure(fig, out / "fig3_DNA_centered_spatial_reach")
     return pd.DataFrame(selected_rows)
 
 
 def draw_split2_med1_inset(ax: plt.Axes) -> None:
-    """Reuse the TOC Split-2 MED1 schematic with readable residue ranges."""
-    # Import at drawing time: the TOC also uses the main-figure snapshot helpers.
-    from plot_academic_toc import sequence_bar
+    """Draw the MED1 domain bar with all three single-bond cleavage sites (518, 807, 1171)."""
+    from matplotlib.patches import Rectangle
 
-    sequence_bar(ax, "MED1", split=True, label_size=7.4)
-    ax.text(base.MED1_LENGTH / 2, 1.02, "Split-2 MED1", ha="center", va="bottom",
-            fontsize=7.4, fontweight="bold", color="#333333")
-
-
-def plot_split_radial_profiles(ax: plt.Axes, histogram: pd.DataFrame) -> None:
-    """Reuse the Fig. 3A absolute bead-count profile for Full and Split-2."""
-    systems = ["M10O90D1", "M10O90D1-S2"]
-    distribution = histogram[
-        (histogram["distance_scope"] == "bead")
-        & (histogram["protein_type"] == "all")
-        & histogram["system"].isin(systems)
-        & (histogram["bin_end_nm"] <= 40)
-    ].copy()
-    distribution["one_nm_bin_start"] = np.floor(
-        distribution["bin_start_nm"]
-    ).astype(int)
-    distribution = (
-        distribution.groupby(
-            ["system", "replicate", "one_nm_bin_start"],
-            as_index=False,
-            observed=True,
-        )["frame_mean_count"]
-        .sum()
-        .groupby(["system", "one_nm_bin_start"], as_index=False, observed=True)[
-            "frame_mean_count"
-        ]
-        .mean()
+    length = base.MED1_LENGTH
+    ax.set(xlim=(-30, length + 30), ylim=(0.0, 1.20))
+    ax.axis("off")
+    ax.add_patch(
+        Rectangle((0, 0.35), length, 0.28, facecolor="#E6E6E6", edgecolor="#666666", lw=0.55)
     )
-    for system, label, linestyle in [
-        ("M10O90D1", "Full", "-"),
-        ("M10O90D1-S2", "Split-2", "--"),
-    ]:
-        sub = distribution[distribution["system"] == system].sort_values(
-            "one_nm_bin_start"
+    for (start, stop), color in zip(legacy.MED1_NATIVE_REGIONS, MED1_REGION_COLORS):
+        ax.add_patch(
+            Rectangle((start - 1, 0.35), stop - start + 1, 0.28, facecolor=color, edgecolor="none")
         )
-        ax.plot(
-            sub["one_nm_bin_start"] + 0.5,
-            sub["frame_mean_count"],
-            color="black",
-            linestyle=linestyle,
-            lw=1.6,
-            label=label,
-        )
-    ax.set(
-        xlabel="Nearest-DNA distance (nm)",
-        ylabel="DNA-linked amino acids",
-        xlim=(0, 40),
-        ylim=(0, 2300),
+    ax.text(
+        length / 2,
+        0.99,
+        "MED1 cleavage sites",
+        ha="center",
+        va="bottom",
+        fontsize=6.4,
+        fontweight="bold",
+        color="#333333",
     )
+    for cut_pos, cut_color in zip([518, 807, 1171], SPLIT4_COLORS[1:]):
+        ax.add_patch(
+            Rectangle((cut_pos - 16, 0.31), 32, 0.36, facecolor="white", edgecolor="none", zorder=4)
+        )
+        ax.annotate(
+            "",
+            (cut_pos, 0.67),
+            (cut_pos, 0.93),
+            arrowprops={
+                "arrowstyle": "-|>",
+                "lw": 0.85,
+                "mutation_scale": 5.2,
+                "shrinkA": 0,
+                "shrinkB": 0,
+                "color": cut_color,
+            },
+            zorder=5,
+        )
+        ax.text(
+            cut_pos,
+            0.24,
+            str(cut_pos),
+            ha="center",
+            va="top",
+            fontsize=6.0,
+            color=cut_color,
+            fontweight="bold",
+        )
+
+
+def plot_split_radial_profiles(
+    g_ax: plt.Axes,
+    f_ax: plt.Axes,
+    r1_1_profiles: pd.DataFrame,
+    extra_profiles: pd.DataFrame,
+    r1_4_flink: pd.DataFrame,
+) -> None:
+    """Compare volume-normalized all-residue g_all(r) and DNA-linked f_linked(r) across Full & 3 Split-2 cuts."""
+    for system, label, color, ls in zip(
+        SPLIT4_SYSTEMS, SPLIT4_SHORT_LABELS, SPLIT4_COLORS, SPLIT4_LINESTYLES
+    ):
+        src_g = extra_profiles if system in ("M10O90D1-S2_c518", "M10O90D1-S2_c1171") else r1_1_profiles
+        sub_g = src_g[
+            (src_g["system"] == system)
+            & (src_g["r_center_nm"] >= 1.5)
+            & (src_g["r_center_nm"] <= 39.5)
+        ].sort_values("r_center_nm")
+        r_g = sub_g["r_center_nm"].to_numpy(float)
+        g_mean = sub_g["ALL_all_enrichment_mean"].to_numpy(float)
+        g_sd = sub_g["ALL_all_enrichment_sd"].to_numpy(float)
+        g_ax.plot(r_g, g_mean, color=color, linestyle=ls, lw=1.35, label=label, zorder=3)
+        if system == "M10O90D1":
+            g_ax.fill_between(
+                r_g,
+                np.maximum(g_mean - g_sd, 1e-2),
+                g_mean + g_sd,
+                color=color,
+                alpha=0.14,
+                lw=0,
+                zorder=1,
+            )
+
+        sub_f = r1_4_flink[
+            (r1_4_flink["system"] == system)
+            & (r1_4_flink["species"] == "ALL")
+            & (r1_4_flink["r_nm"] <= 39.5)
+        ].sort_values("r_nm")
+        r_f = sub_f["r_nm"].to_numpy(float)
+        f_mean = sub_f["f_linked_mean"].to_numpy(float)
+        f_sd = sub_f["f_linked_sd"].to_numpy(float)
+        f_ax.plot(r_f, f_mean, color=color, linestyle=ls, lw=1.35, label=label, zorder=3)
+        f_ax.fill_between(
+            r_f,
+            np.clip(f_mean - f_sd, 0, 1),
+            np.clip(f_mean + f_sd, 0, 1),
+            color=color,
+            alpha=0.12,
+            lw=0,
+            zorder=1,
+        )
+
+    g_ax.axhline(1.0, color="#888888", lw=0.75, ls=":", zorder=0)
+    g_ax.set_yscale("log")
+    g_ax.set(ylabel=r"$g_{\mathrm{all}}(r)$", xlim=(0, 40), ylim=(0.5, 55.0), yticks=[1, 10])
+    g_ax.set_yticklabels(["1", "10"])
+    g_ax.tick_params(axis="x", bottom=False, labelbottom=False)
+    g_ax.spines["top"].set_visible(False)
+    g_ax.spines["right"].set_visible(False)
     styled_legend(
-        ax,
+        g_ax,
         loc="upper right",
-        prop=FontProperties(family=FONT, size=7.0, weight="normal"),
-        handlelength=1.7,
-        handletextpad=0.35,
+        bbox_to_anchor=(1.0, 1.05),
+        ncols=2,
+        columnspacing=0.55,
+        handlelength=1.15,
+        handletextpad=0.28,
+        labelspacing=0.14,
+        borderaxespad=0.05,
+        prop=FontProperties(family=FONT, size=6.2, weight="normal"),
     )
-    draw_panel_label(ax, "B", x=-0.17)
+    draw_panel_label(g_ax, "B", x=-0.19)
+
+    f_ax.set(
+        xlabel="Nearest-DNA distance (nm)",
+        ylabel=r"$f_{\mathrm{linked}}(r)$",
+        xlim=(0, 40),
+        ylim=(-0.03, 1.07),
+        yticks=[0.0, 0.5, 1.0],
+    )
+    f_ax.spines["top"].set_visible(False)
+    f_ax.spines["right"].set_visible(False)
 
 
 def plot_split_neighbor_counts(
     ax: plt.Axes,
-    repeat: pd.DataFrame,
-    design: pd.DataFrame,
+    layers_repeat: pd.DataFrame,
 ) -> None:
-    """Compare absolute direct, second, and third-plus neighbor counts."""
-    systems = ["M10O90D1", "M10O90D1-S2"]
-    chain_counts = design.set_index("system")["n_physical_protein_chains"]
-    metrics = [
-        "DNA_direct_physical_fraction",
-        "DNA_second_physical_fraction",
-        "DNA_third_plus_physical_fraction",
-    ]
-    color = base.COLORS["DNA"]
+    """Compare absolute direct, second, and third-plus neighbor counts across Full and all 3 Split-2 cuts."""
+    metrics = ["direct_all_n", "second_all_n", "third_plus_all_n"]
+    offsets = [-0.285, -0.095, 0.095, 0.285]
+    bar_w = 0.175
     for index, metric in enumerate(metrics):
-        values_by_system = []
-        for system in systems:
+        for s_idx, (system, color, offset) in enumerate(zip(SPLIT4_SYSTEMS, SPLIT4_COLORS, offsets)):
             values = (
-                repeat[repeat["system"] == system]
+                layers_repeat[layers_repeat["system"] == system]
                 .set_index("replicate")
                 .reindex(base.REPEATS)[metric]
                 .to_numpy(float)
-                * float(chain_counts.loc[system])
             )
-            values_by_system.append(values)
-        draw_bar_summary(
-            ax,
-            index - 0.18,
-            values_by_system[0],
-            color,
-            width=0.30,
-            marker="o",
-        )
-        draw_bar_summary(
-            ax,
-            index + 0.18,
-            values_by_system[1],
-            color,
-            width=0.30,
-            facecolor="white",
-            hatch="///",
-            marker="D",
-        )
+            mean = float(values.mean())
+            sd = float(values.std(ddof=1))
+            x_pos = index + offset
+            ax.bar(
+                x_pos,
+                mean,
+                width=bar_w,
+                color=to_rgba(color, 0.88),
+                edgecolor="black",
+                linewidth=0.75,
+                zorder=2,
+            )
+            ax.errorbar(
+                x_pos,
+                mean,
+                yerr=sd,
+                fmt="none",
+                ecolor="black",
+                elinewidth=0.75,
+                capsize=1.8,
+                capthick=0.75,
+                zorder=4,
+            )
+            ax.scatter(
+                x_pos + replicate_offsets(len(values), 0.032),
+                values,
+                s=11,
+                facecolor="white",
+                edgecolor="black",
+                linewidth=0.60,
+                zorder=6,
+            )
     ax.set_xticks(range(3), ["direct", "2nd", "3rd+"])
     ax.set(
         ylabel="Protein chains per frame",
-        ylim=(0, 40),
-        xlim=(-0.55, 2.55),
+        ylim=(0, 43.0),
+        xlim=(-0.52, 2.52),
     )
     ax.tick_params(axis="x", labelsize=7.2)
     styled_legend(
         ax,
         handles=[
-            Patch(facecolor=to_rgba(color, 0.90), edgecolor="black", linewidth=1.05, label="Full"),
-            Patch(facecolor="white", edgecolor="black", linewidth=1.05, hatch="///", label="Split-2"),
+            Patch(
+                facecolor=to_rgba(color, 0.88),
+                edgecolor="black",
+                linewidth=0.75,
+                label=label,
+            )
+            for color, label in zip(SPLIT4_COLORS, SPLIT4_SHORT_LABELS)
         ],
         loc="upper left",
-        bbox_to_anchor=(0.55, 0.59),
-        ncols=1,
-        prop=FontProperties(family=FONT, size=7.0, weight="normal"),
-        handlelength=1.2,
-        handletextpad=0.35,
+        bbox_to_anchor=(0.33, 0.58),
+        ncols=2,
+        columnspacing=0.55,
+        handlelength=0.95,
+        handletextpad=0.28,
+        labelspacing=0.16,
+        borderaxespad=0.0,
+        prop=FontProperties(family=FONT, size=6.2, weight="normal"),
     )
-    inset = ax.inset_axes([0.36, 0.69, 0.61, 0.22], zorder=8)
+    inset = ax.inset_axes([0.33, 0.65, 0.66, 0.30], zorder=8)
     draw_split2_med1_inset(inset)
     draw_panel_label(ax, "A", x=-0.17)
 
 
-def plot_split_d90(ax: plt.Axes, repeat: pd.DataFrame) -> None:
-    """Reuse the Fig. 3B framewise d90 summary for the cleavage contrast."""
-    systems = ["M10O90D1", "M10O90D1-S2"]
-    for index, system in enumerate(systems):
-        values = (
-            repeat[repeat["system"] == system]
+def plot_split_d90(ax: plt.Axes, layers_repeat: pd.DataFrame) -> None:
+    """Compare all-protein vs DNA-linked d90 across Full and all 3 Split-2 cuts."""
+    all_means = []
+    linked_means = []
+    for index, (system, color) in enumerate(zip(SPLIT4_SYSTEMS, SPLIT4_COLORS)):
+        sub = (
+            layers_repeat[layers_repeat["system"] == system]
             .set_index("replicate")
-            .reindex(base.REPEATS)["DNA_linked_bead_all_q90_nm"]
-            .to_numpy(float)
+            .reindex(base.REPEATS)
         )
+        all_vals = sub["ALL_all_d90"].to_numpy(float)
+        linked_vals = sub["ALL_linked_d90"].to_numpy(float)
+        all_means.append(float(all_vals.mean()))
+        linked_means.append(float(linked_vals.mean()))
+
         ax.scatter(
-            index + replicate_offsets(len(values), 0.035),
-            values,
-            s=21,
+            index + replicate_offsets(len(all_vals), 0.06),
+            all_vals,
+            s=18,
             facecolor="white",
-            edgecolor="black",
+            edgecolor=REF_311_COLOR,
+            marker="s",
+            linewidth=0.75,
+            zorder=6,
+        )
+        draw_mean_sd(ax, index, all_vals, REF_311_COLOR, marker="s", zorder=4)
+
+        ax.scatter(
+            index + replicate_offsets(len(linked_vals), 0.06),
+            linked_vals,
+            s=18,
+            facecolor="white",
+            edgecolor=color,
             marker="o",
             linewidth=0.75,
             zorder=6,
         )
-        draw_mean_sd(ax, index, values, "black", marker="o")
-    ax.set_xticks(range(2), ["Full", "Split-2"])
-    ax.set(ylabel=r"$d_{90}$ from DNA (nm)", ylim=(18, 32))
+        draw_mean_sd(ax, index, linked_vals, color, marker="o", zorder=4)
+
+    xs = np.arange(len(SPLIT4_SYSTEMS))
+    ax.plot(xs, all_means, color=REF_311_COLOR, lw=1.05, ls=":", zorder=1)
+    ax.plot(xs, linked_means, color="#222222", lw=1.10, ls="-", zorder=1)
+
+    ax.set_xticks(xs, SPLIT4_TICK_LABELS)
+    ax.set(ylabel=r"$d_{90}$ from DNA (nm)", ylim=(13.5, 45.5), xlim=(-0.48, 3.48))
     ax.tick_params(axis="x", labelsize=7.2)
-    draw_panel_label(ax, "C", x=-0.20)
+    styled_legend(
+        ax,
+        handles=[
+            Line2D(
+                [0], [0],
+                color=REF_311_COLOR,
+                ls=":",
+                marker="s",
+                markerfacecolor="white",
+                markeredgecolor=REF_311_COLOR,
+                markeredgewidth=0.95,
+                markersize=4.3,
+                label="All protein",
+            ),
+            Line2D(
+                [0], [0],
+                color="#222222",
+                ls="-",
+                marker="o",
+                markerfacecolor="white",
+                markeredgecolor="#222222",
+                markeredgewidth=0.95,
+                markersize=4.3,
+                label="DNA-linked",
+            ),
+        ],
+        loc="lower left",
+        bbox_to_anchor=(0.01, 0.01),
+        handlelength=1.15,
+        handletextpad=0.30,
+        labelspacing=0.16,
+        prop=FontProperties(family=FONT, size=6.6, weight="normal"),
+    )
+    draw_panel_label(ax, "C", x=-0.22)
 
 
 def plot_figure4(tables: dict[str, pd.DataFrame], out: Path) -> pd.DataFrame:
-    fig = plt.figure(figsize=(7.20, 6.40), constrained_layout=False)
+    fig = plt.figure(figsize=(7.20, 5.05), constrained_layout=False)
     outer = fig.add_gridspec(
         2,
         1,
-        height_ratios=[0.90, 1.50],
+        height_ratios=[0.84, 1.24],
         left=0.055,
-        right=0.985,
+        right=0.995,
         bottom=0.055,
         top=0.975,
-        hspace=0.18,
+        hspace=0.08,
     )
     data_grid = outer[0, 0].subgridspec(
         1,
         3,
-        width_ratios=[1.20, 1.0, 0.88],
-        wspace=0.42,
+        width_ratios=[1.30, 1.24, 1.12],
+        wspace=0.40,
     )
-    repeat = tables["mechanism_repeat"]
-    data_axes = [fig.add_subplot(data_grid[0, col]) for col in range(3)]
-    plot_split_neighbor_counts(
-        data_axes[0],
-        repeat,
-        tables["system_design"],
-    )
+    layers_repeat = tables["r1_4_layers_repeat"]
+    ax_a = fig.add_subplot(data_grid[0, 0])
+    radial_rows = data_grid[0, 1].subgridspec(2, 1, hspace=0.14, height_ratios=[0.96, 1.04])
+    ax_b_top = fig.add_subplot(radial_rows[0, 0])
+    ax_b_bot = fig.add_subplot(radial_rows[1, 0], sharex=ax_b_top)
+    ax_c = fig.add_subplot(data_grid[0, 2])
+    plot_split_neighbor_counts(ax_a, layers_repeat)
     plot_split_radial_profiles(
-        data_axes[1],
-        tables["mechanism_radial_histogram_repeat"],
+        ax_b_top,
+        ax_b_bot,
+        tables["r1_1_profiles"],
+        tables["split_extra_profiles"],
+        tables["r1_4_flink"],
     )
-    plot_split_d90(data_axes[2], repeat)
+    plot_split_d90(ax_c, layers_repeat)
 
-    structure = outer[1, 0].subgridspec(1, 2, wspace=0.025)
-    selected = select_matched_mechanism_snapshot(tables["mechanism_framewise"])
+    structure = outer[1, 0].subgridspec(1, 4, wspace=0.045)
+    matched = select_matched_mechanism_snapshot(tables["mechanism_framewise"])
+    full_row = matched[matched["system"] == "M10O90D1"].iloc[0]
+    s807_row = matched[matched["system"] == "M10O90D1-S2"].iloc[0]
+    sel_split = json.loads(SELECTED_SPLIT_JSON.read_text(encoding="utf-8"))
     manifest = tables["trajectory_manifest"]
     snapshot_axes = []
+    selected_rows = []
     common_half_span = max(
-        float(manifest.loc[manifest["system"].isin(SPLIT_D1[:2]), "box_nm"].max())
-        / 2,
+        float(manifest.loc[manifest["system"].isin(SPLIT_D1[:2]), "box_nm"].max()) / 2.0,
         41.5,
     )
-    for index, row in enumerate(selected.itertuples(index=False)):
-        task = base.get_task(manifest, row.system, row.replicate)
+    snap_specs = [
+        ("M10O90D1", "Full", "orig", full_row),
+        ("M10O90D1-S2_c518", "S2(518)", "rev", sel_split["M10O90D1-S2_c518"]),
+        ("M10O90D1-S2", "S2(807)", "orig", s807_row),
+        ("M10O90D1-S2_c1171", "S2(1171)", "rev", sel_split["M10O90D1-S2_c1171"]),
+    ]
+    for index, (system, label, src, row_obj) in enumerate(snap_specs):
+        if src == "orig":
+            selected_rows.append(row_obj.to_dict())
+            rep_name = str(row_obj["replicate"])
+            frame_idx = int(row_obj["frame"])
+            d90_val = float(row_obj["DNA_linked_bead_all_q90_nm"])
+            task = base.get_task(manifest, system, rep_name)
+        else:
+            selected_rows.append(dict(row_obj))
+            rep_name = str(row_obj["replicate"])
+            frame_idx = int(row_obj["frame"])
+            d90_val = float(row_obj["DNA_linked_bead_all_q90_nm"])
+            task = base.Task(
+                system=system,
+                replicate=rep_name,
+                n_med1=10,
+                n_oct4=90,
+                n_dna=1,
+                med1_fragments=2,
+                box_nm=82.668,
+                path=REV_TASKS_DIR / rep_name / system,
+            )
         snapshot = base.build_spatial_snapshot(
             task,
-            int(row.frame),
+            frame_idx,
             mode="DNA_linked_component",
         )
         ax = fig.add_subplot(structure[0, index])
@@ -1772,19 +2291,19 @@ def plot_figure4(tables: dict[str, pd.DataFrame], out: Path) -> pd.DataFrame:
         draw_projected_d90_contour(
             ax,
             snapshot,
-            float(row.DNA_linked_bead_all_q90_nm),
+            d90_val,
             show_key=index == 0,
             key_label="Projected contour",
         )
         ax.set_title("")
         ax.text(
-            0.035,
+            0.03,
             0.965,
-            row.condition,
+            label,
             transform=ax.transAxes,
             ha="left",
             va="top",
-            fontsize=8.2,
+            fontsize=8.0,
             bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.86, "pad": 1.0},
             zorder=6,
         )
@@ -1792,35 +2311,55 @@ def plot_figure4(tables: dict[str, pd.DataFrame], out: Path) -> pd.DataFrame:
             draw_panel_label(ax, "D", y=1.01, align_x_fig=0.015)
 
     apply_reference_typography(fig)
-    pack_figure_columns(fig, [[ax] for ax in data_axes], [1.20, 1.15, 0.85])
-    pack_figure_rows(fig, [data_axes, snapshot_axes], gap_pt=14, resize=True)
+    ax_a.tick_params(axis="x", labelsize=7.2)
+    ax_c.tick_params(axis="x", labelsize=7.0)
+    for leg, sz in [
+        (ax_a.get_legend(), 6.2),
+        (ax_b_top.get_legend(), 6.2),
+        (ax_c.get_legend(), 6.6),
+    ]:
+        if leg is not None:
+            for t in leg.get_texts():
+                t.set_fontsize(sz)
+    pack_figure_columns(fig, [[ax_a], [ax_b_top, ax_b_bot], [ax_c]], [1.30, 1.24, 1.12])
+    pack_figure_rows(fig, [[ax_a, ax_b_top, ax_b_bot, ax_c], snapshot_axes], gap_pt=14, resize=True)
     base.save_figure(fig, out / "fig4_MED1_chain_continuity")
-    return selected
+    return pd.DataFrame(selected_rows)
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--figures", nargs="+", type=int, default=[1, 2, 3, 4], choices=[1, 2, 3, 4])
+    args = parser.parse_args()
     warnings.filterwarnings("ignore", message="DCDReader currently makes independent timesteps")
     warnings.filterwarnings("ignore", message="Unknown element .*", category=UserWarning)
     tables = load_tables()
     out = MAIN_FIGURES
     out.mkdir(parents=True, exist_ok=True)
     base.configure_style()
-    plot_figure1(tables, out)
-    plot_figure2(tables, out)
-    fig3_selection = plot_figure3(tables, out)
-    fig4_selection = plot_figure4(tables, out)
     selections = []
-    for figure, table in [("Fig3", fig3_selection), ("Fig4", fig4_selection)]:
-        copy = table.copy()
-        copy.insert(0, "figure", figure)
+    if 1 in args.figures:
+        plot_figure1(tables, out)
+    if 2 in args.figures:
+        plot_figure2(tables, out)
+    if 3 in args.figures:
+        fig3_selection = plot_figure3(tables, out)
+        copy = fig3_selection.copy()
+        copy.insert(0, "figure", "Fig3")
         selections.append(copy)
-    selection_table = pd.concat(selections, ignore_index=True, sort=False)
-    if "frame" in selection_table:
-        selection_table["frame"] = pd.to_numeric(
-            selection_table["frame"], errors="coerce"
-        ).astype("Int64")
-    selection_table.to_csv(TABLES / "reframed_main_snapshot_selection.csv", index=False)
-    print(f"Wrote four reframed main figures to {out}")
+    if 4 in args.figures:
+        fig4_selection = plot_figure4(tables, out)
+        copy = fig4_selection.copy()
+        copy.insert(0, "figure", "Fig4")
+        selections.append(copy)
+    if selections:
+        selection_table = pd.concat(selections, ignore_index=True, sort=False)
+        if "frame" in selection_table:
+            selection_table["frame"] = pd.to_numeric(
+                selection_table["frame"], errors="coerce"
+            ).astype("Int64")
+        selection_table.to_csv(OUTPUT / "reframed_main_snapshot_selection.csv", index=False)
+    print(f"Wrote main figures {args.figures} to {out}")
 
 
 if __name__ == "__main__":

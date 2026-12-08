@@ -33,8 +33,8 @@ def plot_toc(tables, out):
     oct4 = mainfig.select_radial_snapshot(framewise, "M0O100D1")
     matched = mainfig.select_matched_mechanism_snapshot(framewise)
     selected = [oct4, matched.iloc[0], matched.iloc[1]]
-    titles = ["OCT4 + DNA", "Intact MED1", "Split-2 MED1"]
-    outcomes = ["DNA-proximal OCT4", "Extended protein layer", "Reduced peripheral reach"]
+    titles = ["OCT4 + DNA", "Intact MED1", "S2(807) MED1"]
+    outcomes = ["DNA-proximal OCT4", "Extended DNA-linked layer", "Disconnected periphery"]
     half_span = max(float(tables["trajectory_manifest"].loc[
         tables["trajectory_manifest"].system.isin([row["system"] for row in selected]), "box_nm"].max()) / 2, 41.5)
     for i, (row, title, outcome) in enumerate(zip(selected, titles, outcomes)):
@@ -55,13 +55,24 @@ def plot_toc(tables, out):
             arrow_ax = fig.add_axes([left + .299, .80, .025, .12])
             arrow_ax.axis("off")
             arrow_ax.annotate("", (1, .5), (0, .5), arrowprops={"arrowstyle": "-|>", "lw": .7, "color": "#555555"})
-    fig.legend(handles=[Line2D([0], [0], color=DNA_SNAPSHOT_COLOR if name == "DNA" else COLORS[name], lw=2.2, label=name)
-                        for name in ["OCT4", "MED1", "DNA"]],
-               loc="lower center", bbox_to_anchor=(.5, .015), ncol=3, fontsize=6.0,
-               handlelength=1.0, columnspacing=1.4, borderaxespad=0)
+    legend_handles = [
+        Line2D([0], [0], color=DNA_SNAPSHOT_COLOR if name == "DNA" else COLORS[name], lw=2.2, label=name)
+        for name in ["OCT4", "MED1", "DNA"]
+    ] + [
+        Line2D([0], [0], color="#222222", lw=0.95, ls="--", label="DNA-linked network"),
+    ]
+    fig.legend(handles=legend_handles,
+               loc="lower center", bbox_to_anchor=(.5, .015), ncol=4, fontsize=5.6,
+               handlelength=1.1, columnspacing=1.0, handletextpad=0.4, borderaxespad=0)
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     # Preserve the ACS TOC dimensions and vector text in the PDF export.
     for suffix in ["pdf"]:
         fig.savefig(out / ("TOC." + suffix), dpi=600, facecolor="white")
     plt.close(fig)
+
+
+if __name__ == "__main__":
+    mainfig.base.configure_style()
+    tables = mainfig.load_tables()
+    plot_toc(tables, Path("/home/tjh/TJH/JCIM_revising/manuscript_jcim/figures"))

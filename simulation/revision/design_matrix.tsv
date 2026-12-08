@@ -1,0 +1,14 @@
+series	comparison	condition	system	tier	addresses
+pure_med1_matched_conc	141.70mM_pure_MED1_DNA	D0	M50O0_142mM	P0	R1.2,R2.1,R2.3
+pure_med1_matched_conc	141.70mM_pure_MED1_DNA	+D1	M50O0D1_142mM	P0	R1.2,R2.1,R2.3
+phase_separation	pure_MED1_slab	slab_60x60x300	M50O0_slab	P0	R2.3,R2.4
+salt_sensitivity	150mM_triad	OCT4_only_D1	M0O100D1_150mM	P1	R1.5
+salt_sensitivity	150mM_triad	10pct_Full_D1	M10O90D1_150mM	P0	R1.5
+salt_sensitivity	150mM_triad	10pct_Split2_D1	M10O90D1-S2_150mM	P0	R1.5
+system_size	2x_volume_10pct_D1	2x_Full_D1	2x_M10O90D1	P1	R1.2
+cleavage_position	10pct_D1_alt_cut	Split2_c1171	M10O90D1-S2_c1171	P1	R1.4
+homopolymer_ev_null	excluded_volume_homopolymer_eps0	M0O100	M0O100_ev	P0	R2.1,R2.2
+homopolymer_ev_null	excluded_volume_homopolymer_eps0	M10O90	M10O90_ev	P0	R2.1,R2.2
+homopolymer_ev_null	excluded_volume_homopolymer_eps0	M25O75	M25O75_ev	P0	R2.1,R2.2
+homopolymer_ev_null	excluded_volume_homopolymer_eps0	M50O50	M50O50_ev	P0	R2.1,R2.2
+cleavage_position	10pct_D1_alt_cut	Split2_c518_structured_vs_IDR	M10O90D1-S2_c518	P1	R1.4

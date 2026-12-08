@@ -1,0 +1,77 @@
+{
+  "exclusion_audit": {
+    "assembled_exclusions": 183344,
+    "box_nm": [
+      97.482739,
+      97.482739,
+      97.482739
+    ],
+    "custom_nonbonded_force_exclusions": [
+      183344,
+      183344
+    ],
+    "med1_exclusions_per_chain": {
+      "after_filter_refresh": 3651,
+      "after_split": 3651,
+      "before_filter_refresh": 6387,
+      "cuts_after_residue": [],
+      "exclusions_removed_by_split": 0,
+      "fragments": 1,
+      "interactions_removed_by_split": {
+        "native_pairs": 0,
+        "protein_angles": 0,
+        "protein_bonds": 0,
+        "protein_dihedrals": 0
+      },
+      "stale_removed": 2736
+    },
+    "med1_physical_chains": 50,
+    "med1_sequence_equivalents": 50,
+    "particles": 79450,
+    "salt_mM": 82.0
+  },
+  "mdtraj_version": "1.11.1",
+  "numpy_version": "2.4.6",
+  "openabc_version": "1.0.7",
+  "openmm_version": "8.5.1.dev-f7fa0c2",
+  "pandas_version": "2.3.3",
+  "platform": "CUDA",
+  "precision": "mixed",
+  "run_parameters": {
+    "friction_per_ps": 0.01,
+    "max_temperature_k": 1000.0,
+    "output_interval": 100000,
+    "portable_state_interval": 1000000,
+    "safety_interval": 100000,
+    "salt_mM": 82.0,
+    "target_simulation_time_ns": 5000.0,
+    "temperature_k": 300.0,
+    "timestep_fs": 10.0,
+    "total_steps": 500000000
+  },
+  "start_pdb_sha256": "dfa0edf56d51895c4d6b0c8c3a85bfcc60fdec567504dbdf5e7180dd49a505d7",
+  "system_xml_sha256": "11cebb828644bebfcf676d06b9ba9b1808809eb2c67c5108e2f6abd3292bc01b",
+  "task": {
+    "box_a_nm": 97.482739,
+    "box_b_nm": 97.482739,
+    "box_c_nm": 97.482739,
+    "coord_seed": 2026170301,
+    "coordinate_source": "added_DNA_to:work-1/M50O0_142mM",
+    "med1_cut_residues": [],
+    "med1_fragments": 1,
+    "n_dna": 1,
+    "n_med1": 50,
+    "n_oct4": 0,
+    "output_interval": 100000,
+    "parent_task": "work-1/M50O0_142mM",
+    "priority": 17,
+    "replicate": "work-1",
+    "salt_mM": 82.0,
+    "seed": 2026121201,
+    "series_tags": "pure_med1_matched,dna_addition",
+    "system": "M50O0D1_142mM",
+    "task_id": "work-1/M50O0D1_142mM",
+    "tier": "P0",
+    "total_steps": 500000000
+  }
+}

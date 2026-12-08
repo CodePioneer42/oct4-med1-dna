@@ -1,0 +1,20 @@
+{
+  "M10O90D1-S2_c518": {
+    "system": "M10O90D1-S2_c518",
+    "replicate": "work",
+    "frame": 2981,
+    "time_us": 2.981,
+    "DNA_linked_bead_all_q90_nm": 24.52896608523979,
+    "DNA_linked_physical_fraction": 0.4636363636363636,
+    "selection_score": 0.031110032503093656
+  },
+  "M10O90D1-S2_c1171": {
+    "system": "M10O90D1-S2_c1171",
+    "replicate": "work-2",
+    "frame": 3661,
+    "time_us": 3.661,
+    "DNA_linked_bead_all_q90_nm": 16.990344693320946,
+    "DNA_linked_physical_fraction": 0.41818181818181815,
+    "selection_score": 0.03583193892413157
+  }
+}

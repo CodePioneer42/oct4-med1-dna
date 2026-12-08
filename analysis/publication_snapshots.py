@@ -17,7 +17,14 @@ import numpy as np
 from publication_style import COLORS, DNA_SNAPSHOT_COLOR
 
 HERE = Path(__file__).resolve().parent
-RENDER_DIR = Path(os.environ.get("OCT4_MED1_OUTPUT", HERE / "outputs")) / "cache" / "publication_renders"
+PAPER_DIR = Path(__file__).resolve().parent
+PAPER_RENDER_DIR = PAPER_DIR / "outputs" / "cache" / "publication_renders"
+RENDER_DIR = HERE / "outputs" / "cache" / "publication_renders"
+PYMOL_SCRIPT = (
+    HERE / "render_snapshot_pymol.py"
+    if (HERE / "render_snapshot_pymol.py").exists()
+    else PAPER_DIR / "render_snapshot_pymol.py"
+)
 RENDER_VERSION = "bead-and-bond-v1"
 DNA_LAYER_VERSION = "dna-foreground-v1"
 
@@ -29,6 +36,9 @@ def _render_scene(scene, arrays):
         digest.update(xyz.tobytes())
     key = "{}_{}_f{}_{}_{}".format(scene["system"], scene["replicate"],
                                      scene["frame"], scene["mode"], digest.hexdigest()[:14])
+    paper_cached = PAPER_RENDER_DIR / (key + ".png")
+    if paper_cached.exists():
+        return paper_cached
     RENDER_DIR.mkdir(parents=True, exist_ok=True)
     path = RENDER_DIR / (key + ".png")
     if not path.exists():
@@ -40,18 +50,30 @@ def _render_scene(scene, arrays):
             b"".join(xyz.astype("<f4").tobytes() for xyz in arrays.values()))
         pymol = shutil.which("pymol")
         if not pymol:
+            import sys
+            for cand in (
+                Path(sys.executable).resolve().parent / "pymol",
+                Path("/home/tjh/miniconda3/envs/openabc/bin/pymol"),
+                Path("/home/tjh/miniconda3/bin/pymol"),
+                Path("/usr/bin/pymol"),
+            ):
+                if cand.exists():
+                    pymol = str(cand)
+                    break
+        if not pymol:
             raise RuntimeError("PyMOL is required for publication snapshot rendering")
         env = dict(os.environ, PUBLICATION_PYMOL_SCENE=str(scene_path))
         print("Ray rendering", scene["system"], scene["replicate"], scene["frame"],
               scene["version"], flush=True)
-        result = subprocess.run([pymol, "-cq", str(HERE / "render_snapshot_pymol.py")],
+        result = subprocess.run([pymol, "-cq", str(PYMOL_SCRIPT)],
                                 env=env, capture_output=True, text=True, timeout=600)
         if result.returncode or not path.exists():
             raise RuntimeError("PyMOL rendering failed:\n" + result.stdout[-3000:] + result.stderr[-3000:])
     return path
 
 
-def draw_snapshot(ax, snapshot, half_span, *, scale_bar_inset_nm=2., show_scale_bar=True):
+def draw_snapshot(ax, snapshot, half_span, *, scale_bar_inset_nm=2., show_scale_bar=True,
+                  scale_bar_fontsize=7.5, scale_bar_lw=1.5):
     half_x, half_y = half_span if isinstance(half_span, tuple) else (half_span, half_span)
     mode = snapshot["mode"]
     foreground_nodes = set(snapshot[
@@ -111,6 +133,6 @@ def draw_snapshot(ax, snapshot, half_span, *, scale_bar_inset_nm=2., show_scale_
         spine.set_linewidth(0.65)
     if show_scale_bar:
         x0, y0 = -half_x + scale_bar_inset_nm, -half_y + scale_bar_inset_nm
-        ax.plot([x0, x0 + 10], [y0, y0], color="black", lw=1.5, zorder=7)
-        ax.text(x0 + 5, y0 + 1, "10 nm", ha="center", va="bottom", fontsize=7.5,
-                bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.5}, zorder=7)
+        ax.plot([x0, x0 + 10], [y0, y0], color="black", lw=scale_bar_lw, zorder=7)
+        ax.text(x0 + 5, y0 + 1, "10 nm", ha="center", va="bottom", fontsize=scale_bar_fontsize,
+                bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.4}, zorder=7)

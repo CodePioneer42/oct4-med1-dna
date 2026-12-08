@@ -9,9 +9,11 @@ __pycache__/
 /analysis/outputs/reports/
 # New runs keep their outputs separate from the recorded input files.
 /simulation/tasks/**/results/
+/simulation/revision/tasks/**/results/
 /simulation/dna_only/**/results/
 *.dcd
 !/simulation/tasks/*/*/output.dcd
+!/simulation/revision/tasks/*/*/output.dcd
 !/simulation/dna_only/*/D1/output.dcd
 *.xtc
 *.trr
