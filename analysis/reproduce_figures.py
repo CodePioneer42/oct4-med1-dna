@@ -4,8 +4,10 @@
 Example: python analysis/reproduce_figures.py --set all --package-root /path/to/data
 --analysis-output /path/to/results --output /path/to/figures
 
-The default 'tables' set renders S2, S3, S5, S6, S7 without trajectories.
-The 'main' set renders Figures 1-4 and TOC; 'supporting' renders S1-S8.
+The default 'tables' set renders S2, S3, S6, S8, S9 without trajectories.
+The 'main' set renders Figures 1-4 and TOC; 'supporting' renders S1-S3, S5, S6, S8, S9, and S14
+(see analysis/plot_streamlined_si_figures.py for S4 and S10-S13, and
+revision_analysis/R2_3_slab_and_conc/plot_slab_analysis.py for S7).
 All inputs are available directly in the checkout. Molecular snapshots use
 the included selected coordinate frames and require a PyMOL executable.
 """
@@ -112,15 +114,15 @@ def main() -> None:
             (1, supporting.plot_med1_plddt, "figS1_MED1_pLDDT"),
             (2, supporting.plot_cutoff_sensitivity, "figS2_cutoff_sensitivity"),
             (3, supporting.plot_med1_partner_composition, "figS3_MED1_partner_composition"),
-            (4, supporting.plot_composition_diagnostics, "figS4_composition_snapshots"),
-            (5, supporting.plot_contact_type_and_residue_profiles, "figS5_contact_type_and_residue_profiles"),
-            (6, supporting.plot_dna_neighborhood_composition, "figS6_DNA_neighborhood_composition"),
-            (7, supporting.plot_chain_continuity_diagnostics, "figS7_chain_continuity_controls"),
-            (8, supporting.plot_protein_charge_distribution, "figS8_protein_charge_distribution"),
+            (5, supporting.plot_composition_diagnostics, "figS4_composition_snapshots"),
+            (6, supporting.plot_contact_type_and_residue_profiles, "figS5_contact_type_and_residue_profiles"),
+            (8, supporting.plot_dna_neighborhood_composition, "figS6_DNA_neighborhood_composition"),
+            (9, supporting.plot_chain_continuity_diagnostics, "figS7_chain_continuity_controls"),
+            (14, supporting.plot_protein_charge_distribution, "figS8_protein_charge_distribution"),
         ):
-            if args.set == "tables" and index not in {2, 3, 5, 6, 7}:
+            if args.set == "tables" and index not in {2, 3, 6, 8, 9}:
                 continue
-            export(function, None if index in {1, 8} else tables,
+            export(function, None if index in {1, 14} else tables,
                    output / "supporting", stem, f"S{index}_Fig.pdf")
     print(f"PDF figures written to {output}")
 

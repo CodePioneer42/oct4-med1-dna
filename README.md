@@ -54,9 +54,9 @@ python -m unittest discover -s tests
 Main and supplementary plotting scripts reside in `analysis/`:
 
 - `analysis/plot_reframed_figures.py` — Figures 1–4
-- `analysis/plot_reframed_supplementary.py` — Figures S1–S8
-- `analysis/plot_streamlined_si_figures.py` — Figures S10–S14
-- `revision_analysis/R2_3_slab_and_conc/plot_slab_analysis.py` — Figure S9
+- `analysis/plot_reframed_supplementary.py` — Figures S1–S3, S5, S6, S8, S9, and S14
+- `analysis/plot_streamlined_si_figures.py` — Figures S4 and S10–S13
+- `revision_analysis/R2_3_slab_and_conc/plot_slab_analysis.py` — Figure S7
 - `analysis/plot_academic_toc.py` — TOC graphic
 
 PyMOL must be on `PATH` to re-render 3D snapshots from the included sparse

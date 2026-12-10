@@ -906,7 +906,7 @@ def plot_composition_diagnostics(
         0.50,
         0.24,
         "Direct protein–protein contact cutoff: 1.2 nm  ·  82 mM monovalent salt unless noted  ·  EV: excluded-volume null\n"
-        "Each panel spans one full cubic box (L = 75.0–104.4 nm; scale bars: 10 nm); direct-coexistence slab shown in Figure S9",
+        "Each panel spans one full cubic box (L = 75.0–104.4 nm; scale bars: 10 nm); direct-coexistence slab shown in Figure S7",
         transform=key_ax.transAxes,
         ha="center",
         va="center",

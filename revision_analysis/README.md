@@ -1,21 +1,21 @@
-# JCIM Revision Analysis Workspace
+# Revision Control Analyses
 
-Dedicated, self-contained analysis workspace for all JCIM major-revision re-analyses and new-simulation analyses. Keeps all scripts, derived tables, publication figures, and reports cleanly separated from the GPU simulation directories (`../revision_simulations/`).
+Self-contained analysis scripts and derived numerical tables supporting the
+revised JCIM manuscript (**Figures 1–4** and **Figures S1–S14**).
 
-## Directory Structure & Status
+## Directory Structure
 
-- `common/`: Reusable trajectory I/O, canonical 1,000-frame sampling grid (`1001..4997`, stride `4 ns`), exact PBC contact-graph & DNA-layer builders, and shared manuscript figure styling.
-- `R1_1_radial_density/` (**DONE**): Accessible-volume-normalized radial residue densities, bulk enrichment ratios, DNA-linked membership fractions $f_{\text{linked}}(r)$, layer-resolved radial profiles, and Full vs. Split-2 OCT4/MED1 spatial comparisons (Reviewer 1 Comment 1.1). See [R1_1_REPORT.md](R1_1_radial_density/R1_1_REPORT.md).
-- `R1_3_convergence/` (**DONE**): Full `0–5 µs` time traces (`100 ns` bins), five `1 µs` block averages, protein exchange kinetics (`4 ns` and `20 ns` transition counts, dwell times, state autocorrelations), and `1.0 / 1.2 / 1.4 nm` contact-cutoff sensitivity across Full vs. Split-2 (Reviewer 1 Comment 1.3). See [R1_3_REPORT.md](R1_3_convergence/R1_3_REPORT.md).
-- `R1_4_bridging/` (**DONE — Three-site cleavage generality: Full vs. Split-2(518) vs. Split-2(807) vs. Split-2(1171)**): Direct OCT4-only component bridging (`size ≥ 1` and `size ≥ 2`), cross-cluster vs. same-cluster OCT4 pair decomposition, parent-collapsed fragment controls, DNA-neighborhood layers, fragment-resolved DNA anchoring, $d_{90}^{\text{linked}}$ vs. $d_{90}^{\text{all}}$, and radial $f_{\text{linked}}(r)$ across all three cleavage sites (`518`, `807`, `1171`, `n = 3 × 5 µs`, establishing monotonic C-terminal contour-length scaling `1,581 > 1,063 > 774 > 410 aa`; Reviewer 1 Comment 1.4; integrated into Response `Table R1.2`, `Table R1.4` & `Figure R1.5`). See [R1_4_REPORT.md](R1_4_bridging/R1_4_REPORT.md).
-- `R2_1_2_null_models/` (**DONE — static steric nulls + 4-composition pure-EV homopolymer MD**): Hard-core steric-excluded (`r_min >= 0.45 nm`) and ideal rigid-body reshuffling null models, 4-composition parameter-free purely repulsive excluded-volume homopolymer MD controls (`*_ev`, $\varepsilon = 0.0\ \text{kJ/mol}, q = 0$, strictly single-phase Flory coils), Fig 1C/D & Fig S3 overlays, species-specific interaction enrichments ($E_{ij}^{\mathrm{steric}}$, $E_{ij}^{\mathrm{EV}}$) & heterotypic selectivities ($\alpha_{\mathrm{OM}}^{\mathrm{steric}}$, $\alpha_{\mathrm{OM}}^{\mathrm{EV}}$), and two-species SBM / per-100-aa LCC decomposition (Reviewer 2 Comments 2.1 & 2.2; integrated into Response `Figures R2.1–R2.3` & `Table R2.1`). See [R2_1_2_REPORT.md](R2_1_2_null_models/R2_1_2_REPORT.md).
-- `R2_3_slab_and_conc/` (**DONE — 5 µs slab + `141.70 mM` vs. `311.15 mM` pure MED1 `±DNA`, `n = 3`**): 5 µs full-length MED1 slab dispersion (`work/M50O0_slab`, integrated into SI `Figure S9` & Response `Figure R2.4`), concentration-matched `141.70 mM` vs. `311.15 mM` pure MED1 (`±DNA`, 12 trajectories × 5 µs; proving single-phase $K_{\mathrm{MM}}$ invariance `33.25 vs. 32.99 × 10³ nm³` and strong `+47.1%` DNA-driven LCC boost at `141.70 mM`, integrated into Response `Table R2.2` & `Figure R2.5`), and R2.4 literature synthesis (Yasuda et al., *JCTC* 2025 & *PNAS* 2026). See [SLAB_REPORT.md](R2_3_slab_and_conc/SLAB_REPORT.md) and [CONC_142MM_REPORT.md](R2_3_slab_and_conc/CONC_142MM_REPORT.md).
-- `R1_5_salt_sensitivity/` (**DONE**): Physiological `150 mM` vs. `82 mM` monovalent-salt triad (`M0O100D1`, `M10O90D1`, `M10O90D1-S2`, `n = 3 × 5 µs`, 18 trajectories total) covering accessible-volume radial densities, DNA-neighborhood layers, species-resolved direct/indirect linkage, $d_{90}^{\text{linked}}$ vs. $d_{90}^{\text{all}}$, direct OCT4 cross-cluster bridging, `1-µs` convergence, and accelerated reversible direct-DNA exchange (Reviewer 1 Comment 1.5; integrated into Response `Table R1.5` & `Figure R1.6`). See [R1_5_REPORT.md](R1_5_salt_sensitivity/R1_5_REPORT.md).
-- *(Final upcoming subfolder once the last 2 GPU replicates of `2x_M10O90D1` finish)*:
-  - `R1_2_system_size/` — `1×` vs. `2×` system-size check (`2x_M10O90D1`, `n = 3`).
+- `common/`: Reusable trajectory I/O, canonical 1,000-frame sampling grid (`1001..4997`, 4-ns stride), periodic contact-graph and DNA-layer builders, and shared figure styling.
+- `R1_1_radial_density/`: Accessible-volume-normalized all-residue radial enrichment $g_{\mathrm{all}}(r)$ (jittered $80^3$ periodic grid), DNA-linked residue fraction $f_{\mathrm{linked}}(r)$, and Full vs. S2(807) species-resolved comparisons (**Figures 3A, 4B, and S10A,B**).
+- `R1_2_system_size/`: Doubled-volume ($2\times$) system-size control (`2x_M10O90D1`, 20 MED1, 180 OCT4, 1 DNA, $L = 104.156$~nm, $n = 3 \times 5~\mu$s) verifying invariance of core–periphery stratification, $f_{\mathrm{linked}}(r)$, and OCT4 bridging (**Figure S13**).
+- `R1_3_convergence/`: Full 0–5~$\mu$s equilibration traces (100-ns windows), consecutive 1-$\mu$s block averages, single-chain reversible exchange transitions (4-ns stride), and 1.0/1.2/1.4~nm contact-cutoff sensitivity across Full vs. S2(807) (**Figure S12**).
+- `R1_4_bridging/`: Direct OCT4-only component bridging ($\geq 2$ distinct OCT4 clusters), cross-cluster vs. intracluster pair decomposition, fragment-resolved DNA anchoring (F1 vs. F2), and three-site cleavage scaling across Full, S2(518), S2(807), and S2(1171) (**Figures 4 and S10C,D**).
+- `R1_5_salt_sensitivity/`: Physiological 150~mM monovalent-salt triad (`OCT4-only`, `10%-MED1 Full`, `10%-MED1 S2(807)` + DNA; $n = 3 \times 5~\mu$s each) demonstrating majority indirect OCT4 recruitment and preserved core–periphery stratification and cleavage disconnection (**Figure S11**).
+- `R2_1_2_null_models/`: Parameter-free, purely repulsive excluded-volume homopolymer controls (`*_ev`, $\varepsilon = 0$, $q = 0$, 1,581-mer and 360-mer at 141.70~mM) isolating generic polymer chain-length overlap and non-preferential mixing baselines (**Figures S3 and S4**).
+- `R2_3_slab_and_conc/`: 5-$\mu$s direct-coexistence slab simulation of 50 intact full-length MED1 chains (`M50O0_slab`, **Figure S7**) and concentration-matched 141.70~mM pure-MED1 simulations ($\pm$DNA, $n = 3 \times 5~\mu$s each; **Figures 1–3, S2–S5, and S8**).
 
 ## Canonical Data Sources
 
-- **Original balanced-design trajectories (51 × 5 µs)**: `/home/tjh/TJH/Supplementary_Simulation/hpc_med1_balanced_design_20260731/tasks`
-- **New revision trajectories (33 active)**: `/home/tjh/TJH/JCIM_revising/revision_simulations/tasks`
-- **Statistical unit**: Independent trajectory (`n = 3`), reporting trajectory means and between-trajectory sample SD (`ddof=1`).
+- **Baseline composition & midpoint-cleavage tasks**: `simulation/tasks/` and `simulation/dna_only/`
+- **Revised control & concentration-matched tasks**: `simulation/revision/tasks/`
+- **Statistical unit**: Independent trajectory ($n = 3$ for all MOFF cubic simulations; 4 consecutive 0.25-$\mu$s steady-state blocks for single-replicate EV-null controls).
